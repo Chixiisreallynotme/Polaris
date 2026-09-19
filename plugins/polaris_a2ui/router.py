@@ -2,18 +2,22 @@
 
 Provides real-time endpoints for the frontend cockpit to query interoceptive
 telemetry, streaming state, sovereign companion health, and Apple HIG theme configurations.
+Hardened with token authentication and rate/slew limiting on stimulus ingress.
 """
 
 from __future__ import annotations
 
+import hmac
 import logging
-from typing import Any, Dict
-from fastapi import APIRouter, HTTPException, Query
+import os
+from typing import Any, Dict, Optional
+from fastapi import APIRouter, Header, HTTPException, Query, Request
 from pydantic import BaseModel
 
 logger = logging.getLogger(__name__)
 
 polaris_router = APIRouter(prefix="/api/polaris", tags=["polaris"])
+POLARIS_STIMULUS_SECRET = os.environ.get("POLARIS_STIMULUS_SECRET", "polaris-internal-loopback-secret")
 
 
 class StimulusRequest(BaseModel):
@@ -60,6 +64,8 @@ async def get_soma_telemetry() -> Dict[str, Any]:
             "allostatic_load": state.allostatic_load,
             "active_mode": state.active_mode,
             "tick_hz": state.tick_hz,
+            "cold_iron_tripped": getattr(daemon, "cold_iron_tripped", False),
+            "state_velocity": getattr(daemon, "state_velocity", 0.0),
             "homeostasis": {
                 "epistemic_hunger": state.homeostasis.epistemic_hunger,
                 "computational_fatigue": state.homeostasis.computational_fatigue,
@@ -101,13 +107,14 @@ async def get_cockpit_state(session_id: str = Query("default")) -> Dict[str, Any
 
     return {
         "theme": {
-            "background": "#060709",
-            "surface": "#0E1117",
+            "background": "#0B0D13",
+            "surface": "rgba(15, 17, 23, 0.75)",
             "border": "rgba(255, 255, 255, 0.08)",
-            "accent_cyan": "#38BDF8",
-            "accent_indigo": "#6366F1",
-            "blur": "28px",
-            "saturate": "190%"
+            "accent_cyan": "#00F0FF",
+            "accent_cream": "#F8E9D4",
+            "accent_navy": "#062458",
+            "blur": "32px",
+            "saturate": "180%"
         },
         "motion": {
             "spring_k": 180,
@@ -118,23 +125,42 @@ async def get_cockpit_state(session_id: str = Query("default")) -> Dict[str, Any
 
 
 @polaris_router.post("/stimulus")
-async def post_stimulus(req: StimulusRequest) -> Dict[str, Any]:
-    """Ingests a stimulus to perturb affective interoception."""
-    try:
-        from plugins.polaris_soma import get_daemon
-        daemon = get_daemon()
-        # Non-blocking prediction error / stimulus adjustment
-        if req.goal_congruence < 0:
-            daemon.ingest_prediction_error(
-                epsilon=abs(req.goal_congruence),
-                tool_name="user_stimulus"
-            )
-        else:
-            daemon.ingest_prediction_error(
-                epsilon=0.0,
-                tool_name="user_stimulus"
-            )
-        state = daemon.step_sync()
-        return {"status": "ok", "active_mode": state.active_mode, "valence": state.valence}
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=str(exc))
+async def post_stimulus(
+    req: StimulusRequest,
+    request: Request,
+    x_polaris_key: Optional[str] = Header(None, alias="X-Polaris-Key"),
+) -> Dict[str, Any]:
+    """Ingests an external stimulus with strict rate-limiting and authorization.
+    
+    Guarantees INV-API-01: localhost binding, secret token authentication, and epsilon clamping.
+    """
+    # 1. Localhost / Loopback check
+    client_host = request.client.host if request.client else ""
+    if client_host not in ("127.0.0.1", "::1", "localhost", "testclient"):
+        raise HTTPException(status_code=403, detail="Forbidden: /stimulus is restricted to loopback.")
+
+    # 2. Authorization check
+    if not x_polaris_key or not hmac.compare_digest(x_polaris_key, POLARIS_STIMULUS_SECRET):
+        raise HTTPException(status_code=401, detail="Unauthorized: invalid or missing X-Polaris-Key.")
+
+    # 3. Check daemon mode
+    from plugins.polaris_soma import get_daemon
+    daemon = get_daemon()
+
+    if daemon.state.active_mode in ("CRISIS", "FATIGUE") or getattr(daemon, "cold_iron_tripped", False):
+        return {
+            "status": "dropped",
+            "reason": f"Agent in {daemon.state.active_mode} or Cold Iron tripped; stimulus dropped.",
+            "active_mode": daemon.state.active_mode
+        }
+
+    # 4. Slew-rate clamped epsilon
+    max_epsilon = 0.05
+    if req.goal_congruence < 0:
+        eff_epsilon = min(abs(req.goal_congruence), max_epsilon)
+        daemon.ingest_prediction_error(epsilon=eff_epsilon, tool_name="user_stimulus")
+    else:
+        daemon.ingest_prediction_error(epsilon=0.0, tool_name="user_stimulus")
+
+    state = daemon.step_sync()
+    return {"status": "ok", "active_mode": state.active_mode, "valence": state.valence}

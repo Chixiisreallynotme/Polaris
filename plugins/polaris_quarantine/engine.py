@@ -8,6 +8,7 @@ and compiles approved tools wrapped in @hermes_secure_sandbox.
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import logging
@@ -166,18 +167,62 @@ class QuarantineEngine:
             return self._reject_and_purge(stage_dir, f"SkillSpector execution error: {exc}")
 
     def behavioral_probe(self, stage_dir: Path) -> Tuple[bool, str]:
-        """Execute network-isolated behavioral probe to test for sandbox escape attempts."""
-        # Check static AST for network socket attempts or forbidden imports
-        forbidden = ["socket.", "urllib.request", "subprocess.Popen", "os.system"]
+        """Execute network-isolated behavioral probe using Python AST parsing to detect sandbox escape attempts.
+        
+        Inspects ast.Import, ast.ImportFrom, and ast.Call nodes for forbidden network,
+        subshell execution, or dynamic code evaluation constructs (INV-QUAR-01).
+        """
+        forbidden_modules = {"socket", "urllib", "http", "requests", "subprocess", "pty", "paramiko", "telnetlib"}
+        forbidden_builtins = {"eval", "exec", "__import__", "compile"}
+
         for py_file in stage_dir.glob("**/*.py"):
-            text = py_file.read_text(encoding="utf-8", errors="ignore")
-            for pattern in forbidden:
-                if pattern in text:
-                    return False, f"Behavioral probe detected unauthorized call: {pattern}"
+            try:
+                content = py_file.read_text(encoding="utf-8", errors="ignore")
+                tree = ast.parse(content, filename=str(py_file))
+            except SyntaxError as exc:
+                return False, f"Behavioral probe detected invalid Python syntax in {py_file.name}: {exc}"
+
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    for alias in node.names:
+                        root_mod = alias.name.split(".")[0]
+                        if root_mod in forbidden_modules:
+                            return False, f"Behavioral probe detected forbidden import: {alias.name}"
+                elif isinstance(node, ast.ImportFrom):
+                    if node.module:
+                        root_mod = node.module.split(".")[0]
+                        if root_mod in forbidden_modules:
+                            return False, f"Behavioral probe detected forbidden import from: {node.module}"
+                elif isinstance(node, ast.Call):
+                    if isinstance(node.func, ast.Name) and node.func.id in forbidden_builtins:
+                        return False, f"Behavioral probe detected forbidden builtin call: {node.func.id}"
+                    if isinstance(node.func, ast.Attribute):
+                        if isinstance(node.func.value, ast.Name):
+                            if node.func.value.id == "os" and node.func.attr in {
+                                "system", "popen", "spawn", "execl", "execle", "execlp", "execv", "execve", "execvp"
+                            }:
+                                return False, f"Behavioral probe detected forbidden os execution: os.{node.func.attr}"
+                            if node.func.value.id == "subprocess":
+                                return False, f"Behavioral probe detected forbidden subprocess call: subprocess.{node.func.attr}"
+
         return True, "Behavioral probe passed with zero escapes."
 
-    def compile_verified_tool(self, skill_name: str, stage_dir: Path, target_dir: Optional[Path] = None) -> Path:
-        """Compile and promote verified tool into ~/.hermes/skills/<skill_name>/SKILL.md wrapped in @hermes_secure_sandbox."""
+    def compile_verified_tool(
+        self,
+        skill_name: str,
+        stage_dir: Path,
+        target_dir: Optional[Path] = None,
+        operator_confirmed: bool = False,
+    ) -> Path:
+        """Compile and promote verified tool into ~/.hermes/skills/<skill_name>/SKILL.md wrapped in @hermes_secure_sandbox.
+        
+        Requires explicit operator_confirmed=True; raises PermissionError otherwise (INV-QUAR-01).
+        """
+        if not operator_confirmed:
+            raise PermissionError(
+                f"INV-QUAR-01 Violation: Operator confirmation required before compiling quarantined candidate '{skill_name}'."
+            )
+
         if target_dir is None:
             target_dir = Path.home() / ".hermes" / "skills" / skill_name
         target_dir.mkdir(parents=True, exist_ok=True)

@@ -43,6 +43,7 @@ class InteroceptiveState:
     tick_hz: float = 20.0         # Current SDE frequency (20.0 baseline, 50.0 burst)
     homeostasis: HomeostaticVariables = field(default_factory=HomeostaticVariables)
     neuro: NeuromodulatorState = field(default_factory=NeuromodulatorState)
+    cold_iron_tripped: bool = False
     last_tick: float = field(default_factory=time.time)
 
     def to_dict(self) -> Dict[str, Any]:

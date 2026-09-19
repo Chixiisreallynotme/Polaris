@@ -60,9 +60,9 @@ def _on_llm_request_middleware(request: Dict[str, Any], **kwargs: Any) -> Dict[s
     }
     mod_request["extra_body"] = extra
 
-    # If messages are present, inject ephemeral SOMA micro-tag into the active turn
+    # If messages are present and SOMA injection is enabled, inject ephemeral SOMA micro-tag
     messages = mod_request.get("messages")
-    if isinstance(messages, list) and messages:
+    if isinstance(messages, list) and messages and getattr(daemon, "inject_soma", True):
         mod_request["messages"] = ParameterSteeringEngine.inject_tag_into_user_turn(messages, tag)
 
     # Best-effort broadcast to tui_gateway subscribers

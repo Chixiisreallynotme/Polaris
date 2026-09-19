@@ -36,6 +36,9 @@ class InteroceptiveDaemon:
         self._sync_lock = threading.RLock()
         self._burst_until = 0.0
         self._last_perf_time = time.perf_counter()
+        self.cold_iron_tripped = False
+        self.inject_soma = True
+        self.state_velocity = 0.0
 
         # SDE baseline parameters for the 5 homeostatic variables:
         # [epistemic_hunger, computational_fatigue, coherence_strain, goal_tension, threat_sensitivity]
@@ -54,6 +57,7 @@ class InteroceptiveDaemon:
 
         # Continuous baseline metabolic drain forcing vector
         self.F_continuous = np.array([-0.001, 0.0015, 0.0, 0.0, 0.0])
+        self._last_h_vec = np.copy(self.h_0)
 
     async def start(self) -> None:
         """Start the background 20-50Hz daemon loop."""
@@ -217,6 +221,22 @@ class InteroceptiveDaemon:
         else:
             self.state.active_mode = "DEFAULT"
 
+        # Compute state velocity ||dh|| relative to previous tick
+        delta_norm = float(np.linalg.norm(h_next - self._last_h_vec))
+        self.state_velocity = delta_norm
+        self._last_h_vec = np.copy(h_next)
+
+        # Cold Iron Watchdog (INV-IIT-01)
+        if self.state_velocity > 0.15 or self.state.allostatic_load > 0.85:
+            self.cold_iron_tripped = True
+            self.inject_soma = False
+            self.state.active_mode = "CRISIS"
+            logger.critical(
+                "Cold Iron Watchdog TRIPPED: velocity=%.3f, allostatic_load=%.3f. Decoupling SOMA.",
+                self.state_velocity, self.state.allostatic_load
+            )
+        self.state.cold_iron_tripped = self.cold_iron_tripped
+
         self.state.last_tick = time.time()
 
     def ingest_prediction_error(self, epsilon: float, tool_name: str = "", error_message: str = "") -> None:
@@ -256,12 +276,12 @@ class InteroceptiveDaemon:
                     epsilon, tool_name, self.state.neuro.noradrenaline, self.state.homeostasis.coherence_strain
                 )
             else:
-                # Successful execution / verification
-                self.state.homeostasis.coherence_strain = float(np.clip(self.state.homeostasis.coherence_strain - 0.10, 0.0, 1.0))
-                self.state.homeostasis.threat_sensitivity = float(np.clip(self.state.homeostasis.threat_sensitivity - 0.05, 0.0, 1.0))
-                self.state.neuro.dopamine = float(np.clip(self.state.neuro.dopamine + 0.10, 0.0, 1.0))
-                self.state.neuro.serotonin = float(np.clip(self.state.neuro.serotonin + 0.08, 0.0, 1.0))
-                self.state.valence = float(np.clip(self.state.valence + 0.10, -1.0, 1.0))
+                # Successful execution / verification (smooth relaxation)
+                self.state.homeostasis.coherence_strain = float(np.clip(self.state.homeostasis.coherence_strain - 0.03, 0.0, 1.0))
+                self.state.homeostasis.threat_sensitivity = float(np.clip(self.state.homeostasis.threat_sensitivity - 0.02, 0.0, 1.0))
+                self.state.neuro.dopamine = float(np.clip(self.state.neuro.dopamine + 0.05, 0.0, 1.0))
+                self.state.neuro.serotonin = float(np.clip(self.state.neuro.serotonin + 0.04, 0.0, 1.0))
+                self.state.valence = float(np.clip(self.state.valence + 0.05, -1.0, 1.0))
 
     async def get_state_snapshot(self) -> InteroceptiveState:
         """Thread-safe state snapshot accessor."""
@@ -290,5 +310,20 @@ class InteroceptiveDaemon:
                 acetylcholine=self.state.neuro.acetylcholine,
                 cortisol=self.state.neuro.cortisol
             ),
+            cold_iron_tripped=self.cold_iron_tripped,
             last_tick=self.state.last_tick
         )
+
+    def reset_cold_iron(self) -> None:
+        """Reset the Cold Iron circuit breaker back to armed nominal posture."""
+        with self._sync_lock:
+            self.cold_iron_tripped = False
+            self.inject_soma = True
+            self.state_velocity = 0.0
+            self.state.allostatic_load = 0.05
+            self.state.active_mode = "DEFAULT"
+            self.state.homeostasis = HomeostaticVariables()
+            self.state.cold_iron_tripped = False
+            self._last_h_vec = np.copy(self.h_0)
+            self.current_hz = self.base_hz
+            self.dt = 1.0 / self.base_hz

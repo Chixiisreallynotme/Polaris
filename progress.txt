@@ -99,3 +99,15 @@ Started: 2026-09-19 17:18:00
 - Installed and exported `AffectiveMemoryReranker` in `plugins/polaris_soma/somatic_reranker.py`.
 - Added comprehensive unit tests in `tests/polaris/test_steering.py` (6/6 passed, 49/49 total in tests/polaris/).
 - Verified 100% gateway contract completeness in `tests/tui_gateway/contracts/test_generated.py`.
+---
+
+## [2026-09-19 22:00:00] - US-008: Adversarial Security Hardening, Ingress Protection & Quarantine Guard
+- Restricted `/api/polaris/stimulus` to loopback (`127.0.0.1`, `::1`, `localhost`, `testclient`) with `X-Polaris-Key` HMAC authentication and slew-rate clamped epsilon (max 0.05).
+- Implemented Cold Iron watchdog (`INV-IIT-01`): trips when state velocity > 0.15 or allostatic load > 0.85; decouples SOMA tag injection (`inject_soma = False`), sets mode to `CRISIS`, and clamps decoding parameters to Stoic baseline ($T=0.25$, $\text{top\_p}=0.95$, $\text{min\_p}=0.05$, $\text{rep\_pen}=1.05$, $B=4096$).
+- Added `reset_cold_iron()` helper to restore nominal posture safely.
+- Upgraded `behavioral_probe` in `plugins/polaris_quarantine/engine.py` from substring matching to Python `ast.parse` static AST analysis inspecting `ast.Import`, `ast.ImportFrom`, and `ast.Call` nodes for forbidden socket/subprocess/eval escapes.
+- Enforced mandatory operator confirmation (`operator_confirmed=True`) in `compile_verified_tool`, raising `PermissionError` fail-closed if omitted.
+- Created `tests/polaris/test_affective_security.py` covering unauthorized API access, Cold Iron tripwire, Stoic baseline clamping, and AST quarantine probes.
+- Passed 100% unit tests (3/3 in `test_affective_security.py`, 54/54 total across `tests/polaris/` and gateway contracts).
+---
+

@@ -91,13 +91,18 @@ def test_polaris_fastapi_endpoints():
     res_cockpit = client.get("/api/polaris/cockpit?session_id=session-test")
     assert res_cockpit.status_code == 200
     data_cockpit = res_cockpit.json()
-    assert data_cockpit["theme"]["background"] == "#060709"
-    assert data_cockpit["theme"]["surface"] == "#0E1117"
+    assert data_cockpit["theme"]["background"] == "#0B0D13"
+    assert data_cockpit["theme"]["surface"] == "rgba(15, 17, 23, 0.75)"
     assert data_cockpit["motion"]["spring_k"] == 180
     assert data_cockpit["motion"]["spring_c"] == 22
 
-    # 4. Stimulus endpoint
-    res_stimulus = client.post("/api/polaris/stimulus", json={"novelty": 0.8, "pleasantness": 0.5, "goal_congruence": 0.6, "coping": 0.7})
+    # 4. Stimulus endpoint (with loopback auth header)
+    from plugins.polaris_a2ui.router import POLARIS_STIMULUS_SECRET
+    res_stimulus = client.post(
+        "/api/polaris/stimulus",
+        headers={"X-Polaris-Key": POLARIS_STIMULUS_SECRET},
+        json={"novelty": 0.8, "pleasantness": 0.5, "goal_congruence": 0.6, "coping": 0.7}
+    )
     assert res_stimulus.status_code == 200
     assert res_stimulus.json()["status"] == "ok"
 

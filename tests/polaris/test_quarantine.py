@@ -153,7 +153,12 @@ def test_compile_verified_tool(tmp_path):
     stage_dir = engine.stage_candidate("geometry-skill", valid_skill)
 
     target_dir = tmp_path / "installed_skills" / "geometry-skill"
-    compiled_dir = engine.compile_verified_tool("geometry-skill", stage_dir, target_dir=target_dir)
+    # Fails closed without operator confirmation (INV-QUAR-01)
+    with pytest.raises(PermissionError, match="INV-QUAR-01 Violation"):
+        engine.compile_verified_tool("geometry-skill", stage_dir, target_dir=target_dir, operator_confirmed=False)
+
+    # Succeeds with operator confirmation
+    compiled_dir = engine.compile_verified_tool("geometry-skill", stage_dir, target_dir=target_dir, operator_confirmed=True)
 
     assert compiled_dir.exists()
     skill_md = (compiled_dir / "SKILL.md").read_text()

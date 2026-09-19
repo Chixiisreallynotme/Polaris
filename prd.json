@@ -139,7 +139,7 @@
         "Tests pass in tests/polaris/test_affective_security.py"
       ],
       "priority": 8,
-      "passes": false,
+      "passes": true,
       "notes": "Cybernetic defense and quarantine hardening"
     },
     {

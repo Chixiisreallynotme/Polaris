@@ -21,6 +21,11 @@ SOMA_TAG_REGEX = re.compile(r"\[SOMA:V[+-]?\d+\.\d+\|A\d+\.\d+\|D[+-]?\d+\.\d+\|
 class ParameterSteeringEngine:
     """Computes dynamic sampling parameters and formats SOMA micro-tags."""
 
+    @classmethod
+    def steer(cls, state: InteroceptiveState) -> Dict[str, Any]:
+        """Convenience alias for compute_hyperparameters."""
+        return cls.compute_hyperparameters(state)
+
     @staticmethod
     def compute_hyperparameters(state: InteroceptiveState) -> Dict[str, Any]:
         """Compute sampling hyperparameters strictly respecting the biophysical bounds:
@@ -30,6 +35,16 @@ class ParameterSteeringEngine:
         - Repetition penalty: in [1.0, 1.60] via striatal D2/D1 ratio and 5-HT1A dampening
         - Reasoning compute budget: B in [512, 16384] with panic clamp
         """
+        # Cold Iron Stoic Baseline (INV-IIT-01)
+        if getattr(state, "cold_iron_tripped", False):
+            return {
+                "temperature": 0.25,
+                "top_p": 0.95,
+                "min_p": 0.05,
+                "repetition_penalty": 1.05,
+                "reasoning_budget": 4096
+            }
+
         a = state.arousal
         d = state.dominance
         hunger = state.homeostasis.epistemic_hunger
