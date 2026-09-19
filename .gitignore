@@ -234,7 +234,8 @@ docs/superpowers/*
 /channel_aliases.json
 /feishu_comment_pairing.json
 /memories/
-/profiles/
+/profiles/*
+!/profiles/paul/
 /credentials/
 /mcp-tokens/
 /pairing/
