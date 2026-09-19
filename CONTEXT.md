@@ -27,7 +27,7 @@
 - **Solenoidal Flow ($\mathbf{Q}$):** Antisymmetric rotation tensor ($\mathbf{Q} = -\mathbf{Q}^\top$) maintaining active non-equilibrium steady state (NESS) circulation.
 - **Cold Iron Protocol:** Emergency hardware/software circuit breaker severing SOMA injection and clamping inference to stoic baseline defaults ($T=0.25$, $B_{\text{reasoning}}=4096$) when state velocity or allostatic load exceeds critical thresholds.
 - **A2UI (Agent-to-UI):** Declarative JSON AST protocol streaming adaptive UI layouts from agent to client without code evaluation (`no-eval`).
-- **Polaris Beacon:** Sovereign 4-point rounded star (astroid with G2-continuous rounded cusps) acting as the animated mascot and real-time state indicator in the window titlebar.
+- **Polaris Beacon:** Official 8-point rounded star (organic C8 symmetry with G2-continuous rounded cusps, #062458 Nocturnal Navy and #F8E9D4 Cashmere Cream) acting as the animated mascot and real-time state indicator in the window titlebar.
 - **SOMA Drawer:** Escamotable sliding glass drawer exposing the 5D homeostatic radar chart, PAD coordinates, and neuromodulator metabolite gauges.
 
 ---

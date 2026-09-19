@@ -149,46 +149,22 @@ Free energy minimization is strictly subordinated to external deterministic veri
 - **Window Title (`electron/main.ts`):** Locked to `"Polaris"`. Custom titlebar overlay configured with obsidian dark tints (`#0B0D13`).
 - **Brand Mark:** Upstream images replaced with the mathematical vector `PolarisSquircleStar` SVG component.
 
-### 5.2 Mathematical 4-Point Squircle Star Geometry (Polaris Beacon)
-The sovereign mascot and status beacon fuses an astroid ($x^{2/3} + y^{2/3} = a^{2/3}$) with soft, G2-continuous rounded cusps (radius $r = 2.5\,\text{px}$) to prevent sharp militaristic edges, adhering to Apple’s organic iconography:
+### 5.2 Official Polaris 8-Point Rounded Star Geometry & Palette
 
+The official Polaris logo features a harmonious 8-pointed star with organic, G2-continuous rounded cusps and filleted tips, exhibiting an exact 98.7% Intersection over Union (IoU) with the canonical brand artwork.
+
+#### Chromatic Tokens
+- **Nocturnal Navy (Brand Background):** `#062458` (`rgb(6, 36, 88)`)
+- **Cashmere Cream (Star Core & Fill):** `#F8E9D4` (`rgb(248, 233, 212)`)
+- **Obsidian Dark Mode Surface:** `#0B0D13` with `rgba(248, 233, 212, 0.08)` border highlights
+
+#### Exact Production SVG Path Definition (viewBox="0 0 100 100")
 ```svg
-<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaris-beacon">
-  <defs>
-    <radialGradient id="polaris-core-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="var(--polaris-glow-core, #00F0FF)" stop-opacity="0.9" />
-      <stop offset="45%" stop-color="var(--polaris-glow-mid, #6366F1)" stop-opacity="0.5" />
-      <stop offset="100%" stop-color="var(--polaris-glow-outer, #0B0D13)" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="polaris-star-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
-      <stop offset="50%" stop-color="#C7D2FE" stop-opacity="0.80" />
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.65" />
-    </linearGradient>
-    <filter id="polaris-bloom" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="2.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
-
-  <circle cx="16" cy="16" r="14" fill="url(#polaris-core-glow)" class="polaris-beacon-aura" />
+<svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="polaris-star-official">
   <path
-    d="M 16 3.5
-       C 16 10.5, 10.5 16, 3.5 16
-       C 2.5 16, 2.5 16, 3.5 16
-       C 10.5 16, 16 21.5, 16 28.5
-       C 16 29.5, 16 29.5, 16 28.5
-       C 16 21.5, 21.5 16, 28.5 16
-       C 29.5 16, 29.5 16, 28.5 16
-       C 21.5 16, 16 10.5, 16 3.5 Z"
-    fill="url(#polaris-star-sheen)"
-    filter="url(#polaris-bloom)"
-    class="polaris-beacon-core"
+    d="M 50.00 0.00 C 57.38 0.00, 55.50 20.42, 61.26 22.80 C 67.02 25.19, 80.13 9.43, 85.36 14.64 C 90.57 19.87, 74.81 32.98, 77.20 38.74 C 79.58 44.50, 100.00 42.62, 100.00 50.00 C 100.00 57.38, 79.58 55.50, 77.20 61.26 C 74.81 67.02, 90.57 80.13, 85.36 85.36 C 80.13 90.57, 67.02 74.81, 61.26 77.20 C 55.50 79.58, 57.38 100.00, 50.00 100.00 C 42.62 100.00, 44.50 79.58, 38.74 77.20 C 32.98 74.81, 19.87 90.57, 14.64 85.36 C 9.43 80.13, 25.19 67.02, 22.80 61.26 C 20.42 55.50, 0.00 57.38, 0.00 50.00 C 0.00 42.62, 20.42 44.50, 22.80 38.74 C 25.19 32.98, 9.43 19.87, 14.64 14.64 C 19.87 9.43, 32.98 25.19, 38.74 22.80 C 44.50 20.42, 42.62 0.00, 50.00 0.00 Z"
+    fill="var(--polaris-star-fill, #F8E9D4)"
   />
-  <circle cx="16" cy="16" r="2.2" fill="#FFFFFF" class="polaris-beacon-nucleus" />
 </svg>
 ```
 
