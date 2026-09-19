@@ -1,3 +1,4 @@
+import { PolarisNorthStarLogo } from "@/components/PolarisNorthStarLogo";
 import {
   lazy,
   Suspense,
@@ -608,17 +609,20 @@ export default function App() {
             >
               <div
                 className={cn(
-                  "flex items-center gap-2",
+                  "flex items-center gap-2.5",
                   collapsed && "lg:hidden",
                 )}
               >
                 <PluginSlot name="header-left" />
-
-                <Typography className="font-bold text-[1.125rem] leading-[0.95] tracking-[0.0525rem] text-midground uppercase">
-                  Hermes
-                  <br />
-                  Agent
-                </Typography>
+                <PolarisNorthStarLogo size={28} className="shrink-0" />
+                <div>
+                  <Typography className="font-bold text-[1.05rem] leading-[0.95] tracking-[0.05rem] text-midground uppercase font-display">
+                    Polaris
+                  </Typography>
+                  <span className="text-[0.625rem] tracking-[0.08rem] uppercase text-cyan-400 font-mono font-medium block">
+                    Sovereign Cockpit
+                  </span>
+                </div>
               </div>
 
               <Button

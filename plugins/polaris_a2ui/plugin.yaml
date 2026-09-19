@@ -1,0 +1,8 @@
+name: polaris-a2ui
+version: "1.0.0"
+description: "Polaris A2UI Real-Time Telemetry & Cockpit Streaming Engine with FastAPI /api/polaris/* route endpoints and stream delta hooks."
+author: "Project Polaris"
+hooks:
+  - on_stream_start
+  - on_stream_delta
+  - on_stream_end

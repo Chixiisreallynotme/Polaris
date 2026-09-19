@@ -63,8 +63,7 @@
 
   /* Typography tokens — rewritten by ThemeProvider. Defaults match the
      system stack so themes that don't override look native. */
-  --theme-font-sans: system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  --theme-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Geist", sans-serif;
   --theme-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo,
     Consolas, monospace;
   --theme-font-display: var(--theme-font-sans);
@@ -253,3 +252,52 @@ html[dir="rtl"] {
   direction: rtl;
 }
 
+
+/* ------------------------------------------------------------------ */
+/* Polaris Apple HIG & Liquid Glass Design Tokens                     */
+/* ------------------------------------------------------------------ */
+
+:root {
+  --polaris-oled-bg: #060709;
+  --polaris-card-surface: #0E1117;
+  --polaris-hairline-border: rgba(255, 255, 255, 0.08);
+  --polaris-cyan: #38BDF8;
+  --polaris-indigo: #6366F1;
+  --polaris-glow: rgba(56, 189, 248, 0.15);
+
+  /* Override background for Apple HIG OLED depth */
+  --background: #060709;
+  --background-base: #060709;
+  
+  /* Apple HIG Strict Typography: SF Pro / Geist only */
+  --theme-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Geist", sans-serif;
+  --theme-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Geist", sans-serif;
+  --theme-font-mono: "SF Mono", "Geist Mono", Menlo, monospace;
+}
+
+/* Liquid Glass Materials */
+.liquid-glass {
+  background: rgba(14, 17, 23, 0.72) !important;
+  backdrop-filter: blur(28px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.12), 0 8px 32px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+.liquid-glass-clear {
+  background: rgba(6, 7, 9, 0.45) !important;
+  backdrop-filter: blur(20px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.polaris-card {
+  background-color: #0E1117;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+}
+
+.polaris-glow-cyan {
+  box-shadow: 0 0 25px -5px rgba(56, 189, 248, 0.25);
+}
