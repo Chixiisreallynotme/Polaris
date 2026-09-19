@@ -10,3 +10,16 @@ Started: 2026-09-19 17:18:00
 - Security: SkillSpector scans candidate plugins/skills; risk score > 15 or High/Critical CVE triggers instant quarantine purge.
 
 ---
+
+## [2026-09-19 17:21:00] - US-001: System 1 Interoceptive Daemon & Dynamic Sampling Middleware
+- Ported polaris_daemon into plugins/polaris_soma/ as an asynchronous daemon running at 20 Hz baseline with dynamic stress bursting to 50 Hz.
+- Implemented Euler-Maruyama SDE integration across 5 homeostatic variables (epistemic hunger, computational fatigue, coherence strain, goal tension, threat sensitivity).
+- Implemented expanded Lövheim monoamine kinetics including Dopamine, Serotonin, Noradrenaline, Acetylcholine (focus/precision), and Cortisol (sustained stress/wear).
+- Registered LLM_REQUEST_MIDDLEWARE dynamically steering Temperature [0.15, 0.95] (Yerkes-Dodson inverted-U), Top-P [0.75, 0.98], Min-P [0.02, 0.18], and Reasoning Compute Budget [512, 16384] tokens with panic clamp.
+- Guaranteed 100% KV-cache prefix hits by injecting ephemeral [SOMA:...] micro-tags exclusively into the active turn and stripping prior to DB storage.
+- Passed 100% unit tests (9/9 passed in tests/polaris/test_soma.py).
+- Passed NVIDIA SkillSpector scan with Risk Score 0 (SAFE) and 0 vulnerabilities.
+- **Learnings for future iterations:**
+  - SkillSpector flags Python bytecode (__pycache__/*.pyc) as high-severity concealed executable artifacts; always purge __pycache__ before packaging or scanning.
+  - LLM_REQUEST_MIDDLEWARE in hermes_cli/middleware.py provides clean, non-invasive request modulation without modifying the narrow waist core.
+---

@@ -6,10 +6,10 @@
     {
       "id": "US-001",
       "title": "System 1 Interoceptive Daemon & Dynamic Sampling Middleware",
-      "description": "As Polaris, I want an out-of-band 20Hz SDE interoceptive daemon tracking 5 homeostatic variables and Lövheim monoamine kinetics, coupled with LLM request middleware that dynamically modulates temperature, Top-P, Min-P, and reasoning tokens, so that the agent exhibits biologically grounded allostatic adaptation without invalidating prompt cache prefixes.",
+      "description": "As Polaris, I want an out-of-band 20Hz SDE interoceptive daemon tracking 5 homeostatic variables and L\u00f6vheim monoamine kinetics, coupled with LLM request middleware that dynamically modulates temperature, Top-P, Min-P, and reasoning tokens, so that the agent exhibits biologically grounded allostatic adaptation without invalidating prompt cache prefixes.",
       "acceptanceCriteria": [
         "Port polaris_daemon.py into plugins/polaris_soma/ as an asynchronous daemon running at 20 Hz (burst to 50 Hz under stress)",
-        "Implement Euler-Maruyama integration for the 5 homeostatic variables (epistemic hunger, computational fatigue, coherence strain, goal tension, threat sensitivity) and Lövheim monoamine kinetics (DA, 5-HT, NA, ACh, CORT)",
+        "Implement Euler-Maruyama integration for the 5 homeostatic variables (epistemic hunger, computational fatigue, coherence strain, goal tension, threat sensitivity) and L\u00f6vheim monoamine kinetics (DA, 5-HT, NA, ACh, CORT)",
         "Register LLM_REQUEST_MIDDLEWARE via Hermes PluginManager to dynamically modulate Temperature [0.15, 0.95], Top-P [0.75, 0.98], Min-P [0.02, 0.18], and reasoning compute budget [512, 16384] tokens",
         "Inject ephemeral SOMA micro-tag into the last user prompt turn and strip before saving to state.db to guarantee 100% KV-cache prefix hits",
         "Ingest prediction errors on post_tool_call to provoke noradrenaline/strain surges upon tool failure",
@@ -17,7 +17,7 @@
         "Tests pass"
       ],
       "priority": 1,
-      "passes": false,
+      "passes": true,
       "notes": "Worktree .worktrees/agent-soma on branch feat/polaris-soma"
     },
     {
