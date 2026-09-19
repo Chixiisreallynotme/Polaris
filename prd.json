@@ -89,8 +89,8 @@
         "Tests pass"
       ],
       "priority": 5,
-      "passes": false,
-      "notes": "Worktree .worktrees/agent-infra on branch feat/polaris-infra"
+      "passes": true,
+      "notes": "Completed in .worktrees/agent-infra on branch feat/polaris-infra and merged into polaris-core"
     }
   ]
 }
