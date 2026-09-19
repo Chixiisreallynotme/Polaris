@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polaris.ai/schemas/ui-interoceptive-morphology.v1.json",
+  "title": "UIInteroceptiveMorphology",
+  "description": "Rules and projection matrix mapping InteroceptiveStateVector (ISV) signals to dynamic cockpit morphology, layout mutations, and attention budgets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "evaluation_interval_ms",
+    "triage_thresholds",
+    "layout_transition_matrix",
+    "widget_attention_allocations"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "evaluation_interval_ms": {
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 5000,
+      "default": 250
+    },
+    "triage_thresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "emergency_interrupt",
+        "epistemic_deep_dive",
+        "coherence_deliberation",
+        "fatigue_glanceable"
+      ],
+      "properties": {
+        "emergency_interrupt": {
+          "type": "object",
+          "description": "Conditions triggering modal emergency cockpit takeover.",
+          "required": [
+            "min_threat_error_sensitivity",
+            "min_arousal",
+            "max_coping_potential"
+          ],
+          "properties": {
+            "min_threat_error_sensitivity": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.8
+            },
+            "min_arousal": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.75
+            },
+            "max_coping_potential": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.35
+            }
+          }
+        },
+        "epistemic_deep_dive": {
+          "type": "object",
+          "description": "Conditions triggering deep knowledge graph and latent space canvas expansion.",
+          "required": [
+            "min_epistemic_hunger",
+            "min_novelty"
+          ],
+          "properties": {
+            "min_epistemic_hunger": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.7
+            },
+            "min_novelty": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.65
+            }
+          }
+        },
+        "coherence_deliberation": {
+          "type": "object",
+          "description": "Conditions triggering contradiction diff views and multi-fork deliberation trees.",
+          "required": [
+            "min_coherence_strain"
+          ],
+          "properties": {
+            "min_coherence_strain": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.6
+            }
+          }
+        },
+        "fatigue_glanceable": {
+          "type": "object",
+          "description": "Conditions collapsing dense dashboards into low-noise peripheral HUDs.",
+          "required": [
+            "min_computational_fatigue",
+            "min_allostatic_load"
+          ],
+          "properties": {
+            "min_computational_fatigue": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.75
+            },
+            "min_allostatic_load": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "default": 0.7
+            }
+          }
+        }
+      }
+    },
+    "layout_transition_matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from_layout",
+          "to_layout",
+          "hysteresis_time_window_ms",
+          "cooldown_ms"
+        ],
+        "properties": {
+          "from_layout": {
+            "type": "string"
+          },
+          "to_layout": {
+            "type": "string"
+          },
+          "hysteresis_time_window_ms": {
+            "type": "integer",
+            "minimum": 500,
+            "default": 1500
+          },
+          "cooldown_ms": {
+            "type": "integer",
+            "minimum": 1000,
+            "default": 5000
+          }
+        }
+      }
+    },
+    "widget_attention_allocations": {
+      "type": "object",
+      "description": "Weights modulating widget surface area based on monoamine and somatic vectors.",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "base_priority",
+          "modulator_sensitivities"
+        ],
+        "properties": {
+          "base_priority": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "modulator_sensitivities": {
+            "type": "object",
+            "properties": {
+              "dopamine": {
+                "type": "number"
+              },
+              "noradrenaline": {
+                "type": "number"
+              },
+              "serotonin": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

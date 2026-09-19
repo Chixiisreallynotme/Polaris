@@ -1,0 +1,96 @@
+{
+  "project": "Polaris Autonomous Harness & Sovereign Companion (Paul)",
+  "branchName": "polaris-core",
+  "description": "Recursive Fork & Autonomous Agent Engine based on NousResearch/hermes-agent with Interoceptive SOMA Daemon, SkillSpector Quarantine, Apple HIG Cockpit UI, Theory of Mind / Stylometry, and Zero-Conflict Upstream Sync.",
+  "userStories": [
+    {
+      "id": "US-001",
+      "title": "System 1 Interoceptive Daemon & Dynamic Sampling Middleware",
+      "description": "As Polaris, I want an out-of-band 20Hz SDE interoceptive daemon tracking 5 homeostatic variables and Lövheim monoamine kinetics, coupled with LLM request middleware that dynamically modulates temperature, Top-P, Min-P, and reasoning tokens, so that the agent exhibits biologically grounded allostatic adaptation without invalidating prompt cache prefixes.",
+      "acceptanceCriteria": [
+        "Port polaris_daemon.py into plugins/polaris_soma/ as an asynchronous daemon running at 20 Hz (burst to 50 Hz under stress)",
+        "Implement Euler-Maruyama integration for the 5 homeostatic variables (epistemic hunger, computational fatigue, coherence strain, goal tension, threat sensitivity) and Lövheim monoamine kinetics (DA, 5-HT, NA, ACh, CORT)",
+        "Register LLM_REQUEST_MIDDLEWARE via Hermes PluginManager to dynamically modulate Temperature [0.15, 0.95], Top-P [0.75, 0.98], Min-P [0.02, 0.18], and reasoning compute budget [512, 16384] tokens",
+        "Inject ephemeral SOMA micro-tag into the last user prompt turn and strip before saving to state.db to guarantee 100% KV-cache prefix hits",
+        "Ingest prediction errors on post_tool_call to provoke noradrenaline/strain surges upon tool failure",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 1,
+      "passes": false,
+      "notes": "Worktree .worktrees/agent-soma on branch feat/polaris-soma"
+    },
+    {
+      "id": "US-002",
+      "title": "Autonomous Tool Discovery & SkillSpector Quarantine Engine",
+      "description": "As Polaris, I want an autonomous capability discovery and security quarantine engine that detects capability gaps, queries registries, scans skills with NVIDIA SkillSpector in an isolated environment, and enforces fail-closed pre-tool execution security so that malicious or vulnerable tools are rejected before execution.",
+      "acceptanceCriteria": [
+        "Capability gap trigger listening for 2 consecutive tool failures or Active Inference free-energy spikes",
+        "Discovery query generator querying Exa Neural Search and GitHub MCP topic registries",
+        "NVIDIA SkillSpector scanner runner: clones candidate into /tmp/quarantine/<hash>, executes skillspector scan /tmp/quarantine/<hash> --format json --no-llm",
+        "Rejection threshold: If Risk Score > 15 OR any HIGH/CRITICAL vulnerability is detected, purge and blacklist candidate",
+        "Network-isolated behavioral probe executing candidate with synthetic fuzzing tests in an isolated sandbox",
+        "Compile verified tools into ~/.hermes/skills/<skill_name>/SKILL.md wrapped with @hermes_secure_sandbox",
+        "Register fail-closed pre_tool_call hook: blocks unauthorized syscalls, path traversals, or credential access",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 2,
+      "passes": false,
+      "notes": "Worktree .worktrees/agent-security on branch feat/polaris-security"
+    },
+    {
+      "id": "US-003",
+      "title": "Apple HIG Overhaul, Emil Kowalski Motion & Polaris North Star Logo",
+      "description": "As Polaris, I want an Apple HIG compliant cockpit UI featuring the 8-point asymmetric Polaris North Star, OLED black/liquid glass aesthetics, Emil Kowalski spring motion, and A2UI streaming deltas so that the interface feels like an ultra-premium sovereign intelligence cockpit.",
+      "acceptanceCriteria": [
+        "Replace Hermes caduceus logo with the 8-point asymmetric Polaris North Star SVG (phi=1.618, faceted diamond core, cyan #38BDF8 / indigo #6366F1 micro-glow)",
+        "Apply Apple HIG design tokens derived from apple-design-skill: OLED background #060709, card surfaces #0E1117, hairline strokes rgba(255, 255, 255, 0.08)",
+        "Strict typography: SF Pro Display, SF Pro Text, SF Mono, Geist (banning Inter, Roboto, Arial)",
+        "Liquid Glass materials: backdrop-blur(28px) saturate(190%) with inner top specular highlight",
+        "Integrate Emil Kowalski motion primitives: spring physics (k=180, c=22), Sonner for toasts, Vaul for drawer panels",
+        "AST/regex linter gate (0 'Lorem Ipsum', 'TODO', unprincipled z-indexes, pedestrian fonts)",
+        "Typecheck passes",
+        "Verify in browser using Playwright MCP"
+      ],
+      "priority": 3,
+      "passes": false,
+      "notes": "Worktree .worktrees/agent-design on branch feat/polaris-design"
+    },
+    {
+      "id": "US-004",
+      "title": "Bayesian Theory of Mind, Direct-Chat Stylometry & Shadow Branch Anticipation",
+      "description": "As the sovereign companion 'Paul', I want continuous cognitive fatigue tracking, 32-dimensional stylometric resonance, and an anticipatory shadow branch engine so that Paul mirrors the user's cognitive rhythm and pre-computes reversible tasks with <3ms branch swap latency.",
+      "acceptanceCriteria": [
+        "Sovereign companion identity profiles/paul/SOUL.md configured",
+        "Continuous cognitive fatigue tracker based on keystroke cadence, error frequency, and session complexity",
+        "32-dimensional stylometric feature extractor: lexical (Yule's K, Simpson's D, hapax legomena ratio), syntactic (sentence length variance, hypotaxis/parataxis subordination ratio, mean parse depth), formality & punctuation (Heylighen formality metric, punctuation frequencies, hedge-to-booster ratio)",
+        "Calibrate stylometric centroid strictly from direct conversation history turns",
+        "Enforce style distance threshold: Outbound generated communications satisfy Dist(Psi_draft, Psi_user) <= 0.22",
+        "Implement anticipatory shadow branch engine executing reversible Type 2 tasks on ephemeral Git shadow branches (paul/scratch-<uuid>) swapping in <3 ms",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 4,
+      "passes": false,
+      "notes": "Worktree .worktrees/agent-tom on branch feat/polaris-tom"
+    },
+    {
+      "id": "US-005",
+      "title": "Upstream Sync Automation Pipeline, FastAPI Routes & Server Parity",
+      "description": "As the infrastructure engineer, I want an upstream synchronization pipeline, FastAPI /api/polaris/* router integration, and multi-tenant profile isolation so that Polaris can continuously track upstream Hermes without regressions.",
+      "acceptanceCriteria": [
+        "Implement scripts/sync_upstream.sh: fetches upstream/main into upstream-sync, rebases polaris-core, runs test suites, fast-forwards main, pushes to origin, with safe abort and conflict diagnostics",
+        "Create .github/workflows/sync-upstream.yml scheduling nightly synchronization at 03:00 UTC",
+        "FastAPI server preserves port 9119, mounts /api/polaris/* router cleanly, and maintains WebSocket PTY bridge /api/pty",
+        "Guarantee multi-tenant profile isolation via ProfileDaemonRegistry so concurrent sessions never bleed SDE states",
+        "Validate Docker container build (Dockerfile) and s6-overlay supervision remain fully operational",
+        "Typecheck passes",
+        "Tests pass"
+      ],
+      "priority": 5,
+      "passes": false,
+      "notes": "Worktree .worktrees/agent-infra on branch feat/polaris-infra"
+    }
+  ]
+}

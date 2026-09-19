@@ -1,0 +1,12 @@
+# Ralph Progress Log
+Started: 2026-09-19 17:18:00
+---
+
+## Codebase Patterns
+- Fork Topology: `upstream` (NousResearch/hermes-agent), `upstream-sync` (tracking upstream/main), `polaris-core` (Polaris root dev branch), `origin` (Chixiisreallynotme/Polaris).
+- Narrow Waist Doctrine: Strictly NEVER mutate `agent/conversation_loop.py`, `gateway/run.py`, or `run_agent.py`. All extensions arrive via plugins (`plugins/polaris_*`), profiles (`profiles/paul/`), or web overlays (`web/`, `hermes_cli/web_routers/`).
+- Cache Invariance: Never mutate system prompt mid-conversation. Ephemeral tags (`[SOMA:...]`) only injected into the active user prompt turn and stripped prior to DB persistence to ensure 100% KV cache hit rate.
+- Worktrees: Isolated subagent development in `.worktrees/agent-<pillar>` on branch `feat/polaris-<pillar>`. Squash-merged into `polaris-core`.
+- Security: SkillSpector scans candidate plugins/skills; risk score > 15 or High/Critical CVE triggers instant quarantine purge.
+
+---

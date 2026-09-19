@@ -1,0 +1,245 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polaris.ai/schemas/interoceptive-state-vector.v1.json",
+  "title": "InteroceptiveStateVector",
+  "description": "Formal state representation of the Polaris System 1 Subconscious Daemon.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "timestamp_utc",
+    "sequence_id",
+    "tick_delta_ms",
+    "core_affect",
+    "homeostatic_variables",
+    "neuromodulator_tensors",
+    "somatic_markers",
+    "active_appraisal_state"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 UTC timestamp of tick execution."
+    },
+    "sequence_id": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Monotonically increasing tick counter."
+    },
+    "tick_delta_ms": {
+      "type": "number",
+      "minimum": 0.0,
+      "description": "Elapsed real time since prior tick execution in milliseconds."
+    },
+    "core_affect": {
+      "type": "object",
+      "description": "Pleasure-Arousal-Dominance (PAD) state vector.",
+      "additionalProperties": false,
+      "required": ["valence", "arousal", "dominance"],
+      "properties": {
+        "valence": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "Pleasure/Hedonic valence: [-1.0 = intense displeasure, +1.0 = intense pleasure]."
+        },
+        "arousal": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Physiological/attentional activation: [0.0 = hypo-arousal/torpor, 1.0 = hyper-vigilance]."
+        },
+        "dominance": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "Agency/Control sense: [-1.0 = submissive/helpless, +1.0 = total mastery/agency]."
+        }
+      }
+    },
+    "homeostatic_variables": {
+      "type": "object",
+      "description": "Internal homeostatic drives and system wear tracking.",
+      "additionalProperties": false,
+      "required": [
+        "epistemic_hunger",
+        "computational_fatigue",
+        "coherence_strain",
+        "goal_tension",
+        "threat_error_sensitivity",
+        "allostatic_load"
+      ],
+      "properties": {
+        "epistemic_hunger": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Drive to resolve informational entropy or uncertainty."
+        },
+        "computational_fatigue": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Cumulative exhaustion derived from sustained token load and thrashing."
+        },
+        "coherence_strain": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Internal friction arising from logical paradoxes or contradictions."
+        },
+        "goal_tension": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Unresolved vector distance to active goal milestone completion."
+        },
+        "threat_error_sensitivity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Current vigilance multiplier for system exceptions and failures."
+        },
+        "allostatic_load": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Integrated historical wear-and-tear index."
+        }
+      }
+    },
+    "neuromodulator_tensors": {
+      "type": "object",
+      "description": "Synthetic monoaminergic dynamics.",
+      "additionalProperties": false,
+      "required": ["dopamine", "serotonin", "noradrenaline"],
+      "properties": {
+        "dopamine": {
+          "$ref": "#/$defs/neuromodulator_pool"
+        },
+        "serotonin": {
+          "$ref": "#/$defs/neuromodulator_pool"
+        },
+        "noradrenaline": {
+          "$ref": "#/$defs/neuromodulator_pool"
+        }
+      }
+    },
+    "somatic_markers": {
+      "type": "array",
+      "description": "Active visceral bias tags attached to active concepts or memories.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["marker_id", "tag", "polarity", "confidence", "decay_half_life_s"],
+        "properties": {
+          "marker_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tag": {
+            "type": "string",
+            "pattern": "^[A-Z0-9_]{3,48}$",
+            "description": "Machine-readable somatic category (e.g., RECURSION_RISK, TOOL_TIMEOUT)."
+          },
+          "polarity": {
+            "type": "number",
+            "minimum": -1.0,
+            "maximum": 1.0,
+            "description": "Aversive (-1.0) vs Appetitive (+1.0) valence tag."
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "decay_half_life_s": {
+            "type": "number",
+            "minimum": 1.0,
+            "maximum": 3600.0
+          },
+          "source_event_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    "active_appraisal_state": {
+      "type": "object",
+      "description": "Current output vector of the Scherer SECs appraisal pipeline.",
+      "additionalProperties": false,
+      "required": [
+        "novelty",
+        "pleasantness",
+        "goal_relevance",
+        "coping_potential",
+        "norm_compatibility"
+      ],
+      "properties": {
+        "novelty": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Stimulus unexpectedness / entropy delta."
+        },
+        "pleasantness": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "Intrinsic sensory/logical valence."
+        },
+        "goal_relevance": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Relevance to current operational objective."
+        },
+        "coping_potential": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Calculated capability to resolve/manage the perturbation."
+        },
+        "norm_compatibility": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "Alignment with internal logical axioms and external safety constraints."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "neuromodulator_pool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tonic", "phasic", "effective"],
+      "properties": {
+        "tonic": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Slow-moving baseline reservoir."
+        },
+        "phasic": {
+          "type": "number",
+          "minimum": -1.0,
+          "maximum": 1.0,
+          "description": "Transient high-frequency impulse response."
+        },
+        "effective": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Net clamped receptor availability: clamp(tonic + phasic, 0.0, 1.0)."
+        }
+      }
+    }
+  }
+}

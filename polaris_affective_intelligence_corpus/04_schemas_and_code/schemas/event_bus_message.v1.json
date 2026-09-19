@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://polaris.ai/schemas/event-bus-message.v1.json",
+  "title": "EventBusMessage",
+  "description": "Universal message envelope for the Polaris Interoceptive Signal Interface (ISI).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "message_id",
+    "trace_id",
+    "timestamp_utc",
+    "source",
+    "sink",
+    "priority",
+    "event_type",
+    "payload"
+  ],
+  "properties": {
+    "message_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this message envelope."
+    },
+    "trace_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Correlation identifier linking multi-stage causal chains."
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "ingress.user",
+        "ingress.environment",
+        "system1.scheduler",
+        "system1.appraisal",
+        "system1.homeostasis",
+        "system1.neurochemistry",
+        "system2.inference_controller",
+        "system2.cognitive_core",
+        "system2.telemetry_extractor",
+        "memory.episodic_store",
+        "memory.somatic_reranker"
+      ]
+    },
+    "sink": {
+      "type": "string",
+      "enum": [
+        "broadcast",
+        "system1.appraisal",
+        "system1.state_store",
+        "system2.inference_controller",
+        "system2.cognitive_core",
+        "memory.episodic_store"
+      ]
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "TELEMETRY_LOW",
+        "NORMAL",
+        "HIGH",
+        "CRITICAL_INTERRUPT"
+      ],
+      "description": "Scheduling priority across ring buffers."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "USER_INPUT_RECEIVED",
+        "ENVIRONMENT_OUTPUT_RECEIVED",
+        "TOOL_EXECUTION_FAILED",
+        "TOOL_EXECUTION_SUCCEEDED",
+        "LLM_TOKEN_CHUNK_STREAMED",
+        "LLM_DELIBERATION_COMPLETED",
+        "COGNITIVE_TELEMETRY_SAMPLE",
+        "APPRAISAL_DELTA_DISPATCHED",
+        "HOMEOSTATIC_PERTURBATION",
+        "SOMATIC_MARKER_EMITTED",
+        "ISV_SNAPSHOT_UPDATED",
+        "INFERENCE_PARAM_MODULATED"
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific typed data dictionary.",
+      "additionalProperties": true
+    }
+  }
+}
