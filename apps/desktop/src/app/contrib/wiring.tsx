@@ -149,6 +149,7 @@ import {
   titlebarToolsWidthCss
 } from '../shell/titlebar'
 import { TitlebarControls } from '../shell/titlebar-controls'
+import { SomaDrawer } from '@/components/soma/soma-drawer'
 import { WslgWindowControls } from '../shell/wslg-window-controls'
 import { UpdatesOverlay } from '../updates-overlay'
 
@@ -1318,6 +1319,7 @@ export function ContribWiring({ children }: { children: ReactNode }) {
             tools={rightTitlebarTools}
           />
         )}
+        {!isHudWindow() && !isBrowserWindow() && <SomaDrawer />}
         {!isHudWindow() && customWindowControls && (
           <WslgWindowControls isFullscreen={Boolean(connection?.isFullscreen)} isMaximized={Boolean(connection?.isMaximized)} />
         )}

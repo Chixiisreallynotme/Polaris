@@ -187,7 +187,7 @@
         "Component tests pass"
       ],
       "priority": 11,
-      "passes": false,
+      "passes": true,
       "notes": "SOMA interoceptive cockpit drawer"
     },
     {

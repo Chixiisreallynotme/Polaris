@@ -71,3 +71,20 @@ export function openSomaDrawer() {
 export function closeSomaDrawer() {
   $somaDrawerOpen.set(false)
 }
+
+export function resetColdIron() {
+  const current = $somaTelemetry.get()
+  $somaTelemetry.set({
+    ...current,
+    cold_iron_tripped: false,
+    allostatic_load: Math.min(0.20, current.allostatic_load)
+  })
+}
+
+export function handleSomaTelemetryGatewayEvent(event: { type?: string; payload?: unknown }): boolean {
+  if (event.type === 'soma.telemetry' && event.payload && typeof event.payload === 'object') {
+    updateSomaTelemetry(event.payload as Partial<SomaTelemetryData>)
+    return true
+  }
+  return false
+}

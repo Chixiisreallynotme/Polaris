@@ -126,5 +126,13 @@ Started: 2026-09-19 17:18:00
 - Updated `apps/desktop/src/components/brand-mark.tsx` to render official `PolarisStar` on Nocturnal Navy squircle tile.
 - Added and verified unit tests in `apps/desktop/src/components/brand/polaris-brand.test.tsx` (4/4 passed).
 - Passed 100% desktop typecheck and 14/14 titlebar controls unit tests.
+## [2026-09-19 22:15:00] - US-011: Escamotable SOMA Telemetry Drawer & 5D Homeostatic Radar HUD
+- Built `apps/desktop/src/components/soma/soma-radar-chart.tsx` rendering the 5D homeostatic radar polygon across Epistemic Hunger, Computational Fatigue, Coherence Strain, Goal Tension, and Threat Sensitivity, with a dashed 0.80 Cold Iron tripwire perimeter ring.
+- Built `apps/desktop/src/components/soma/pad-vector-readout.tsx` displaying 3D Valence, Arousal, Dominance bipolar/unipolar meters, qualitative interoceptive classification ("Curious Exploration / High Agency", "Stoic Focus", "Allostatic Shock"), and Allostatic Load with a 0.85 tripwire limit indicator.
+- Built `apps/desktop/src/components/soma/neuromodulator-gauges.tsx` displaying biophysical monoaminergic levels (DA, 5-HT, NA, ACh, CORT) alongside real-time LLM decoding hyperparameters (Temperature, Top-p, Min-p, Repetition Penalty, Thinking Token Budget).
+- Built `apps/desktop/src/components/soma/soma-drawer.tsx` implementing the top-sliding escamotable glassmorphism drawer with `backdrop-blur-2xl bg-[#0B0D13]/92`, header status badges, Cold Iron tripwire monitor with recalibrate action, and ESC key dismissal.
+- Wired `soma.telemetry` event dispatch in `apps/desktop/src/app/session/hooks/use-message-stream/gateway-event/desktop-bridge.ts` and mounted `SomaDrawer` in `apps/desktop/src/app/contrib/wiring.tsx`.
+- Implemented and verified comprehensive unit tests in `apps/desktop/src/components/soma/soma-drawer.test.tsx` (6/6 passed, 24/24 total in suite).
+- Passed 100% desktop typecheck with 0 errors across renderer, electron, and e2e (`tsc -p .`, `tsc -p tsconfig.electron.json`, `tsc -p tsconfig.e2e.json`).
 ---
 

@@ -3,15 +3,21 @@ import { closeAgentTerminalByProc } from '@/app/right-sidebar/terminal/terminals
 import { applyDesktopLayoutPreset, revealDesktopPane } from '@/store/pane-focus'
 import { recordAgentReaction } from '@/store/reactions-local'
 import { setMessages } from '@/store/session'
+import { handleSomaTelemetryGatewayEvent } from '@/store/soma-telemetry'
 import { $tipsEnabled, type ActiveTip, showTip } from '@/store/tips'
 
 import type { GatewayEventContext } from './types'
 
 /** Desktop-surface bridge events: agent terminal streaming, tips, pane
- *  reveal, layouts and message reactions. The read-back REQUESTS the agent
+ *  reveal, layouts, message reactions, and SOMA telemetry. The read-back REQUESTS the agent
  *  blocks on (terminal/preview/window/tour) live in `server-requests.ts`. */
 export function handleDesktopBridgeEvent(ctx: GatewayEventContext): boolean {
   const { event, payload, isActiveEvent } = ctx
+
+  if (event.type === 'soma.telemetry') {
+    handleSomaTelemetryGatewayEvent(event)
+    return true
+  }
 
   if (event.type === 'agent.terminal.output') {
     // Live chunk from a background process → its read-only agent terminal tab.
