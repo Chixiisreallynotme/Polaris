@@ -72,8 +72,8 @@
         "Tests pass"
       ],
       "priority": 4,
-      "passes": false,
-      "notes": "Worktree .worktrees/agent-tom on branch feat/polaris-tom"
+      "passes": true,
+      "notes": "Completed in .worktrees/agent-tom on branch feat/polaris-tom and merged into polaris-core"
     },
     {
       "id": "US-005",

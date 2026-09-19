@@ -48,7 +48,17 @@ Started: 2026-09-19 17:18:00
 - Verified with Tri-Gate validation pipeline (Gate 0, Gate 1, Gate 2) and visual browser confirmation via Playwright MCP.
 - Passed 100% unit tests (6/6 in tests/polaris/test_design_and_a2ui.py).
 - Passed SkillSpector scan with Risk Score 0 (SAFE).
+## [2026-09-19 17:31:30] - US-004: Bayesian Theory of Mind, Direct-Chat Stylometry & Shadow Branch Anticipation
+- Configured sovereign companion identity in profiles/paul/SOUL.md with core postures, SOMA coupling, and anti-slop directives.
+- Un-ignored profiles/paul/ in .gitignore while preserving gitignore for generic /profiles/*.
+- Implemented plugins/polaris_tom/fatigue.py tracking continuous user cognitive fatigue Phi_fatigue(t) across keystroke cadence, error frequency, sentence length variance, and session complexity.
+- Implemented plugins/polaris_tom/stylometry.py with 32-dimensional feature extraction across lexical (Yule's K, Simpson's D, Hapax legomena/dislegomena, Brunet's W, Honore's R), syntactic (sentence variance, hypotaxis/parataxis subordination, clause length, parse depth), and formality/pragmatics (Heylighen formality, hedges, boosters, contractions, punctuation).
+- Implemented user centroid calibration strictly from direct user turns and enforced style distance gate Dist(Psi_draft, Psi_user) <= 0.22.
+- Implemented plugins/polaris_tom/shadow_branch.py executing reversible Type 2 tasks on ephemeral Git shadow branches (paul/scratch-<uuid>) with benchmarked sub-3ms hot-swap latency via symbolic-ref plumbing.
+- Passed 100% unit tests (8/8 in tests/polaris/test_tom.py; 32/32 total in tests/polaris/).
+- Passed SkillSpector audit with Risk Score 9 (LOW / SAFE) and 0 High/Critical findings.
 - **Learnings for future iterations:**
-  - CSS multi-line declarations with font lists require exact token matches across line breaks during AST hygiene linter scans.
-  - Playwright MCP browser_snapshot and browser_take_screenshot confirm exact visual fidelity and token rendering.
+  - In Git, parent directory ignore rules (/profiles/) must be formatted as /profiles/* with !/profiles/paul/ to permit directory traversal into exceptions.
+  - Low-latency shadow branch hot swapping (<3ms) is cleanly achieved using `git symbolic-ref HEAD refs/heads/<branch>` without triggering full tree file write I/O.
 ---
+
