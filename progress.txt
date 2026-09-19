@@ -134,5 +134,17 @@ Started: 2026-09-19 17:18:00
 - Wired `soma.telemetry` event dispatch in `apps/desktop/src/app/session/hooks/use-message-stream/gateway-event/desktop-bridge.ts` and mounted `SomaDrawer` in `apps/desktop/src/app/contrib/wiring.tsx`.
 - Implemented and verified comprehensive unit tests in `apps/desktop/src/components/soma/soma-drawer.test.tsx` (6/6 passed, 24/24 total in suite).
 - Passed 100% desktop typecheck with 0 errors across renderer, electron, and e2e (`tsc -p .`, `tsc -p tsconfig.electron.json`, `tsc -p tsconfig.e2e.json`).
+## [2026-09-19 22:21:00] - US-012: Declarative A2UI Primitives, Packaging & System Launchers
+- Created `apps/desktop/src/components/a2ui/bento-grid.tsx` declarative 12-column Bento container and `BentoCell` primitives with responsive columns, gaps, glassmorphism cards, and title/badge layout headers.
+- Created `apps/desktop/src/components/a2ui/emergency-triage-hud.tsx` implementing the Critical Interrupt Triage HUD with red-shift theme, Threat Sensitivity & State Velocity metrics, Blast Radius diagnostics panel, and Emergency Kill Switch disengage action.
+- Added comprehensive unit tests in `apps/desktop/src/components/a2ui/a2ui.test.tsx` (2/2 passed).
+- Updated `apps/desktop/index.html` with sovereign `<title>Polaris</title>` and theme color `#0B0D13`.
+- Rebranded boot failure i18n copy in `apps/desktop/src/i18n/en.ts` to Polaris and verified `boot-failure-overlay.test.tsx` (8/8 passed).
+- Built and packaged production binary using `npm run pack` in `apps/desktop`, producing `apps/desktop/release/linux-unpacked/Polaris` (202 MB standalone executable).
+- Updated system executable launcher `/home/chixi/.local/bin/polaris` and XDG desktop entry `~/.local/share/applications/polaris.desktop` pointing to `release/linux-unpacked/Polaris`.
+- Verified desktop UI rendering via Playwright MCP (`browser_navigate` and `browser_take_screenshot`), confirming `#0B0D13` obsidian OLED canvas and sovereign title.
+- 100% hard gates passed: 54/54 Python unit tests, 51/51 desktop unit tests, and 0 TypeScript typecheck errors across renderer, electron, and e2e.
 ---
+ALL 12 USER STORIES COMPLETE: POLARIS HARNESS & AUTONOMOUS AGENT ENGINE OPERATIONAL.
+
 
