@@ -387,7 +387,42 @@ export const slateTheme: DesktopTheme = {
   }
 }
 
+/**
+ * Polaris — Sovereign companion theme. Deep obsidian OLED background (#0B0D13),
+ * Nocturnal Navy accents (#062458), and Cashmere Cream typography (#F8E9D4).
+ */
+export const polarisTheme: DesktopTheme = {
+  name: 'polaris',
+  label: 'Polaris',
+  description: 'Deep obsidian OLED, Nocturnal Navy and Cashmere Cream',
+  ...THEME_PRESET_PALETTES.polaris,
+  typography: {
+    fontSans: '"SF Pro Display", "SF Pro Text", system-ui, -apple-system, sans-serif, ' + EMOJI_FALLBACK,
+    fontMono: '"SF Mono", "JetBrains Mono", Menlo, monospace, ' + EMOJI_FALLBACK
+  },
+  darkTerminal: {
+    foreground: '#F8E9D4',
+    black: '#0B0D13',
+    red: '#EF4444',
+    green: '#10B981',
+    yellow: '#F59E0B',
+    blue: '#00F0FF',
+    magenta: '#A855F7',
+    cyan: '#06B6D4',
+    white: '#F8E9D4',
+    brightBlack: '#64748B',
+    brightRed: '#F87171',
+    brightGreen: '#34D399',
+    brightYellow: '#FBBF24',
+    brightBlue: '#38BDF8',
+    brightMagenta: '#C084FC',
+    brightCyan: '#22D3EE',
+    brightWhite: '#FFFFFF'
+  }
+}
+
 export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
+  polaris: polarisTheme,
   nous: nousTheme,
   github: githubTheme,
   catppuccin: catppuccinTheme,
@@ -404,4 +439,5 @@ export const BUILTIN_THEMES: Record<string, DesktopTheme> = {
 export const BUILTIN_THEME_LIST = Object.values(BUILTIN_THEMES)
 
 /** Skin used when nothing is persisted or the persisted name is retired. */
-export const DEFAULT_SKIN_NAME = 'nous'
+export const DEFAULT_SKIN_NAME = 'polaris'
+

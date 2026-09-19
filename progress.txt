@@ -109,5 +109,13 @@ Started: 2026-09-19 17:18:00
 - Enforced mandatory operator confirmation (`operator_confirmed=True`) in `compile_verified_tool`, raising `PermissionError` fail-closed if omitted.
 - Created `tests/polaris/test_affective_security.py` covering unauthorized API access, Cold Iron tripwire, Stoic baseline clamping, and AST quarantine probes.
 - Passed 100% unit tests (3/3 in `test_affective_security.py`, 54/54 total across `tests/polaris/` and gateway contracts).
+## [2026-09-19 22:04:00] - US-009: Polaris Sovereign Desktop Rebrand, Obsidian Theme & App Icons
+- Rebranded `apps/desktop/package.json` to `name: "polaris"`, `productName: "Polaris"`, `appId: "ai.polaris.desktop"`, and protocol scheme `polaris://`.
+- Updated `apps/desktop/electron/main.ts` window titles across all window creation routes (`createSessionWindow`, `createBrowserWindow`, `createInstanceWindow`, `createWindow`) to `"Polaris"`.
+- Defined and added the canonical `polaris` palette into `apps/shared/src/theme-presets.ts` (`THEME_PRESET_PALETTES.polaris`) featuring `#0B0D13` obsidian OLED, `#062458` Nocturnal Navy, and `#F8E9D4` Cashmere Cream.
+- Created and exported `polarisTheme` in `apps/desktop/src/themes/presets.ts` with custom SF Pro typography, dark terminal ANSI mapping, and set `DEFAULT_SKIN_NAME = 'polaris'`.
+- Integrated Polaris Glassmorphism design tokens (`--polaris-obsidian`, `--polaris-navy`, `--polaris-cream`, `--polaris-glass-bg`, `--polaris-glass-blur: 32px`) in `apps/desktop/src/styles.css`.
+- Generated authentic vector-calibrated desktop app icons in `apps/desktop/assets/` (`icon.png` 1024x1024 RGBA, `icon.ico` multi-res 16-256px, `icon.icns`, `icon.svg`) with Apple squircle geometry and exact 8-point rounded star geometry from user brand asset.
+- Passed 100% desktop typecheck (`tsc -p .`, `tsc -p tsconfig.electron.json`, `tsc -p tsconfig.e2e.json`).
 ---
 
