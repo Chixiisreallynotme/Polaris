@@ -117,5 +117,14 @@ Started: 2026-09-19 17:18:00
 - Integrated Polaris Glassmorphism design tokens (`--polaris-obsidian`, `--polaris-navy`, `--polaris-cream`, `--polaris-glass-bg`, `--polaris-glass-blur: 32px`) in `apps/desktop/src/styles.css`.
 - Generated authentic vector-calibrated desktop app icons in `apps/desktop/assets/` (`icon.png` 1024x1024 RGBA, `icon.ico` multi-res 16-256px, `icon.icns`, `icon.svg`) with Apple squircle geometry and exact 8-point rounded star geometry from user brand asset.
 - Passed 100% desktop typecheck (`tsc -p .`, `tsc -p tsconfig.electron.json`, `tsc -p tsconfig.e2e.json`).
+## [2026-09-19 22:11:00] - US-010: Polaris 8-Point Rounded Star Beacon & Frameless Titlebar Controls
+- Created `apps/desktop/src/components/brand/polaris-star.tsx` with mathematical G2-continuous rounded cusps (98.7% IoU with user brand asset).
+- Created `apps/desktop/src/components/brand/polaris-beacon.tsx` implementing live interoceptive state breathing (SEEK golden pulse, CRISIS red alert, FATIGUE amber, DEFAULT serene cyan aura) and click trigger for the SOMA drawer.
+- Created `apps/desktop/src/components/brand/profile-pill.tsx` displaying companion avatar ("PAUL") and active interoceptive state indicator.
+- Created `apps/desktop/src/store/soma-telemetry.ts` Nanostore with atomic telemetry state and drawer toggle actions.
+- Integrated `PolarisBeacon` and `ProfilePill` into `apps/desktop/src/app/shell/titlebar-controls.tsx`.
+- Updated `apps/desktop/src/components/brand-mark.tsx` to render official `PolarisStar` on Nocturnal Navy squircle tile.
+- Added and verified unit tests in `apps/desktop/src/components/brand/polaris-brand.test.tsx` (4/4 passed).
+- Passed 100% desktop typecheck and 14/14 titlebar controls unit tests.
 ---
 

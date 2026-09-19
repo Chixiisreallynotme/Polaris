@@ -1,19 +1,18 @@
+import { PolarisStar } from '@/components/brand/polaris-star'
 import { cn } from '@/lib/utils'
 
-const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
-
-// Brand badge: nous-girl mark on a white tile, identical in light/dark.
-// Fills the tile (softly rounded); size via className (default size-14).
+// Sovereign Polaris BrandMark: Official 8-point rounded star on Nocturnal Navy squircle tile.
 export function BrandMark({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span
       className={cn(
-        'inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-md bg-white',
+        'inline-flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#062458] shadow-[0_4px_16px_rgba(0,0,0,0.4)]',
         className
       )}
       {...props}
     >
-      <img alt="" className="size-full object-contain" src={assetPath('nous-girl.jpg')} />
+      <PolarisStar size="65%" fill="#F8E9D4" glow glowColor="#00F0FF" />
     </span>
   )
 }
+

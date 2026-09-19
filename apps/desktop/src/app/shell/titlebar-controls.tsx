@@ -4,6 +4,8 @@ import { type ComponentProps, type MouseEvent, type ReactNode, useEffect, useSta
 import { useLocation, useNavigate } from 'react-router'
 
 import { hudTargetSessionId } from '@/app/hud/handoff'
+import { PolarisBeacon } from '@/components/brand/polaris-beacon'
+import { ProfilePill } from '@/components/brand/profile-pill'
 import { toggleLayoutEditMode } from '@/components/pane-shell/edit-mode'
 import { resetLayoutTree } from '@/components/pane-shell/tree/store'
 import { Badge } from '@/components/ui/badge'
@@ -303,7 +305,9 @@ export function TitlebarControls({ leftTools = [], tools = [], onOpenSettings }:
 
   return (
     <>
-      <div aria-label={t.shell.windowControls} className={leftClusterClass} data-titlebar-cluster="left">
+      <div aria-label={t.shell.windowControls} className={cn(leftClusterClass, 'flex items-center gap-1.5')} data-titlebar-cluster="left">
+        <PolarisBeacon size={18} />
+        <ProfilePill name="PAUL" />
         {visibleLeftTools.map(tool => (
           <TitlebarToolButton key={tool.id} navigate={navigate} tool={tool} />
         ))}

@@ -171,7 +171,7 @@
         "Component tests pass"
       ],
       "priority": 10,
-      "passes": false,
+      "passes": true,
       "notes": "Titlebar mascot beacon and sovereign iconography"
     },
     {
