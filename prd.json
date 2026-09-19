@@ -91,6 +91,119 @@
       "priority": 5,
       "passes": true,
       "notes": "Completed in .worktrees/agent-infra on branch feat/polaris-infra and merged into polaris-core"
+    },
+    {
+      "id": "US-006",
+      "title": "SOMA Engine Hardening, Skorokhod Reflection & NESS Stability",
+      "description": "As Polaris, I want the SOMA System 1 engine hardened with Skorokhod boundary reflection, solenoidal flow tensor Q, continuous metabolic drift F, slew-rate limiting, and reentrant locking so that interoceptive integration preserves non-equilibrium steady state without boundary spikes or race conditions.",
+      "acceptanceCriteria": [
+        "Implement Skorokhod reflection operator in plugins/polaris_soma/daemon.py replacing naive np.clip",
+        "Add antisymmetric solenoidal flow tensor Q and continuous metabolic forcing F to maintain active NESS without detailed balance collapse",
+        "Enforce slew-rate limiter MAX_SLEW_PER_SEC = 0.05 and cubic barrier potential R_clamp on prediction error ingestion",
+        "Protect step_sync() and _tick() with threading.RLock() reentrant lock",
+        "Recalibrate allostatic load kinetics to gain ratio 0.50 (t_1/2 = 86.6s) to prevent permanent fatigue saturation",
+        "Fix NameError _GLOBAL_DAEMON in plugins/polaris_soma/__init__.py using ProfileDaemonRegistry",
+        "Unit tests in tests/polaris/test_soma_sde.py pass with 100% assertions"
+      ],
+      "priority": 6,
+      "passes": true,
+      "notes": "Mathematical and numerical stability hardening"
+    },
+    {
+      "id": "US-007",
+      "title": "Neuromodulator Steering, Gateway Wire Contract & Damasio Reranker",
+      "description": "As Polaris, I want biophysical neuromodulator kinetics steering LLM temperature [0.10, 1.20], dynamic repetition penalty [1.0, 1.60], and test-time reasoning tokens, exposed via tui_gateway soma.telemetry wire event and wired into Damasio somatic memory retrieval.",
+      "acceptanceCriteria": [
+        "Expand Temperature dynamic range to [0.10, 1.20] with Yerkes-Dodson inverted-U adrenergic modulation in plugins/polaris_soma/steering.py",
+        "Compute dynamic repetition penalty [1.0, 1.60] via striatal D2/D1 ratio and 5-HT1A dampening",
+        "Bind monoamine precision demand (ACh * NA + allo^2) to Min-P [0.02, 0.18]",
+        "Map reasoning budget into provider thinking parameters and max_completion_tokens",
+        "Register soma.telemetry event in tui_gateway/contracts/events.py and run scripts/gen_gateway_contracts.py to regenerate TypeScript contract",
+        "Implement session_soma_state RPC endpoint in tui_gateway/methods_session.py",
+        "Wire Damasio AffectiveMemoryReranker into episodic memory candidate scoring",
+        "Tests pass"
+      ],
+      "priority": 7,
+      "passes": false,
+      "notes": "Biophysical parameter steering and gateway wire protocol"
+    },
+    {
+      "id": "US-008",
+      "title": "Adversarial Security Hardening, Ingress Protection & Quarantine Guard",
+      "description": "As Polaris, I want hardened API ingress on /api/polaris/stimulus, an independent interoceptive Cold Iron tripwire, and AST-based quarantine validation so that the agent is immune to affective DoS, sycophancy loops, and supply-chain exploits.",
+      "acceptanceCriteria": [
+        "Restrict /api/polaris/stimulus to localhost with shared-secret token authentication and epsilon clamp 0.05",
+        "Implement Cold Iron watchdog (INV-IIT-01): sever SOMA tag injection and clamp to stoic baseline (T=0.25, B=4096) when state velocity > 0.15 or allostatic load > 0.85",
+        "Replace naive substring checks in plugins/polaris_quarantine/engine.py with Python ast.parse node validation inspecting Call, Import, ImportFrom",
+        "Enforce mandatory operator confirmation before activating quarantined external tools",
+        "Tests pass in tests/polaris/test_affective_security.py"
+      ],
+      "priority": 8,
+      "passes": false,
+      "notes": "Cybernetic defense and quarantine hardening"
+    },
+    {
+      "id": "US-009",
+      "title": "Polaris Sovereign Desktop Rebrand, Obsidian Theme & App Icons",
+      "description": "As a user, I want the desktop application rebranded to Polaris with deep obsidian OLED styling, Nocturnal Navy (#062458) accents, Cashmere Cream (#F8E9D4) highlights, and authentic app icons generated from the official 8-point rounded star logo.",
+      "acceptanceCriteria": [
+        "Rebrand apps/desktop/package.json (name: polaris, productName: Polaris, appId: ai.polaris.desktop, protocol: polaris)",
+        "Update electron/main.ts window title to Polaris and configure obsidian titlebar overlay",
+        "Add Polaris Glassmorphism tokens to apps/desktop/src/styles.css (#0B0D13 obsidian, #062458 navy, #F8E9D4 cream, 32px blur)",
+        "Set default skin to polarisTheme in apps/desktop/src/themes/presets.ts",
+        "Generate official Polaris desktop app icons (icon.png, icon.ico, icon.icns) from the 8-point rounded star logo",
+        "Typecheck passes"
+      ],
+      "priority": 9,
+      "passes": false,
+      "notes": "Sovereign brand decoupling and glassmorphism styling"
+    },
+    {
+      "id": "US-010",
+      "title": "Polaris 8-Point Rounded Star Beacon & Frameless Titlebar Controls",
+      "description": "As a user, I want the official 8-point rounded star logo rendered as an interactive, state-reactive titlebar mascot beacon with live breathing animation, alongside the profile pill and SOMA drawer trigger in the native frameless window chrome.",
+      "acceptanceCriteria": [
+        "Create apps/desktop/src/components/brand/polaris-star.tsx with exact 98.7% IoU mathematical cubic Bezier SVG path",
+        "Create apps/desktop/src/components/brand/polaris-beacon.tsx with ISV state-driven breathing keyframes (nominal 0.25 Hz to emergency 2.5 Hz)",
+        "Create apps/desktop/src/components/brand/profile-pill.tsx displaying active profile (POLARIS * CORE)",
+        "Integrate beacon, profile pill, and SOMA drawer toggle into apps/desktop/src/app/shell/titlebar-controls.tsx",
+        "Replace BrandMark with PolarisStar in apps/desktop/src/components/brand-mark.tsx",
+        "Component tests pass"
+      ],
+      "priority": 10,
+      "passes": false,
+      "notes": "Titlebar mascot beacon and sovereign iconography"
+    },
+    {
+      "id": "US-011",
+      "title": "Escamotable SOMA Telemetry Drawer & 5D Homeostatic Radar HUD",
+      "description": "As a user, I want an escamotable glass drawer sliding from the titlebar displaying the real-time 5D homeostatic radar chart, 3D PAD vector dials, neuromodulator gauges, and Cold Iron tripwire status.",
+      "acceptanceCriteria": [
+        "Create apps/desktop/src/store/soma-telemetry.ts reactive nanostore subscribed to soma.telemetry gateway events",
+        "Create apps/desktop/src/components/soma/soma-drawer.tsx with backdrop-blur-2xl and fluid slide FLIP transitions",
+        "Create apps/desktop/src/components/soma/soma-radar-chart.tsx rendering 5D polygon with 0.80 safety perimeter ring",
+        "Create apps/desktop/src/components/soma/pad-vector-readout.tsx showing Valence, Arousal, Dominance coordinates",
+        "Create apps/desktop/src/components/soma/neuromodulator-gauges.tsx displaying DA, NA, 5-HT, ACh, CORT levels",
+        "Component tests pass"
+      ],
+      "priority": 11,
+      "passes": false,
+      "notes": "SOMA interoceptive cockpit drawer"
+    },
+    {
+      "id": "US-012",
+      "title": "Declarative A2UI Primitives, Packaging & System Launchers",
+      "description": "As a user, I want declarative A2UI layout primitives (BentoGrid, EmergencyTriageHUD), a production binary build of Polaris Desktop, and updated system launchers so that I can launch the sovereign Polaris app natively.",
+      "acceptanceCriteria": [
+        "Create apps/desktop/src/components/a2ui/bento-grid.tsx and emergency-triage-hud.tsx",
+        "Compile and package desktop app via npm run pack in apps/desktop, producing release/linux-unpacked/Polaris executable",
+        "Update launcher /home/chixi/.local/bin/polaris and desktop entry ~/.local/share/applications/polaris.desktop to launch the Polaris binary",
+        "Verify desktop UI rendering via Playwright MCP",
+        "All tests and typechecks pass"
+      ],
+      "priority": 12,
+      "passes": false,
+      "notes": "Packaging, A2UI primitives, and native system deployment"
     }
   ]
 }

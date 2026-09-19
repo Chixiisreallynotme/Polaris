@@ -99,17 +99,11 @@ def _on_post_tool_call(tool_name: str = "", args: Any = None, result: Any = None
 
 
 def _on_session_end(session_id: str = "", **kwargs: Any) -> None:
-    """Cleanly stop the daemon at session end."""
-    global _GLOBAL_DAEMON
-    if _GLOBAL_DAEMON is not None:
-        try:
-            loop = asyncio.get_event_loop()
-            if loop.is_running():
-                asyncio.create_task(_GLOBAL_DAEMON.stop())
-            else:
-                loop.run_until_complete(_GLOBAL_DAEMON.stop())
-        except Exception:
-            _GLOBAL_DAEMON.is_running = False
+    """Cleanly stop the daemon at session end for the active profile."""
+    try:
+        ProfileDaemonRegistry.reset_profile(ProfileDaemonRegistry.resolve_current_profile_id())
+    except Exception as exc:
+        logger.warning("Error stopping Polaris SOMA daemon on session end: %s", exc)
 
 
 def register(ctx: Any) -> None:

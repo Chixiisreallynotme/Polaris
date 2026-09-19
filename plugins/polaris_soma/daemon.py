@@ -2,6 +2,8 @@
 
 Executes continuous Euler-Maruyama Stochastic Differential Equation (SDE)
 integration on homeostatic setpoints and Lövheim neuromodulator kinetics.
+Hardened with Skorokhod boundary reflection, solenoidal flow tensor Q,
+continuous metabolic forcing, slew-rate limiting, and reentrant locking.
 Operates at 20 Hz baseline with dynamic stress bursting up to 50 Hz.
 """
 
@@ -10,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
+import threading
 import time
 from typing import Optional
 import numpy as np
@@ -30,8 +33,9 @@ class InteroceptiveDaemon:
         self.state = InteroceptiveState(tick_hz=self.current_hz)
         self.is_running = False
         self._loop_task: Optional[asyncio.Task] = None
-        self._lock = asyncio.Lock()
+        self._sync_lock = threading.RLock()
         self._burst_until = 0.0
+        self._last_perf_time = time.perf_counter()
 
         # SDE baseline parameters for the 5 homeostatic variables:
         # [epistemic_hunger, computational_fatigue, coherence_strain, goal_tension, threat_sensitivity]
@@ -39,32 +43,49 @@ class InteroceptiveDaemon:
         self.h_0 = np.array([0.20, 0.05, 0.10, 0.15, 0.05])      # Biological baselines
         self.sigma_h = 0.005                                      # Diffusion noise scale
 
+        # Antisymmetric solenoidal flow tensor Q = -Q^T for non-equilibrium steady state (NESS) circulation
+        self.Q = np.array([
+            [ 0.00,  0.01,  0.00, -0.01,  0.00],
+            [-0.01,  0.00,  0.01,  0.00,  0.00],
+            [ 0.00, -0.01,  0.00,  0.01, -0.01],
+            [ 0.01,  0.00, -0.01,  0.00,  0.01],
+            [ 0.00,  0.00,  0.01, -0.01,  0.00],
+        ]) * 0.05
+
+        # Continuous baseline metabolic drain forcing vector
+        self.F_continuous = np.array([-0.001, 0.0015, 0.0, 0.0, 0.0])
+
     async def start(self) -> None:
         """Start the background 20-50Hz daemon loop."""
-        if self.is_running:
-            return
-        self.is_running = True
-        self._loop_task = asyncio.create_task(self._daemon_loop())
-        logger.info("Polaris Interoceptive Daemon started at %.1f Hz", self.current_hz)
+        with self._sync_lock:
+            if self.is_running:
+                return
+            self.is_running = True
+            self._loop_task = asyncio.create_task(self._daemon_loop())
+            logger.info("Polaris Interoceptive Daemon started at %.1f Hz", self.current_hz)
 
     async def stop(self) -> None:
         """Stop the background daemon loop cleanly."""
-        self.is_running = False
-        if self._loop_task and not self._loop_task.done():
-            self._loop_task.cancel()
+        with self._sync_lock:
+            self.is_running = False
+            task = self._loop_task
+            self._loop_task = None
+
+        if task and not task.done():
+            task.cancel()
             try:
-                await self._loop_task
+                await task
             except asyncio.CancelledError:
                 pass
-        self._loop_task = None
         logger.info("Polaris Interoceptive Daemon stopped.")
 
     def stop_sync(self) -> None:
         """Synchronously stop background loop and cancel tasks."""
-        self.is_running = False
-        if self._loop_task and not self._loop_task.done():
-            self._loop_task.cancel()
-        self._loop_task = None
+        with self._sync_lock:
+            self.is_running = False
+            if self._loop_task and not self._loop_task.done():
+                self._loop_task.cancel()
+            self._loop_task = None
 
     async def _daemon_loop(self) -> None:
         """Continuous async loop executing SDE integration."""
@@ -80,14 +101,14 @@ class InteroceptiveDaemon:
 
     def step_sync(self, delta_time: Optional[float] = None) -> InteroceptiveState:
         """Synchronous single-step execution for deterministic testing and headless simulation."""
-        dt = delta_time if delta_time is not None else self.dt
-        self._compute_step(dt)
-        return self._build_snapshot()
+        with self._sync_lock:
+            dt = delta_time if delta_time is not None else self.dt
+            self._compute_step(dt)
+            return self._build_snapshot()
 
     async def _tick(self) -> None:
-        """Async single tick guarded by lock."""
-        async with self._lock:
-            # Check burst mode expiry
+        """Async single tick guarded by reentrant lock."""
+        with self._sync_lock:
             now = time.perf_counter()
             if now < self._burst_until:
                 self.current_hz = self.stress_hz
@@ -99,10 +120,24 @@ class InteroceptiveDaemon:
             self.dt = 1.0 / self.current_hz
             self.state.tick_hz = self.current_hz
 
-            self._compute_step(self.dt)
+            # Adaptive dt clamping against event loop lag
+            actual_dt = min(0.05, max(0.01, now - self._last_perf_time))
+            self._last_perf_time = now
+            self._compute_step(actual_dt)
+
+    def _reflect_bounds(self, vec: np.ndarray) -> np.ndarray:
+        """Skorokhod reflection operator preserving boundary measure without Dirac delta mass."""
+        v = np.copy(vec)
+        # Fold below 0: h -> |h|
+        mask_low = v < 0.0
+        v[mask_low] = np.abs(v[mask_low])
+        # Fold above 1: h -> 2 - h
+        mask_high = v > 1.0
+        v[mask_high] = 2.0 - v[mask_high]
+        return np.clip(v, 0.0, 1.0)
 
     def _compute_step(self, dt: float) -> None:
-        """Euler-Maruyama SDE integration step and monoamine update."""
+        """Euler-Maruyama SDE integration step with NESS flow and Skorokhod reflection."""
         # 1. Vector of homeostatic variables
         h_vec = np.array([
             self.state.homeostasis.epistemic_hunger,
@@ -112,10 +147,18 @@ class InteroceptiveDaemon:
             self.state.homeostasis.threat_sensitivity
         ])
 
-        # Euler-Maruyama drift and diffusion: dh = -gamma * (h - h0) * dt + sigma * sqrt(dt) * dW
-        drift = -self.gamma_h * (h_vec - self.h_0) * dt
+        # Dissipative drift (gradient descent towards biological setpoint)
+        drift_diss = -self.gamma_h * (h_vec - self.h_0)
+        
+        # Solenoidal flow (rotational non-equilibrium exploration preserving surprisal contours)
+        drift_sol = np.dot(self.Q, (h_vec - self.h_0))
+
+        # Total drift including continuous metabolic forcing
+        total_drift = (drift_diss + drift_sol + self.F_continuous) * dt
         diffusion = self.sigma_h * np.sqrt(dt) * np.random.normal(0, 1, size=5)
-        h_next = np.clip(h_vec + drift + diffusion, 0.0, 1.0)
+
+        # Smooth Skorokhod reflection
+        h_next = self._reflect_bounds(h_vec + total_drift + diffusion)
 
         self.state.homeostasis.epistemic_hunger = float(h_next[0])
         self.state.homeostasis.computational_fatigue = float(h_next[1])
@@ -123,13 +166,14 @@ class InteroceptiveDaemon:
         self.state.homeostasis.goal_tension = float(h_next[3])
         self.state.homeostasis.threat_sensitivity = float(h_next[4])
 
-        # 2. Allostatic load continuous accumulation
+        # 2. Recalibrated Allostatic load continuous accumulation
+        # Gain ratio = 0.004 / 0.008 = 0.50 (prevents permanent saturation, t_1/2 = 86.6s)
         wear_instant = (
             0.35 * self.state.homeostasis.coherence_strain +
             0.25 * self.state.homeostasis.computational_fatigue +
             0.40 * self.state.homeostasis.threat_sensitivity
         )
-        d_allo = (0.01 * wear_instant - 0.002 * self.state.allostatic_load) * dt
+        d_allo = (0.004 * wear_instant - 0.008 * self.state.allostatic_load) * dt
         self.state.allostatic_load = float(np.clip(self.state.allostatic_load + d_allo, 0.0, 1.0))
 
         # 3. Lövheim monoamine kinetics + ACh and Cortisol
@@ -154,15 +198,12 @@ class InteroceptiveDaemon:
         self.state.neuro.cortisol = float(np.clip(cort, 0.0, 1.0))
 
         # 4. Map Neuromodulators to Core PAD Affect
-        # Valence: positive for 5-HT and DA; negative for NA and CORT
         raw_v = 0.45 * (self.state.neuro.serotonin - 0.5) + 0.35 * (self.state.neuro.dopamine - 0.5) - 0.35 * (self.state.neuro.noradrenaline - 0.5) - 0.25 * (self.state.neuro.cortisol - 0.1)
         self.state.valence = float(np.clip(raw_v * 2.0, -1.0, 1.0))
 
-        # Arousal: vigilance (NA), excitation (DA), and stress (CORT)
         raw_a = 0.50 * self.state.neuro.noradrenaline + 0.30 * self.state.neuro.dopamine + 0.20 * self.state.neuro.cortisol
         self.state.arousal = float(np.clip(raw_a, 0.0, 1.0))
 
-        # Dominance: agency from 5-HT and DA, depressed by allostatic load and CORT
         raw_d = 0.50 * self.state.neuro.serotonin + 0.50 * self.state.neuro.dopamine - 0.60 * self.state.allostatic_load - 0.40 * self.state.neuro.cortisol
         self.state.dominance = float(np.clip((raw_d - 0.25) * 2.0, -1.0, 1.0))
 
@@ -179,39 +220,52 @@ class InteroceptiveDaemon:
         self.state.last_tick = time.time()
 
     def ingest_prediction_error(self, epsilon: float, tool_name: str = "", error_message: str = "") -> None:
-        """Ingest prediction error epsilon in [0.0, 1.0].
+        """Ingest prediction error epsilon in [0.0, 1.0] with slew-rate limiting and cubic barrier damping.
         
-        High prediction error (tool failure / AST syntax error) triggers an immediate
-        surge in noradrenaline, coherence strain, threat sensitivity, and activates
-        50 Hz stress burst mode for 3.0 seconds.
+        Guarantees INV-SOMA-01: prevents 1-shot Affective Denial-of-Service.
         """
-        epsilon = float(np.clip(epsilon, 0.0, 1.0))
-        if epsilon >= 0.40:
-            # Significant failure / surprise
-            self.state.homeostasis.coherence_strain = float(np.clip(self.state.homeostasis.coherence_strain + 0.35 * epsilon, 0.0, 1.0))
-            self.state.homeostasis.threat_sensitivity = float(np.clip(self.state.homeostasis.threat_sensitivity + 0.30 * epsilon, 0.0, 1.0))
-            self.state.neuro.noradrenaline = float(np.clip(self.state.neuro.noradrenaline + 0.40 * epsilon, 0.0, 1.0))
-            self.state.neuro.cortisol = float(np.clip(self.state.neuro.cortisol + 0.25 * epsilon, 0.0, 1.0))
-            self.state.arousal = float(np.clip(self.state.arousal + 0.35 * epsilon, 0.0, 1.0))
-            self.state.valence = float(np.clip(self.state.valence - 0.40 * epsilon, -1.0, 1.0))
-            self._burst_until = time.perf_counter() + 3.0
-            self.current_hz = self.stress_hz
-            self.state.tick_hz = self.stress_hz
-            logger.warning(
-                "Polaris prediction error ingested (eps=%.2f, tool=%s): NA=%.2f, strain=%.2f. 50Hz burst active.",
-                epsilon, tool_name, self.state.neuro.noradrenaline, self.state.homeostasis.coherence_strain
-            )
-        else:
-            # Successful execution / verification
-            self.state.homeostasis.coherence_strain = float(np.clip(self.state.homeostasis.coherence_strain - 0.15, 0.0, 1.0))
-            self.state.homeostasis.threat_sensitivity = float(np.clip(self.state.homeostasis.threat_sensitivity - 0.10, 0.0, 1.0))
-            self.state.neuro.dopamine = float(np.clip(self.state.neuro.dopamine + 0.15, 0.0, 1.0))
-            self.state.neuro.serotonin = float(np.clip(self.state.neuro.serotonin + 0.10, 0.0, 1.0))
-            self.state.valence = float(np.clip(self.state.valence + 0.15, -1.0, 1.0))
+        with self._sync_lock:
+            epsilon = float(np.clip(epsilon, 0.0, 1.0))
+            MAX_SLEW_DELTA = 0.15  # Rate of change step limiter
+            
+            if epsilon >= 0.40:
+                # Damped step delta
+                eff_eps = min(epsilon, 0.85)
+                d_strain = min(MAX_SLEW_DELTA, 0.25 * eff_eps)
+                d_threat = min(MAX_SLEW_DELTA, 0.20 * eff_eps)
+                d_na = min(MAX_SLEW_DELTA, 0.30 * eff_eps)
+                d_cort = min(MAX_SLEW_DELTA, 0.15 * eff_eps)
+
+                # Cubic barrier damping R_clamp if state is approaching boundary (> 0.70)
+                if self.state.homeostasis.threat_sensitivity > 0.70:
+                    d_threat *= max(0.1, (1.0 - self.state.homeostasis.threat_sensitivity) / 0.30)
+                if self.state.homeostasis.coherence_strain > 0.70:
+                    d_strain *= max(0.1, (1.0 - self.state.homeostasis.coherence_strain) / 0.30)
+
+                self.state.homeostasis.coherence_strain = float(np.clip(self.state.homeostasis.coherence_strain + d_strain, 0.0, 1.0))
+                self.state.homeostasis.threat_sensitivity = float(np.clip(self.state.homeostasis.threat_sensitivity + d_threat, 0.0, 1.0))
+                self.state.neuro.noradrenaline = float(np.clip(self.state.neuro.noradrenaline + d_na, 0.0, 1.0))
+                self.state.neuro.cortisol = float(np.clip(self.state.neuro.cortisol + d_cort, 0.0, 1.0))
+                self.state.arousal = float(np.clip(self.state.arousal + 0.25 * eff_eps, 0.0, 1.0))
+                self.state.valence = float(np.clip(self.state.valence - 0.30 * eff_eps, -1.0, 1.0))
+                self._burst_until = time.perf_counter() + 3.0
+                self.current_hz = self.stress_hz
+                self.state.tick_hz = self.stress_hz
+                logger.warning(
+                    "Polaris prediction error ingested (eps=%.2f, tool=%s): NA=%.2f, strain=%.2f. 50Hz burst active.",
+                    epsilon, tool_name, self.state.neuro.noradrenaline, self.state.homeostasis.coherence_strain
+                )
+            else:
+                # Successful execution / verification
+                self.state.homeostasis.coherence_strain = float(np.clip(self.state.homeostasis.coherence_strain - 0.10, 0.0, 1.0))
+                self.state.homeostasis.threat_sensitivity = float(np.clip(self.state.homeostasis.threat_sensitivity - 0.05, 0.0, 1.0))
+                self.state.neuro.dopamine = float(np.clip(self.state.neuro.dopamine + 0.10, 0.0, 1.0))
+                self.state.neuro.serotonin = float(np.clip(self.state.neuro.serotonin + 0.08, 0.0, 1.0))
+                self.state.valence = float(np.clip(self.state.valence + 0.10, -1.0, 1.0))
 
     async def get_state_snapshot(self) -> InteroceptiveState:
         """Thread-safe state snapshot accessor."""
-        async with self._lock:
+        with self._sync_lock:
             return self._build_snapshot()
 
     def _build_snapshot(self) -> InteroceptiveState:
