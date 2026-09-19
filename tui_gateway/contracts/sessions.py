@@ -689,3 +689,37 @@ class LlmOneshotResult(Result):
 
 method("llm.oneshot", params=LlmOneshotParams, result=LlmOneshotResult,
        doc="Stateless one-shot LLM completion (titles, ideas) on the session's or the task backend.")
+
+
+# ── polaris soma state ────────────────────────────────────────────────────────────────────────
+
+
+class SessionSomaStateParams(ProfileParams):
+    pass
+
+
+class SessionSomaStateResult(Result):
+    """Polaris SOMA instantaneous interoceptive state, neuromodulator levels, and steering hyperparameters."""
+
+    valence: float
+    arousal: float
+    dominance: float
+    allostatic_load: float
+    active_mode: str
+    tick_hz: float
+    epistemic_hunger: float
+    computational_fatigue: float
+    coherence_strain: float
+    goal_tension: float
+    threat_sensitivity: float
+    dopamine: float
+    serotonin: float
+    noradrenaline: float
+    acetylcholine: float
+    cortisol: float
+    hyperparameters: dict[str, JsonValue]
+    soma_tag: str
+
+
+method("session.soma_state", params=SessionSomaStateParams, result=SessionSomaStateResult,
+       doc="Return instantaneous SOMA interoceptive state, neuromodulators, and steering hyperparameters.")

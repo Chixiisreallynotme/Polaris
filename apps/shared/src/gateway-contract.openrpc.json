@@ -3067,6 +3067,24 @@
       }
     },
     {
+      "name": "session.soma_state",
+      "summary": "Return instantaneous SOMA interoceptive state, neuromodulators, and steering hyperparameters.",
+      "params": [
+        {
+          "name": "params",
+          "schema": {
+            "$ref": "#/components/schemas/SessionSomaStateParams"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/SessionSomaStateResult"
+        }
+      }
+    },
+    {
       "name": "session.status",
       "summary": "Rendered /status text for the session.",
       "params": [
@@ -26846,6 +26864,126 @@
         "title": "SessionSetHiddenResult",
         "type": "object"
       },
+      "SessionSomaStateParams": {
+        "additionalProperties": false,
+        "properties": {
+          "profile": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Profile"
+          }
+        },
+        "title": "SessionSomaStateParams",
+        "type": "object"
+      },
+      "SessionSomaStateResult": {
+        "additionalProperties": false,
+        "description": "Polaris SOMA instantaneous interoceptive state, neuromodulator levels, and steering hyperparameters.",
+        "properties": {
+          "valence": {
+            "title": "Valence",
+            "type": "number"
+          },
+          "arousal": {
+            "title": "Arousal",
+            "type": "number"
+          },
+          "dominance": {
+            "title": "Dominance",
+            "type": "number"
+          },
+          "allostatic_load": {
+            "title": "Allostatic Load",
+            "type": "number"
+          },
+          "active_mode": {
+            "title": "Active Mode",
+            "type": "string"
+          },
+          "tick_hz": {
+            "title": "Tick Hz",
+            "type": "number"
+          },
+          "epistemic_hunger": {
+            "title": "Epistemic Hunger",
+            "type": "number"
+          },
+          "computational_fatigue": {
+            "title": "Computational Fatigue",
+            "type": "number"
+          },
+          "coherence_strain": {
+            "title": "Coherence Strain",
+            "type": "number"
+          },
+          "goal_tension": {
+            "title": "Goal Tension",
+            "type": "number"
+          },
+          "threat_sensitivity": {
+            "title": "Threat Sensitivity",
+            "type": "number"
+          },
+          "dopamine": {
+            "title": "Dopamine",
+            "type": "number"
+          },
+          "serotonin": {
+            "title": "Serotonin",
+            "type": "number"
+          },
+          "noradrenaline": {
+            "title": "Noradrenaline",
+            "type": "number"
+          },
+          "acetylcholine": {
+            "title": "Acetylcholine",
+            "type": "number"
+          },
+          "cortisol": {
+            "title": "Cortisol",
+            "type": "number"
+          },
+          "hyperparameters": {
+            "additionalProperties": true,
+            "title": "Hyperparameters",
+            "type": "object"
+          },
+          "soma_tag": {
+            "title": "Soma Tag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "valence",
+          "arousal",
+          "dominance",
+          "allostatic_load",
+          "active_mode",
+          "tick_hz",
+          "epistemic_hunger",
+          "computational_fatigue",
+          "coherence_strain",
+          "goal_tension",
+          "threat_sensitivity",
+          "dopamine",
+          "serotonin",
+          "noradrenaline",
+          "acetylcholine",
+          "cortisol",
+          "hyperparameters",
+          "soma_tag"
+        ],
+        "title": "SessionSomaStateResult",
+        "type": "object"
+      },
       "SessionStatusParams": {
         "additionalProperties": false,
         "properties": {
@@ -28459,6 +28597,126 @@
           }
         },
         "title": "SlashExecResult",
+        "type": "object"
+      },
+      "SomaTelemetryPayload": {
+        "additionalProperties": false,
+        "description": "Real-time SOMA interoceptive state, neuromodulator levels, and steering hyperparameters.",
+        "properties": {
+          "valence": {
+            "title": "Valence",
+            "type": "number"
+          },
+          "arousal": {
+            "title": "Arousal",
+            "type": "number"
+          },
+          "dominance": {
+            "title": "Dominance",
+            "type": "number"
+          },
+          "allostatic_load": {
+            "title": "Allostatic Load",
+            "type": "number"
+          },
+          "active_mode": {
+            "title": "Active Mode",
+            "type": "string"
+          },
+          "tick_hz": {
+            "title": "Tick Hz",
+            "type": "number"
+          },
+          "epistemic_hunger": {
+            "title": "Epistemic Hunger",
+            "type": "number"
+          },
+          "computational_fatigue": {
+            "title": "Computational Fatigue",
+            "type": "number"
+          },
+          "coherence_strain": {
+            "title": "Coherence Strain",
+            "type": "number"
+          },
+          "goal_tension": {
+            "title": "Goal Tension",
+            "type": "number"
+          },
+          "threat_sensitivity": {
+            "title": "Threat Sensitivity",
+            "type": "number"
+          },
+          "dopamine": {
+            "title": "Dopamine",
+            "type": "number"
+          },
+          "serotonin": {
+            "title": "Serotonin",
+            "type": "number"
+          },
+          "noradrenaline": {
+            "title": "Noradrenaline",
+            "type": "number"
+          },
+          "acetylcholine": {
+            "title": "Acetylcholine",
+            "type": "number"
+          },
+          "cortisol": {
+            "title": "Cortisol",
+            "type": "number"
+          },
+          "temperature": {
+            "title": "Temperature",
+            "type": "number"
+          },
+          "top_p": {
+            "title": "Top P",
+            "type": "number"
+          },
+          "min_p": {
+            "title": "Min P",
+            "type": "number"
+          },
+          "repetition_penalty": {
+            "title": "Repetition Penalty",
+            "type": "number"
+          },
+          "reasoning_budget": {
+            "title": "Reasoning Budget",
+            "type": "integer"
+          },
+          "soma_tag": {
+            "title": "Soma Tag",
+            "type": "string"
+          }
+        },
+        "required": [
+          "valence",
+          "arousal",
+          "dominance",
+          "allostatic_load",
+          "active_mode",
+          "tick_hz",
+          "epistemic_hunger",
+          "computational_fatigue",
+          "coherence_strain",
+          "goal_tension",
+          "threat_sensitivity",
+          "dopamine",
+          "serotonin",
+          "noradrenaline",
+          "acetylcholine",
+          "cortisol",
+          "temperature",
+          "top_p",
+          "min_p",
+          "repetition_penalty",
+          "reasoning_budget",
+          "soma_tag"
+        ],
+        "title": "SomaTelemetryPayload",
         "type": "object"
       },
       "SpawnTreeEntry": {
@@ -34415,6 +34673,18 @@
           "name": "payload",
           "schema": {
             "$ref": "#/components/schemas/SkinPayload"
+          }
+        }
+      ]
+    },
+    {
+      "name": "soma.telemetry",
+      "summary": "Real-time SOMA interoceptive state, neuromodulator levels, and steering hyperparameters.",
+      "params": [
+        {
+          "name": "payload",
+          "schema": {
+            "$ref": "#/components/schemas/SomaTelemetryPayload"
           }
         }
       ]

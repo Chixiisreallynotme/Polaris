@@ -2985,6 +2985,30 @@ export interface LlmOneshotParams {
 export interface LlmOneshotResult {
   text: string
 }
+export interface SessionSomaStateParams {
+  profile?: string | null
+}
+/** Polaris SOMA instantaneous interoceptive state, neuromodulator levels, and steering hyperparameters. */
+export interface SessionSomaStateResult {
+  valence: number
+  arousal: number
+  dominance: number
+  allostatic_load: number
+  active_mode: string
+  tick_hz: number
+  epistemic_hunger: number
+  computational_fatigue: number
+  coherence_strain: number
+  goal_tension: number
+  threat_sensitivity: number
+  dopamine: number
+  serotonin: number
+  noradrenaline: number
+  acetylcholine: number
+  cortisol: number
+  hyperparameters: Record<string, unknown>
+  soma_tag: string
+}
 export interface SystemBatteryParams {
   profile?: string | null
 }
@@ -4181,6 +4205,31 @@ export interface PetHatchProgressPayload {
 }
 /** ``change_watcher._CHANGE_WATCHES`` payload fn — ``{}`` for every watch except pet.changed. */
 export type ChangeSignalPayload = Record<string, unknown>
+/** Real-time SOMA interoceptive state, neuromodulator levels, and steering hyperparameters. */
+export interface SomaTelemetryPayload {
+  valence: number
+  arousal: number
+  dominance: number
+  allostatic_load: number
+  active_mode: string
+  tick_hz: number
+  epistemic_hunger: number
+  computational_fatigue: number
+  coherence_strain: number
+  goal_tension: number
+  threat_sensitivity: number
+  dopamine: number
+  serotonin: number
+  noradrenaline: number
+  acetylcholine: number
+  cortisol: number
+  temperature: number
+  top_p: number
+  min_p: number
+  repetition_penalty: number
+  reasoning_budget: number
+  soma_tag: string
+}
 export interface RequestCancelPayload {
   id: string
   method: string
@@ -4529,6 +4578,8 @@ export interface RpcMethods {
   'session.save': { params: SessionSaveParams; result: SessionSaveResult }
   /** Set/clear hidden (out of the default list, still resumable by its owner) on a session + lineage. */
   'session.set_hidden': { params: SessionSetHiddenParams; result: SessionSetHiddenResult }
+  /** Return instantaneous SOMA interoceptive state, neuromodulators, and steering hyperparameters. */
+  'session.soma_state': { params: SessionSomaStateParams; result: SessionSomaStateResult }
   /** Rendered /status text for the session. */
   'session.status': { params: SessionStatusParams; result: SessionStatusResult }
   /** Inject text into the next tool result without interrupting the turn. */
@@ -4798,6 +4849,7 @@ export const RPC_METHODS = [
   'session.resume',
   'session.save',
   'session.set_hidden',
+  'session.soma_state',
   'session.status',
   'session.steer',
   'session.title',
@@ -4993,6 +5045,8 @@ export interface BackendGatewayEventMap {
   'setup.ready': SetupReadyPayload
   /** The active skin moved (name switch or live colour edit); repaint from this palette. */
   'skin.changed': SkinPayload
+  /** Real-time SOMA interoceptive state, neuromodulator levels, and steering hyperparameters. */
+  'soma.telemetry': SomaTelemetryPayload
   /** Transient status line (kind: status, lifecycle, compacting, goal, loop, heartbeat, process, …). */
   'status.update': StatusUpdatePayload
   /** A child finished (status + observability rollup). */
@@ -5084,6 +5138,7 @@ export const GATEWAY_EVENT_TYPES = [
   'sessions.changed',
   'setup.ready',
   'skin.changed',
+  'soma.telemetry',
   'status.update',
   'subagent.complete',
   'subagent.progress',

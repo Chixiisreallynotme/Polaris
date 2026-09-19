@@ -15,6 +15,7 @@ from .daemon import InteroceptiveDaemon
 from .kinetics import InteroceptiveState
 from .registry import ProfileDaemonRegistry
 from .steering import ParameterSteeringEngine
+from .somatic_reranker import AffectiveMemoryReranker, MemoryEpisode, SomaticEnvelope, RerankedMemory
 
 logger = logging.getLogger(__name__)
 
@@ -27,7 +28,7 @@ def get_daemon(profile_id: Optional[str] = None) -> InteroceptiveDaemon:
 def _on_llm_request_middleware(request: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]:
     """LLM request middleware callback.
     
-    Dynamically modulates temperature, top_p, min_p, and reasoning token budget
+    Dynamically modulates temperature, top_p, min_p, repetition_penalty, and reasoning token budget
     based on the current interoceptive state, and injects the ephemeral SOMA micro-tag
     strictly into the last user turn.
     """
@@ -40,14 +41,22 @@ def _on_llm_request_middleware(request: Dict[str, Any], **kwargs: Any) -> Dict[s
     mod_request = dict(request)
     mod_request["temperature"] = params["temperature"]
     mod_request["top_p"] = params["top_p"]
+    mod_request["repetition_penalty"] = params["repetition_penalty"]
 
     # Provide extra sampling knobs for supported providers
     extra = dict(mod_request.get("extra_body") or {})
     extra["min_p"] = params["min_p"]
+    extra["repetition_penalty"] = params["repetition_penalty"]
+
+    # Standardize reasoning token budget across model families
+    budget = params["reasoning_budget"]
+    extra["max_completion_tokens"] = budget
+    extra["thinking"] = {"type": "enabled", "budget_tokens": budget}
     extra["polaris_soma"] = {
-        "reasoning_budget": params["reasoning_budget"],
+        "reasoning_budget": budget,
         "active_mode": state.active_mode,
         "allostatic_load": state.allostatic_load,
+        "repetition_penalty": params["repetition_penalty"],
     }
     mod_request["extra_body"] = extra
 
@@ -56,10 +65,41 @@ def _on_llm_request_middleware(request: Dict[str, Any], **kwargs: Any) -> Dict[s
     if isinstance(messages, list) and messages:
         mod_request["messages"] = ParameterSteeringEngine.inject_tag_into_user_turn(messages, tag)
 
+    # Best-effort broadcast to tui_gateway subscribers
+    try:
+        from tui_gateway.server import _emit
+        session_id = request.get("session_id", "")
+        _emit("soma.telemetry", session_id, {
+            "valence": state.valence,
+            "arousal": state.arousal,
+            "dominance": state.dominance,
+            "allostatic_load": state.allostatic_load,
+            "active_mode": state.active_mode,
+            "tick_hz": state.tick_hz,
+            "epistemic_hunger": state.homeostasis.epistemic_hunger,
+            "computational_fatigue": state.homeostasis.computational_fatigue,
+            "coherence_strain": state.homeostasis.coherence_strain,
+            "goal_tension": state.homeostasis.goal_tension,
+            "threat_sensitivity": state.homeostasis.threat_sensitivity,
+            "dopamine": state.neuro.dopamine,
+            "serotonin": state.neuro.serotonin,
+            "noradrenaline": state.neuro.noradrenaline,
+            "acetylcholine": state.neuro.acetylcholine,
+            "cortisol": state.neuro.cortisol,
+            "temperature": params["temperature"],
+            "top_p": params["top_p"],
+            "min_p": params["min_p"],
+            "repetition_penalty": params["repetition_penalty"],
+            "reasoning_budget": params["reasoning_budget"],
+            "soma_tag": tag,
+        })
+    except Exception:
+        pass
+
     return {
         "request": mod_request,
         "source": "polaris_soma",
-        "reason": f"dynamic_somatic_steering (mode={state.active_mode}, T={params['temperature']})"
+        "reason": f"dynamic_somatic_steering (mode={state.active_mode}, T={params['temperature']}, rep_pen={params['repetition_penalty']})"
     }
 
 
@@ -77,7 +117,6 @@ def _on_post_tool_call(tool_name: str = "", args: Any = None, result: Any = None
         is_failure = True
         err_text = "tool returned None"
     elif isinstance(result, str):
-        # Look for explicit errors or tool failure indicators
         lower = result.lower()
         if (
             "error:" in lower
@@ -126,3 +165,16 @@ def register(ctx: Any) -> None:
     ctx.register_hook("post_tool_call", _on_post_tool_call)
     ctx.register_hook("on_session_end", _on_session_end)
     logger.info("Polaris SOMA Plugin registered successfully.")
+
+
+__all__ = [
+    "get_daemon",
+    "InteroceptiveDaemon",
+    "InteroceptiveState",
+    "ParameterSteeringEngine",
+    "AffectiveMemoryReranker",
+    "MemoryEpisode",
+    "SomaticEnvelope",
+    "RerankedMemory",
+    "register",
+]

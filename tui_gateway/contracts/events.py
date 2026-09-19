@@ -690,6 +690,40 @@ event("platforms.changed", ChangeSignalPayload, doc="gateway_state.json moved; r
 event("pairing.changed", ChangeSignalPayload, doc="Pairing state moved; refetch pairing.")
 event("bot_relay.outbox.pending", ChangeSignalPayload, doc="A bot-relay outbox envelope is queued; drain it.")
 
+# ── polaris interoceptive telemetry ──────────────────────────────────────────────────────────
+
+
+class SomaTelemetryPayload(Payload):
+    """Real-time SOMA interoceptive state, neuromodulator levels, and steering hyperparameters."""
+
+    valence: float
+    arousal: float
+    dominance: float
+    allostatic_load: float
+    active_mode: str
+    tick_hz: float
+    epistemic_hunger: float
+    computational_fatigue: float
+    coherence_strain: float
+    goal_tension: float
+    threat_sensitivity: float
+    dopamine: float
+    serotonin: float
+    noradrenaline: float
+    acetylcholine: float
+    cortisol: float
+    temperature: float
+    top_p: float
+    min_p: float
+    repetition_penalty: float
+    reasoning_budget: int
+    soma_tag: str
+
+
+event("soma.telemetry", SomaTelemetryPayload,
+      doc="Real-time SOMA interoceptive state, neuromodulator levels, and steering hyperparameters.")
+
+
 
 __all__ = [
     "BillingBlock", "BillingStepUpVerificationPayload", "BrowserControllerCancelPayload",
@@ -706,5 +740,5 @@ __all__ = [
     "StreamDeltaPayload", "SubagentEventPayload", "SubagentOutputTailEntry", "TerminalClosePayload",
     "TerminalOutputPayload", "TipShowPayload", "TodoUpdatedPayload", "ToolCompletePayload",
     "ToolGeneratingPayload", "ToolOutputRiskPayload", "ToolStartPayload", "TurnStatus", "VoiceStatusPayload",
-    "VoiceTranscriptPayload", "WakeDetectedPayload",
+    "VoiceTranscriptPayload", "WakeDetectedPayload", "SomaTelemetryPayload",
 ]

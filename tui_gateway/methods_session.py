@@ -2245,3 +2245,51 @@ def _(rid, params: dict) -> dict:
 def register(server) -> None:
     """Publish this module's helpers onto ``server`` (rebound to its globals) and install handlers."""
     bind_module(globals(), server, skip=("_",))
+
+
+@method("session.soma_state")
+def _(rid, params: dict) -> dict:
+    """Return instantaneous SOMA interoceptive state, neuromodulator levels, and steering hyperparameters."""
+    try:
+        from plugins.polaris_soma import get_daemon
+        from plugins.polaris_soma.steering import ParameterSteeringEngine
+
+        profile_id = params.get("profile")
+        daemon = get_daemon(profile_id)
+        state = daemon._build_snapshot()
+        hyperparams = ParameterSteeringEngine.compute_hyperparameters(state)
+        tag = ParameterSteeringEngine.format_micro_payload(state)
+
+        telemetry_payload = {
+            "valence": state.valence,
+            "arousal": state.arousal,
+            "dominance": state.dominance,
+            "allostatic_load": state.allostatic_load,
+            "active_mode": state.active_mode,
+            "tick_hz": state.tick_hz,
+            "epistemic_hunger": state.homeostasis.epistemic_hunger,
+            "computational_fatigue": state.homeostasis.computational_fatigue,
+            "coherence_strain": state.homeostasis.coherence_strain,
+            "goal_tension": state.homeostasis.goal_tension,
+            "threat_sensitivity": state.homeostasis.threat_sensitivity,
+            "dopamine": state.neuro.dopamine,
+            "serotonin": state.neuro.serotonin,
+            "noradrenaline": state.neuro.noradrenaline,
+            "acetylcholine": state.neuro.acetylcholine,
+            "cortisol": state.neuro.cortisol,
+            "temperature": hyperparams["temperature"],
+            "top_p": hyperparams["top_p"],
+            "min_p": hyperparams["min_p"],
+            "repetition_penalty": hyperparams["repetition_penalty"],
+            "reasoning_budget": hyperparams["reasoning_budget"],
+            "soma_tag": tag,
+        }
+        _emit("soma.telemetry", params.get("session_id", ""), telemetry_payload)
+
+        rpc_result = {
+            **telemetry_payload,
+            "hyperparameters": hyperparams,
+        }
+        return _ok(rid, rpc_result)
+    except Exception as exc:
+        return _err(rid, 5000, str(exc))

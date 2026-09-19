@@ -87,3 +87,15 @@ Started: 2026-09-19 17:18:00
 - Recalibrated allostatic load kinetics with gain ratio 0.004 / 0.008 = 0.50 (half-life t_1/2 = 86.6s), preventing permanent fatigue saturation under continuous operation.
 - Fixed NameError `_GLOBAL_DAEMON` in `plugins/polaris_soma/__init__.py` using ProfileDaemonRegistry.
 - Added comprehensive mathematical, thermodynamic, and numerical invariant tests in `tests/polaris/test_soma_sde.py` (6/6 passed, 43/43 total in tests/polaris/).
+
+## [2026-09-19 21:54:00] - US-007: Neuromodulator Steering, Gateway Wire Contract & Damasio Reranker
+- Expanded Temperature range to [0.10, 1.20] with Yerkes-Dodson inverted-U adrenergic modulation in `plugins/polaris_soma/steering.py`.
+- Implemented dynamic repetition penalty [1.0, 1.60] derived from striatal D2/D1 balance with 5-HT1A dampening.
+- Precision-scaled Min-P [0.02, 0.18] driven by ACh * NA and allostatic wear.
+- Mapped test-time reasoning budget to provider thinking parameters (`thinking: {"type": "enabled", "budget_tokens": budget}`) and `max_completion_tokens`.
+- Declared `SomaTelemetryPayload` and registered `soma.telemetry` event in `tui_gateway/contracts/events.py`.
+- Regenerated TypeScript gateway contract (`apps/shared/src/gateway-contract.generated.ts`) and OpenRPC schema via `scripts/gen_gateway_contracts.py`.
+- Registered `session.soma_state` RPC endpoint in `tui_gateway/methods_session.py`.
+- Installed and exported `AffectiveMemoryReranker` in `plugins/polaris_soma/somatic_reranker.py`.
+- Added comprehensive unit tests in `tests/polaris/test_steering.py` (6/6 passed, 49/49 total in tests/polaris/).
+- Verified 100% gateway contract completeness in `tests/tui_gateway/contracts/test_generated.py`.
