@@ -989,6 +989,13 @@ app.include_router(_analytics_routes.router)
 app.include_router(_chat_ws_routes.router)
 app.include_router(_dashboard_ui_routes.router)
 
+# Polaris Sovereign Companion Cockpit & Telemetry Routes (/api/polaris/*)
+try:
+    from plugins.polaris_a2ui.router import polaris_router as _polaris_router
+    app.include_router(_polaris_router)
+except Exception as _exc:
+    _log.warning("Polaris cockpit router deferred: %s", _exc)
+
 # Plugin API routes and the dashboard auth routes (/login, /auth/*, /api/auth/*)
 # mount before the SPA catch-all so /{full_path:path} doesn't swallow them. Auth
 # routes are always mounted — the gate middleware decides enforcement.

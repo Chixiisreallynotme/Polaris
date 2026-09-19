@@ -13,20 +13,15 @@ from typing import Any, Callable, Dict, Optional
 
 from .daemon import InteroceptiveDaemon
 from .kinetics import InteroceptiveState
+from .registry import ProfileDaemonRegistry
 from .steering import ParameterSteeringEngine
 
 logger = logging.getLogger(__name__)
 
-# Process-wide daemon instance (managed via lifecycle hooks)
-_GLOBAL_DAEMON: Optional[InteroceptiveDaemon] = None
 
-
-def get_daemon() -> InteroceptiveDaemon:
-    """Retrieve or create the process-wide Interoceptive Daemon."""
-    global _GLOBAL_DAEMON
-    if _GLOBAL_DAEMON is None:
-        _GLOBAL_DAEMON = InteroceptiveDaemon(base_hz=20.0, stress_hz=50.0)
-    return _GLOBAL_DAEMON
+def get_daemon(profile_id: Optional[str] = None) -> InteroceptiveDaemon:
+    """Retrieve or create the isolated Interoceptive Daemon for the active profile."""
+    return ProfileDaemonRegistry.get_daemon(profile_id)
 
 
 def _on_llm_request_middleware(request: Dict[str, Any], **kwargs: Any) -> Dict[str, Any]:

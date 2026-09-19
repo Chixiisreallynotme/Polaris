@@ -1,0 +1,71 @@
+name: Polaris Nightly Upstream Sync
+
+on:
+  schedule:
+    # Run every night at 03:00 UTC
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run execution (skip push)'
+        required: false
+        default: false
+        type: boolean
+      skip_tests:
+        description: 'Skip test suite validation'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  sync-upstream:
+    name: Sync Upstream Hermes & Verify Invariants
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Python Runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install uv & Dependencies
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          uv venv
+          source .venv/bin/activate
+          uv pip install -e ".[test]" pytest fastapi uvicorn scipy numpy
+
+      - name: Configure Git Identity
+        run: |
+          git config --global user.name "Polaris Automation Engine"
+          git config --global user.email "polaris-engine@users.noreply.github.com"
+
+      - name: Execute Upstream Synchronization
+        run: |
+          FLAGS=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAGS="$FLAGS --no-push"
+          fi
+          if [ "${{ inputs.skip_tests }}" = "true" ]; then
+            FLAGS="$FLAGS --skip-tests"
+          fi
+          bash scripts/sync_upstream.sh $FLAGS
+
+      - name: Upload Diagnostics on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-failure-diagnostics
+          path: |
+            *.log
+            tests/.pytest_cache/

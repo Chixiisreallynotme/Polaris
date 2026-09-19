@@ -59,6 +59,13 @@ class InteroceptiveDaemon:
         self._loop_task = None
         logger.info("Polaris Interoceptive Daemon stopped.")
 
+    def stop_sync(self) -> None:
+        """Synchronously stop background loop and cancel tasks."""
+        self.is_running = False
+        if self._loop_task and not self._loop_task.done():
+            self._loop_task.cancel()
+        self._loop_task = None
+
     async def _daemon_loop(self) -> None:
         """Continuous async loop executing SDE integration."""
         while self.is_running:
