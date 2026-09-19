@@ -1,0 +1,7 @@
+name: polaris-quarantine
+version: "1.0.0"
+description: "Polaris Autonomous Tool Discovery & SkillSpector Quarantine Engine with capability gap triggers, NVIDIA SkillSpector scanner gating, network-isolated behavioral probing, and fail-closed pre_tool_call guardrails."
+author: "Project Polaris"
+hooks:
+  - pre_tool_call
+  - post_tool_call
