@@ -1,9 +1,14 @@
 import { useState } from 'react'
+import { useStore } from '@nanostores/react'
 
+import { requestComposerFocus, requestComposerInsert } from '@/app/chat/composer/focus'
+import { PolarisStar } from '@/components/brand/polaris-star'
+import { Codicon } from '@/components/ui/codicon'
 import { capitalize, normalize } from '@/lib/text'
+import { cn } from '@/lib/utils'
+import { $somaTelemetry, openSomaDrawer } from '@/store/soma-telemetry'
 
 import introCopyJsonl from './intro-copy.jsonl?raw'
-import { Wordmark } from './wordmark'
 
 type IntroCopy = {
   headline: string
@@ -31,7 +36,7 @@ const FALLBACK_COPY: IntroCopy[] = [
     body: "Bring the code, question, or stuck part. I'll read the room before making changes."
   },
   {
-    headline: 'What should Hermes look at?',
+    headline: 'What should Polaris look at?',
     body: "Send the task, failing path, or half-formed plan. I'll help turn it into action."
   },
   {
@@ -41,6 +46,45 @@ const FALLBACK_COPY: IntroCopy[] = [
   {
     headline: 'What needs attention?',
     body: "Send the context you have. I'll help sort it into a plan or a fix."
+  }
+]
+
+interface CapabilityChip {
+  title: string
+  description: string
+  prompt: string
+  icon: string
+  accent: string
+}
+
+const CAPABILITY_CHIPS: CapabilityChip[] = [
+  {
+    title: 'System Architecture & SOMA',
+    description: 'Inspect 5D Euler-Maruyama SDEs, biophysical monoamines, and Damasio reranking.',
+    prompt: 'Analyze the active SOMA homeostatic state, 5D Euler-Maruyama SDEs, and Damasio somatic marker memory reranking.',
+    icon: 'pulse',
+    accent: 'text-cyan-400 group-hover:text-cyan-300'
+  },
+  {
+    title: 'Security & Cybernetic Firewall',
+    description: 'Audit quarantine isolation layers and verify adversarial injection defenses.',
+    prompt: 'Review cybernetic firewall quarantine layers and verify prompt injection defenses.',
+    icon: 'shield',
+    accent: 'text-amber-400 group-hover:text-amber-300'
+  },
+  {
+    title: 'Theory of Mind & Stylometry',
+    description: 'Evaluate user cognitive load and calibrate response conciseness and depth.',
+    prompt: 'Audit user cognitive load metrics and calibrate response conciseness and technical depth.',
+    icon: 'symbol-method',
+    accent: 'text-purple-400 group-hover:text-purple-300'
+  },
+  {
+    title: 'Autonomous Mission Loop',
+    description: 'Engage Ralph autonomous execution loop on active user stories in prd.json.',
+    prompt: 'Engage Ralph autonomous execution loop on active user stories in prd.json.',
+    icon: 'rocket',
+    accent: 'text-emerald-400 group-hover:text-emerald-300'
   }
 ]
 
@@ -123,7 +167,7 @@ function fallbackCopyForPersonality(personalityKey: string): IntroCopy[] {
       body: "Send the task, file, or rough idea. I'll use your configured voice and keep the work grounded in this repo."
     },
     {
-      headline: `What does ${label} Hermes need to see?`,
+      headline: `What does ${label} Polaris need to see?`,
       body: "Bring the context or the stuck part. I'll adapt to your configured personality."
     },
     {
@@ -131,7 +175,7 @@ function fallbackCopyForPersonality(personalityKey: string): IntroCopy[] {
       body: "Send the problem, file, or idea. I'll follow the personality you've configured."
     },
     {
-      headline: `What should ${label} Hermes tackle?`,
+      headline: `What should ${label} Polaris tackle?`,
       body: "Drop the task here. I'll keep the work grounded in the repo."
     },
     {
@@ -144,8 +188,6 @@ function fallbackCopyForPersonality(personalityKey: string): IntroCopy[] {
 function pickCopy(copies: IntroCopy[], seed = 0): IntroCopy {
   return copies[Math.abs(seed) % copies.length] || FALLBACK_COPY[0]
 }
-
-const WORDMARK = 'HERMES AGENT'
 
 function resolveCopy(personality?: string, seed?: number): IntroCopy {
   const personalityKey = normalizeKey(personality)
@@ -160,16 +202,125 @@ function resolveCopy(personality?: string, seed?: number): IntroCopy {
 export function Intro({ personality, seed }: IntroProps) {
   const [mountSeed] = useState(() => Math.floor(Math.random() * 100000))
   const copy = resolveCopy(personality, mountSeed + (seed ?? 0))
+  const soma = useStore($somaTelemetry)
+
+  const handleChipClick = (promptText: string) => {
+    requestComposerInsert(promptText, { mode: 'block' })
+    requestComposerFocus('active')
+  }
+
+  const mode = soma.active_mode || 'DEFAULT'
+  const isCrisis = mode === 'CRISIS' || Boolean(soma.cold_iron_tripped)
+  const isSeek = mode === 'SEEK'
+  const isFatigue = mode === 'FATIGUE'
+  const isDeepWork = mode === 'DEEP_WORK'
+
+  const pillColorClass = isCrisis
+    ? 'border-red-500/40 bg-red-500/10 text-red-400 hover:bg-red-500/20'
+    : isSeek
+      ? 'border-amber-500/40 bg-amber-500/10 text-amber-300 hover:bg-amber-500/20'
+      : isFatigue
+        ? 'border-yellow-500/40 bg-yellow-500/10 text-yellow-300 hover:bg-yellow-500/20'
+        : isDeepWork
+          ? 'border-blue-500/40 bg-blue-500/10 text-blue-300 hover:bg-blue-500/20'
+          : 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20'
+
+  const dotColorClass = isCrisis
+    ? 'bg-red-500'
+    : isSeek
+      ? 'bg-amber-400'
+      : isFatigue
+        ? 'bg-yellow-400'
+        : isDeepWork
+          ? 'bg-blue-400'
+          : 'bg-cyan-400'
 
   return (
     <div
-      className="pointer-events-none flex w-full min-w-0 flex-col items-center justify-center px-0.5 py-6 text-center text-muted-foreground sm:px-6 lg:px-8"
+      className="flex w-full min-w-0 flex-col items-center justify-center px-4 py-8 text-center text-muted-foreground sm:px-6 lg:px-8 select-none"
       data-slot="aui_intro"
     >
-      <div className="w-full min-w-0">
-        <Wordmark className="mb-1" text={WORDMARK} />
+      <div className="w-full max-w-2xl flex flex-col items-center">
+        {/* Mascot: 8-Point Rounded Star with breathing luminescence */}
+        <div className="relative mb-5 flex items-center justify-center">
+          <div className="absolute -inset-3 rounded-full bg-cyan-500/15 blur-xl transition-opacity duration-1000" />
+          <PolarisStar
+            className="animate-polaris-breathe relative"
+            fill="#F8E9D4"
+            glow
+            glowColor="#00F0FF"
+            size={56}
+          />
+        </div>
 
-        <p className="m-0 text-center leading-normal tracking-tight">{copy.body}</p>
+        {/* Display Typography & Sovereign Identity */}
+        <div className="flex flex-col items-center gap-1.5 mb-3">
+          <h1 className="text-3xl sm:text-4xl font-bold tracking-[0.24em] text-foreground/95 uppercase pl-[0.24em] font-sans">
+            POLARIS
+          </h1>
+          <p className="text-xs uppercase tracking-[0.22em] text-foreground/60 font-semibold">
+            PAUL — Sovereign Autonomous Companion
+          </p>
+        </div>
+
+        {/* SOMA Interoception Stance Pill */}
+        <button
+          className={cn(
+            'pointer-events-auto cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border backdrop-blur-md transition-[transform,background-color,border-color] duration-200 [transition-timing-function:var(--ease-apple-spring)] hover:scale-105 active:scale-95 mb-4 shadow-sm',
+            pillColorClass
+          )}
+          onClick={() => openSomaDrawer()}
+          title="Open SOMA Interoceptive Cockpit"
+          type="button"
+        >
+          <span className="relative flex h-2 w-2">
+            <span
+              className={cn(
+                'animate-ping absolute inline-flex h-full w-full rounded-full opacity-75',
+                dotColorClass
+              )}
+            />
+            <span className={cn('relative inline-flex rounded-full h-2 w-2', dotColorClass)} />
+          </span>
+          <span>{mode}</span>
+          <span className="text-foreground/40">·</span>
+          <span>{`V: ${soma.valence >= 0 ? '+' : ''}${soma.valence.toFixed(2)}`}</span>
+          <span className="text-foreground/40">·</span>
+          <span>{`A: ${soma.arousal.toFixed(2)}`}</span>
+        </button>
+
+        {/* Rotating intro body copy */}
+        <p className="m-0 text-center text-xs leading-relaxed text-muted-foreground/80 max-w-md mb-6">
+          {copy.body}
+        </p>
+
+        {/* Emil Kowalski / Apple Glassmorphism Capability Chips */}
+        <div className="pointer-events-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl text-left">
+          {CAPABILITY_CHIPS.map(chip => (
+            <button
+              className="group relative flex flex-col items-start p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] hover:border-cyan-500/30 backdrop-blur-md cursor-pointer select-none transition-[transform,background-color,border-color,box-shadow] duration-200 [transition-timing-function:var(--ease-apple-spring)] hover:-translate-y-0.5 active:scale-[0.97] hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] text-left"
+              key={chip.title}
+              onClick={() => handleChipClick(chip.prompt)}
+              type="button"
+            >
+              <div className="flex items-center justify-between w-full mb-1">
+                <div className="flex items-center gap-2">
+                  <Codicon className={cn('text-sm', chip.accent)} name={chip.icon} />
+                  <span className="text-xs font-semibold text-foreground/90 tracking-tight group-hover:text-cyan-300 transition-colors">
+                    {chip.title}
+                  </span>
+                </div>
+                <Codicon
+                  className="text-xs text-foreground/30 group-hover:text-cyan-400 group-hover:translate-x-0.5 transition-all duration-150"
+                  name="chevron-right"
+                />
+              </div>
+              <p className="text-[11px] leading-tight text-muted-foreground line-clamp-2">
+                {chip.description}
+              </p>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   )

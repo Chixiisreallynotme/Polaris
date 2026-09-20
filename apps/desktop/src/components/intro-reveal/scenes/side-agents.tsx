@@ -29,7 +29,7 @@ export function SideAgents({ active, side, tick }: SideAgentsProps) {
     >
       <div
         className="mb-3 flex items-center gap-2 text-[0.72rem] uppercase tracking-[0.18em] text-white/50"
-        style={{ fontFamily: "'Collapse', sans-serif" }}
+        style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" }}
       >
         <span
           className="inline-block size-1.5 rounded-full"

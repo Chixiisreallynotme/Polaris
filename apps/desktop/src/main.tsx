@@ -48,7 +48,7 @@ if (import.meta.env.MODE !== 'production' || import.meta.env.VITE_PERF_PROBE ===
 const winParam = new URLSearchParams(window.location.search).get('win')
 
 if (winParam === 'hud') {
-  document.title = 'Hermes HUD'
+  document.title = 'Polaris HUD'
 }
 
 // The `?win=` kinds whose Electron window is `transparent: true` and so paints
@@ -80,6 +80,15 @@ if (winParam === 'overlay') {
   void import('./app/wake-indicator/wake-indicator-root').then(({ mountWakeIndicator }) => mountWakeIndicator())
 } else if (winParam === 'intro') {
   void import('./components/intro-reveal/intro-root').then(({ mountIntroReveal }) => mountIntroReveal())
+} else if (winParam === 'welcome') {
+  void import('./components/chat/intro').then(({ Intro }) => {
+    document.title = 'Polaris'
+    createRoot(document.getElementById('root')!).render(
+      <div className="flex min-h-screen w-full items-center justify-center bg-[#0B0D13] p-8 text-foreground font-sans">
+        <Intro />
+      </div>
+    )
+  })
 } else {
   // CSS animations do not inherit Chromium's JS-loop pause policy. Mirror the
   // main window's visibility state to :root so decorative infinite

@@ -1,5 +1,6 @@
 name: polaris-soma
 version: "1.0.0"
+kind: backend
 description: "Polaris System 1 Interoceptive SDE Daemon (20Hz/50Hz) and Dynamic LLM Sampling Middleware with Lövheim monoamine kinetics, Yerkes-Dodson parameter steering, and KV-cache invariant micro-tags."
 author: "Project Polaris"
 hooks:

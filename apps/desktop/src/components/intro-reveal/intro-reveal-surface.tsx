@@ -72,7 +72,7 @@ export function IntroRevealSurface() {
       <div
         className="pointer-events-none absolute inset-x-0 bottom-[13vh] text-center text-[1.02rem] tracking-[0.34em] text-white/60 uppercase"
         style={{
-          fontFamily: "'Collapse', sans-serif",
+          fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif",
           opacity: everywhere && !brand ? 1 : 0,
           transform: everywhere && !brand ? 'translateY(0)' : 'translateY(12px)',
           transition: `opacity 620ms ${EASE} 180ms, transform 620ms ${EASE} 180ms`
@@ -86,7 +86,7 @@ export function IntroRevealSurface() {
       <button
         className="absolute bottom-6 right-7 text-[0.72rem] uppercase tracking-[0.24em] text-white/40 transition-colors hover:text-white/80"
         onClick={skip}
-        style={{ fontFamily: "'Collapse', sans-serif" }}
+        style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif" }}
         type="button"
       >
         {SKIP}
@@ -164,7 +164,7 @@ function HeroChat({ frame, viewportRef }: HeroChatProps) {
               </span>
               <span
                 className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-white/55"
-                style={{ fontFamily: "'Collapse', sans-serif" }}
+                style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" }}
               >
                 {row.label}
               </span>
@@ -320,7 +320,7 @@ function ViewportNode({ frame, viewportRef }: HeroChatProps) {
       >
         <div
           className="flex items-center justify-between px-3 pt-2.5 text-[0.5rem] uppercase tracking-[0.2em] text-white/30"
-          style={{ fontFamily: "'Collapse', sans-serif" }}
+          style={{ fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif" }}
         >
           <span className="flex items-center gap-1.5">
             <span

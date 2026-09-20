@@ -9,7 +9,8 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-from typing import Any, Callable, Dict, Optional
+import time
+from typing import Any, Callable, Dict, List, Optional
 
 from .daemon import InteroceptiveDaemon
 from .kinetics import InteroceptiveState
@@ -167,6 +168,58 @@ def register(ctx: Any) -> None:
     logger.info("Polaris SOMA Plugin registered successfully.")
 
 
+def rerank_memories_with_soma(
+    memories: List[Dict[str, Any]],
+    profile_id: Optional[str] = None,
+    top_k: int = 5,
+) -> List[Dict[str, Any]]:
+    """Rerank a list of candidate memory dictionaries using active SOMA state."""
+    daemon = get_daemon(profile_id)
+    state = daemon.state
+    reranker = AffectiveMemoryReranker()
+    episodes: List[MemoryEpisode] = []
+    for idx, mem in enumerate(memories):
+        envelope_data = mem.get("somatic_envelope") or {}
+        env = SomaticEnvelope(
+            valence=float(envelope_data.get("valence", 0.0)),
+            arousal=float(envelope_data.get("arousal", 0.3)),
+            dominance=float(envelope_data.get("dominance", 0.5)),
+            allostatic_cost=float(envelope_data.get("allostatic_cost", 0.0)),
+            prediction_error_magnitude=float(envelope_data.get("prediction_error_magnitude", 0.0)),
+            somatic_outcome_score=float(envelope_data.get("somatic_outcome_score", 0.0)),
+            flashbulb_flag=bool(envelope_data.get("flashbulb_flag", False)),
+            consolidation_priority=float(envelope_data.get("consolidation_priority", 1.0)),
+        )
+        episodes.append(
+            MemoryEpisode(
+                memory_id=str(mem.get("id", idx)),
+                content=str(mem.get("content", "")),
+                timestamp=float(mem.get("timestamp", time.time())),
+                semantic_similarity=float(mem.get("score", mem.get("similarity", 0.5))),
+                somatic_envelope=env,
+            )
+        )
+    reranked = reranker.rerank(
+        episodes,
+        current_valence=state.valence,
+        current_arousal=state.arousal,
+        current_dominance=state.dominance,
+        allostatic_load=state.allostatic_load,
+        top_k=top_k,
+    )
+    return [
+        {
+            "id": r.memory_id,
+            "content": r.content,
+            "effective_score": r.effective_score,
+            "semantic_score": r.semantic_score,
+            "affective_congruence": r.affective_congruence,
+            "somatic_reward_component": r.somatic_reward_component,
+        }
+        for r in reranked
+    ]
+
+
 __all__ = [
     "get_daemon",
     "InteroceptiveDaemon",
@@ -176,5 +229,6 @@ __all__ = [
     "MemoryEpisode",
     "SomaticEnvelope",
     "RerankedMemory",
+    "rerank_memories_with_soma",
     "register",
 ]

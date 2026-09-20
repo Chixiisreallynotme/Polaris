@@ -76,12 +76,20 @@ def _on_llm_request_middleware(request: Dict[str, Any], **kwargs: Any) -> Dict[s
 
     mod_request = dict(request)
     extra = dict(mod_request.get("extra_body") or {})
-    extra["polaris_tom"] = {
+    tom_payload: Dict[str, Any] = {
         "cognitive_fatigue": fatigue_score,
         "fatigue_zone": zone,
         "adaptation_strategy": strategy,
         "has_calibrated_style": stylometry_engine.user_centroid is not None,
     }
+
+    if fatigue_score > 0.60:
+        tom_payload["directive"] = "USER FATIGUE ELEVATED: Deliver concise, direct, high-signal response without preamble or redundant exposition."
+        current_max = mod_request.get("max_tokens") or extra.get("max_completion_tokens") or 4096
+        mod_request["max_tokens"] = min(current_max, 1024)
+        extra["max_completion_tokens"] = min(current_max, 1024)
+
+    extra["polaris_tom"] = tom_payload
     mod_request["extra_body"] = extra
 
     return {

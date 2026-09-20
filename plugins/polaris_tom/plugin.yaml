@@ -1,5 +1,6 @@
 name: polaris-tom
 version: "1.0.0"
+kind: backend
 description: "Polaris Theory of Mind (Paul) companion engine with continuous cognitive fatigue tracking, 32D stylometric resonance (Dist <= 0.22), and anticipatory shadow branch execution (<3ms swap latency)."
 author: "Project Polaris"
 middleware:

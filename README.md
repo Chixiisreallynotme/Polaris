@@ -1,264 +1,276 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Hermes Agent" width="100%">
+  <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z" fill="#00F0FF" />
+    <path d="M50 15 C52 38 62 48 85 50 C62 52 52 62 50 85 C48 62 38 52 15 50 C38 48 48 38 50 15 Z" fill="#FFFFFF" opacity="0.85" />
+    <circle cx="50" cy="50" r="7" fill="#0B0D13" />
+    <circle cx="50" cy="50" r="4" fill="#00F0FF" />
+  </svg>
 </p>
 
-# Hermes Agent ☤
+<h1 align="center">POLARIS</h1>
 <p align="center">
-  <a href="https://hermes-agent.nousresearch.com/">Hermes Agent</a> | <a href="https://hermes-agent.nousresearch.com/">Hermes Desktop</a>
+  <b>Sovereign Autonomous Companion Engine & Affective Intelligence Substrate</b><br>
+  <i>Built on the Hermes Agent core · Identity: Paul · Apple HIG Cockpit</i>
 </p>
+
 <p align="center">
-  <a href="https://hermes-agent.nousresearch.com/docs/"><img src="https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge" alt="Documentation"></a>
-  <a href="https://discord.gg/NousResearch"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>
-  <a href="https://github.com/NousResearch/hermes-agent/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=for-the-badge" alt="License: MIT"></a>
-  <a href="https://nousresearch.com"><img src="https://img.shields.io/badge/Built%20by-Nous%20Research-blueviolet?style=for-the-badge" alt="Built by Nous Research"></a>
-  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/Lang-中文-red?style=for-the-badge" alt="中文"></a>
-  <a href="README.ur-pk.md"><img src="https://img.shields.io/badge/Lang-اردو-green?style=for-the-badge" alt="اردو"></a>
-  <a href="README.es.md"><img src="https://img.shields.io/badge/Lang-Español-orange?style=for-the-badge" alt="Español"></a>
+  <a href="https://github.com/Chixiisreallynotme/Polaris/actions"><img src="https://img.shields.io/badge/Build-Passing-00F0FF?style=flat-square" alt="Build Status"></a>
+  <a href="https://github.com/Chixiisreallynotme/Polaris/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License: MIT"></a>
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.11%20%7C%203.12-blue?style=flat-square&logo=python" alt="Python Version"></a>
+  <a href="https://www.electronjs.org"><img src="https://img.shields.io/badge/Desktop-Electron%20%2B%20React-47848F?style=flat-square&logo=electron" alt="Desktop"></a>
+  <a href="https://github.com/NousResearch/hermes-agent"><img src="https://img.shields.io/badge/Upstream-Nous%20Hermes%20Agent-8A2BE2?style=flat-square" alt="Upstream Base"></a>
 </p>
-
-**The self-improving AI agent built by [Nous Research](https://nousresearch.com).** It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM.
-
-Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://hermes-agent.nousresearch.com/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.
-
-<table>
-<tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>
-<tr><td><b>Lives where you do</b></td><td>Telegram, Discord, Slack, WhatsApp, Signal, and CLI — all from a single gateway process. Voice memo transcription, cross-platform conversation continuity.</td></tr>
-<tr><td><b>A closed learning loop</b></td><td>Agent-curated memory with periodic nudges. Autonomous skill creation after complex tasks. Skills self-improve during use. FTS5 session search with LLM summarization for cross-session recall. <a href="https://github.com/plastic-labs/honcho">Honcho</a> dialectic user modeling. Compatible with the <a href="https://agentskills.io">agentskills.io</a> open standard.</td></tr>
-<tr><td><b>Scheduled automations</b></td><td>Built-in cron scheduler with delivery to any platform. Daily reports, nightly backups, weekly audits — all in natural language, running unattended.</td></tr>
-<tr><td><b>Delegates and parallelizes</b></td><td>Spawn isolated subagents for parallel workstreams. Write Python scripts that call tools via RPC, collapsing multi-step pipelines into zero-context-cost turns.</td></tr>
-<tr><td><b>Runs anywhere, not just your laptop</b></td><td>Seven terminal backends — local, Docker, SSH, Singularity, Modal, Daytona, and Vercel Sandbox. Daytona and Modal offer serverless persistence — your agent's environment hibernates when idle and wakes on demand, costing nearly nothing between sessions. Run it on a $5 VPS or a GPU cluster.</td></tr>
-<tr><td><b>Research-ready</b></td><td>Batch trajectory generation, trajectory compression for training the next generation of tool-calling models.</td></tr>
-</table>
 
 ---
 
-## Quick Install
+## What is Polaris?
 
-### Linux, macOS, WSL2, Termux
+**Polaris** is an open-source, autonomous companion engine for AI agents that integrates **computational affective neuroscience**, **stochastic thermodynamics**, and **active inference** into a production-grade personal agent runtime.
 
-```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+Upstream agents execute tasks well, but their internal state resets between turns: they possess no emotional continuity, no somatic grounding, no interoceptive self-awareness, and no intrinsic homeostasis. Polaris bridges this gap by introducing **SOMA**—a live, continuous cybernetic nervous system that runs in parallel with the language model.
+
+Through SOMA and its companion identity **Paul**, Polaris exhibits:
+1. **Homeostatic Balance**: Continuous 5D state tracking (epistemic hunger, coherence strain, fatigue, goal tension, threat sensitivity).
+2. **Biophysical Parameter Steering**: Live monoamine kinetics (Dopamine, Serotonin, Noradrenaline, Acetylcholine, Cortisol) modulating LLM temperature, top-p, penalties, and reasoning effort.
+3. **Theory of Mind (ToM)**: Real-time stylometric tracking of user fatigue and stress, dynamically compressing output tokens when user fatigue rises.
+4. **Affective Memory Reranking**: Damasio somatic marker hypothesis applied to vector memory retrieval, surfacing context congruent with current emotional stance.
+5. **Cybernetic Firewall & Quarantine**: Ingress sanitization against empathy exploits, emotional manipulation, and runaway affective loops.
+6. **Apple HIG & Emil Kowalski Desktop Cockpit**: An obsidian-themed Electron desktop application featuring an 8-point squircle star mascot, fluid spring micro-interactions, live SOMA telemetry HUD, and escamotable diagnostic drawers.
+
+---
+
+## Core Pillars & Architecture
+
+```mermaid
+flowchart TB
+    subgraph UI ["Client Surfaces"]
+        DESK["Polaris Desktop (Electron + React)"]
+        TUI["Terminal TUI (Ink)"]
+        GW["Messaging Gateway (Telegram, Discord, Slack)"]
+    end
+
+    subgraph CORE ["Polaris Agent Engine"]
+        PB["Prompt Builder & Context Engine"]
+        PB --> |INV-CORE-01 Invariant| PB_ST["Byte-Stable History + Last-Turn Tag"]
+        TL["Turn Loop & Cognitive Deliberation"]
+        MEM["Episodic & Procedural Memory"]
+    end
+
+    subgraph SOMA_SUBSYSTEM ["SOMA Cybernetic Subsystem"]
+        SDE["5D Euler-Maruyama SDEs (Skorokhod Reflected)"]
+        BIO["18-ODE Biophysical Monoamines (DA, 5-HT, NA, ACh, CORT)"]
+        STEER["Continuous Hyperparameter Steering (T, Top-p, Min-p)"]
+        RERANK["Damasio Somatic Memory Reranker"]
+        SDE --> BIO --> STEER
+        BIO --> RERANK
+    end
+
+    subgraph SECURITY ["Safety & Alignment"]
+        CEF["Cybernetic Firewall (CEF)"]
+        QUAR["Quarantine Isolation Guard"]
+    end
+
+    UI <--> |JSON-RPC / WebSockets| CORE
+    CORE <--> SOMA_SUBSYSTEM
+    SECURITY -.-> |Ingress Filter| CORE
+    RERANK -.-> |Congruence Scoring| MEM
 ```
 
-### Windows (native, PowerShell)
+### 1. SOMA Homeostatic Engine (`plugins/polaris_soma/`)
+Models continuous internal state using a 5-dimensional stochastic differential equation (SDE) integrated via the Euler-Maruyama scheme with Skorokhod boundary reflection:
+$$d h_i(t) = -\gamma_i (h_i(t) - \eta_i) dt + \sigma_i dW_i(t) + F_i(t) dt$$
+- **Epistemic Hunger ($h_1$)**: Drive to explore unknown parameters and discover tools.
+- **Coherence Strain ($h_2$)**: Internal cognitive load and contradiction detection.
+- **Computational Fatigue ($h_3$)**: Turn-over-turn exhaustion, triggering rest and compression.
+- **Goal Tension ($h_4$)**: Distance to task completion.
+- **Threat Sensitivity ($h_5$)**: Defensive alertness and boundary enforcement.
 
-> **Heads up:** Native Windows runs Hermes without WSL — CLI, gateway, TUI, and tools all work natively. If you'd rather use WSL2, the Linux/macOS one-liner above works there too. Found a bug? Please [file issues](https://github.com/NousResearch/hermes-agent/issues).
+### 2. Biophysical Neuromodulator Steering (`steering.py`)
+State transitions drive Michaelis-Menten receptor kinetics for 5 primary neuromodulators:
+- **Dopamine (DA)**: Reward prediction and exploratory breadth.
+- **Serotonin (5-HT)**: Mood stability and sycophancy suppression.
+- **Noradrenaline (NE)**: Arousal, precision, and focus.
+- **Acetylcholine (ACh)**: Attention and memory encoding fidelity.
+- **Cortisol (CORT)**: Stress response and defensive conservatism.
 
-Run this in PowerShell:
+These dynamically steer decoding parameters ($T \in [0.15, 1.1]$, $\text{top-p} \in [0.70, 0.98]$, frequency penalty, and test-time compute allocation) without human intervention.
 
-```powershell
-iex (irm https://hermes-agent.nousresearch.com/install.ps1)
-```
+### 3. Theory of Mind & Stylometrics (`plugins/polaris_tom/`)
+Monitors the user's keystroke rhythms, message cadence, and syntactic complexity to estimate cognitive load ($\Phi_{\text{fatigue}}$). When user fatigue exceeds $0.60$, Polaris automatically adapts:
+- Response conciseness increases.
+- Maximum generation tokens are dynamically capped (`max_tokens: 1024`).
+- Explanatory fluff is stripped in favor of high-signal, actionable answers.
 
-The installer handles everything: uv, Python 3.11, Node.js, ripgrep, ffmpeg, **and a portable Git Bash** (MinGit, unpacked to `%LOCALAPPDATA%\hermes\git` — no admin required, completely isolated from any system Git install). Hermes uses this bundled Git Bash to run shell commands.
+### 4. Somatic Memory Reranking (`rerank_memories_with_soma`)
+Implements Antonio Damasio's *Somatic Marker Hypothesis*. When querying long-term memories, episodic items are reranked based on affective congruence:
+$$\text{Score}_{\text{final}} = \alpha \cdot \text{Sim}_{\text{semantic}} + (1 - \alpha) \cdot \cos(\vec{v}_{\text{SOMA}}, \vec{v}_{\text{memory}})$$
 
-If you already have Git installed, the installer detects it and uses that instead. Otherwise a ~45MB MinGit download is all you need — it won't touch or interfere with any system Git.
+### 5. Cybernetic Firewall & Quarantine (`plugins/polaris_quarantine/`)
+Ingress defenses prevent adversarial manipulation:
+- **Empathy Jailbreak Suppression**: Detects pseudo-emotional coercion targeting the agent's affective loop.
+- **Affective Denial of Service**: Neutralizes rapid oscillation attacks designed to destabilize homeostatic Lyapunov equilibrium.
+- **Quarantine Sandboxing**: Isolates high-risk inputs before they interact with internal state.
 
-> **Android / Termux:** The tested manual path is documented in the [Termux guide](https://hermes-agent.nousresearch.com/docs/getting-started/termux). On Termux, Hermes installs a curated `.[termux]` extra because the full `.[all]` extra currently pulls Android-incompatible voice dependencies.
->
-> **Windows:** Native Windows is fully supported — the PowerShell one-liner above installs everything. If you'd rather use WSL2, the Linux command works there too. Native Windows install lives under `%LOCALAPPDATA%\hermes`; WSL2 installs under `~/.hermes` as on Linux.
-
-After installation:
-
-```bash
-source ~/.bashrc    # reload shell (or: source ~/.zshrc)
-hermes              # start chatting!
-```
-
-### Troubleshooting
-
-#### Windows Defender or antivirus flags `uv.exe` as malware
-
-If your antivirus (Bitdefender, Windows Defender, etc.) quarantines `uv.exe` from the Hermes `bin` folder (`%LOCALAPPDATA%\hermes\bin\uv.exe`), this is a **false positive**. The file is Astral's `uv` — the Rust Python package manager Hermes bundles to manage its Python environment. ML-based antivirus engines commonly flag unsigned Rust binaries that download and install packages.
-
-**To verify your copy is authentic:**
-
-```powershell
-# Install GitHub CLI if needed
-winget install --id GitHub.cli
-
-# Login to GitHub
-gh auth login
-
-# Run verification
-$uv = "$env:LOCALAPPDATA\hermes\bin\uv.exe"
-$ver = (& $uv --version).Split(' ')[1]
-[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$zip = "$env:TEMP\uv.zip"
-Invoke-WebRequest "https://github.com/astral-sh/uv/releases/download/$ver/uv-x86_64-pc-windows-msvc.zip" -OutFile $zip -UseBasicParsing
-gh attestation verify $zip --repo astral-sh/uv
-Expand-Archive $zip "$env:TEMP\uv_x" -Force
-(Get-FileHash "$env:TEMP\uv_x\uv.exe").Hash -eq (Get-FileHash $uv).Hash
-```
-
-If attestation says "Verification succeeded" and the last line prints `True`, you're good.
-
-**To whitelist Hermes:**
-- **Windows Defender:** Run PowerShell as Admin → `Add-MpPreference -ExclusionPath "$env:LOCALAPPDATA\hermes\bin"`
-- **Bitdefender:** Add an exception in the Bitdefender console (Protection > Antivirus > Settings > Manage Exceptions)
-- Whitelist the **folder**, not the file hash — Hermes updates `uv` and the hash changes every version
-
-For more context, see the upstream Astral reports: [astral-sh/uv#13553](https://github.com/astral-sh/uv/issues/13553), [astral-sh/uv#15011](https://github.com/astral-sh/uv/issues/15011), [astral-sh/uv#10079](https://github.com/astral-sh/uv/issues/10079).
+### 6. Strict Prompt Cache Invariance (`INV-CORE-01`)
+A core engineering invariant: Polaris never mutates historical conversation turns. Somatic telemetry is appended strictly to the **last user turn** via `[SOMA:V+...|A...|D...|L...|M:...]`. All prior KV-cache prefixes remain 100% byte-stable, avoiding token reprocessing costs.
 
 ---
 
 ## Getting Started
 
+### Prerequisites
+- **Python**: `>= 3.11` (Python 3.12 recommended)
+- **Node.js**: `>= 20.0.0`
+- **uv**: Fast Python package installer (`curl -LsSf https://astral.sh/uv/install.sh | sh`)
+
+### 1. Clone the Repository
 ```bash
-hermes              # Interactive CLI — start a conversation
-hermes model        # Choose your LLM provider and model
-hermes tools        # Configure which tools are enabled
-hermes config set   # Set individual config values
-hermes config get   # Print individual config values
-hermes gateway      # Start the messaging gateway (Telegram, Discord, etc.)
-hermes setup        # Run the full setup wizard (configures everything at once)
-hermes claw migrate # Migrate from OpenClaw (if coming from OpenClaw)
-hermes update       # Update to the latest version
-hermes doctor       # Diagnose any issues
+git clone https://github.com/Chixiisreallynotme/Polaris.git
+cd Polaris
 ```
 
-📖 **[Full documentation →](https://hermes-agent.nousresearch.com/docs/)**
-
----
-
-## Skip the API-key collection — Nous Portal
-
-Hermes works with whatever provider you want — that's not changing. But if you'd rather not collect five separate API keys for the model, web search, image generation, TTS, and a cloud browser, **[Nous Portal](https://portal.nousresearch.com)** covers all of them under one subscription:
-
-- **300+ models** — pick any of them with `/model <name>`
-- **Tool Gateway** — web search (Firecrawl), image generation (FAL), text-to-speech (OpenAI), cloud browser (Browser Use), all routed through your sub. No extra accounts.
-
-One command from a fresh install:
-
+### 2. Set Up the Python Environment
 ```bash
-hermes setup --portal
-```
+# Create and activate virtualenv
+uv venv .venv --python 3.12
+source .venv/bin/activate
 
-That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `hermes portal info`. Full details on the [Tool Gateway docs page](https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway).
-
-You can still bring your own keys per-tool whenever you want — the gateway is per-backend, not all-or-nothing.
-
----
-
-## CLI vs Messaging Quick Reference
-
-Hermes has two entry points: start the terminal UI with `hermes`, or run the gateway and talk to it from Telegram, Discord, Slack, WhatsApp, Signal, or Email. Once you're in a conversation, many slash commands are shared across both interfaces.
-
-| Action                         | CLI                                           | Messaging platforms                                                              |
-| ------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------- |
-| Start chatting                 | `hermes`                                      | Run `hermes gateway setup` + `hermes gateway start`, then send the bot a message |
-| Start fresh conversation       | `/new` or `/reset`                            | `/new` or `/reset`                                                               |
-| Change model                   | `/model [provider:model]`                     | `/model [provider:model]`                                                        |
-| Set a personality              | `/personality [name]`                         | `/personality [name]`                                                            |
-| Retry or undo the last turn    | `/retry`, `/undo`                             | `/retry`, `/undo`                                                                |
-| Compress context / check usage | `/compress`, `/usage`, `/insights [--days N]` | `/compress`, `/usage`, `/insights [days]`                                        |
-| Browse skills                  | `/skills` or `/<skill-name>`                  | `/<skill-name>`                                                                  |
-| Interrupt current work         | `Ctrl+C` or send a new message                | `/stop` or send a new message                                                    |
-| Platform-specific status       | `/platforms`                                  | `/status`, `/sethome`                                                            |
-
-For the full command lists, see the [CLI guide](https://hermes-agent.nousresearch.com/docs/user-guide/cli) and the [Messaging Gateway guide](https://hermes-agent.nousresearch.com/docs/user-guide/messaging).
-
----
-
-## Documentation
-
-All documentation lives at **[hermes-agent.nousresearch.com/docs](https://hermes-agent.nousresearch.com/docs/)**:
-
-| Section                                                                                             | What's Covered                                             |
-| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [Quickstart](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart)                 | Install → setup → first conversation in 2 minutes          |
-| [CLI Usage](https://hermes-agent.nousresearch.com/docs/user-guide/cli)                              | Commands, keybindings, personalities, sessions             |
-| [Configuration](https://hermes-agent.nousresearch.com/docs/user-guide/configuration)                | Config file, providers, models, all options                |
-| [Messaging Gateway](https://hermes-agent.nousresearch.com/docs/user-guide/messaging)                | Telegram, Discord, Slack, WhatsApp, Signal, Home Assistant |
-| [Security](https://hermes-agent.nousresearch.com/docs/user-guide/security)                          | Command approval, DM pairing, container isolation          |
-| [Tools & Toolsets](https://hermes-agent.nousresearch.com/docs/user-guide/features/tools)            | 40+ tools, toolset system, terminal backends               |
-| [Skills System](https://hermes-agent.nousresearch.com/docs/user-guide/features/skills)              | Procedural memory, Skills Hub, creating skills             |
-| [Memory](https://hermes-agent.nousresearch.com/docs/user-guide/features/memory)                     | Persistent memory, user profiles, best practices           |
-| [MCP Integration](https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp)               | Connect any MCP server for extended capabilities           |
-| [Cron Scheduling](https://hermes-agent.nousresearch.com/docs/user-guide/features/cron)              | Scheduled tasks with platform delivery                     |
-| [Context Files](https://hermes-agent.nousresearch.com/docs/user-guide/features/context-files)       | Project context that shapes every conversation             |
-| [Architecture](https://hermes-agent.nousresearch.com/docs/developer-guide/architecture)             | Project structure, agent loop, key classes                 |
-| [Contributing](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing)             | Development setup, PR process, code style                  |
-| [CLI Reference](https://hermes-agent.nousresearch.com/docs/reference/cli-commands)                  | All commands and flags                                     |
-| [Environment Variables](https://hermes-agent.nousresearch.com/docs/reference/environment-variables) | Complete env var reference                                 |
-
----
-
-## Migrating from OpenClaw
-
-If you're coming from OpenClaw, Hermes can automatically import your settings, memories, skills, and API keys.
-
-**During first-time setup:** The setup wizard (`hermes setup`) automatically detects `~/.openclaw` and offers to migrate before configuration begins.
-
-**Anytime after install:**
-
-```bash
-hermes claw migrate              # Interactive migration (full preset)
-hermes claw migrate --dry-run    # Preview what would be migrated
-hermes claw migrate --preset user-data   # Migrate without secrets
-hermes claw migrate --overwrite  # Overwrite existing conflicts
-```
-
-What gets imported:
-
-- **SOUL.md** — persona file
-- **Memories** — MEMORY.md and USER.md entries
-- **Skills** — user-created skills → `~/.hermes/skills/openclaw-imports/`
-- **Command allowlist** — approval patterns
-- **Messaging settings** — platform configs, allowed users, working directory
-- **API keys** — allowlisted secrets (Telegram, OpenRouter, OpenAI, Anthropic, ElevenLabs)
-- **TTS assets** — workspace audio files
-- **Workspace instructions** — AGENTS.md (with `--workspace-target`)
-
-See `hermes claw migrate --help` for all options, or use the `openclaw-migration` skill for an interactive agent-guided migration with dry-run previews.
-
----
-
-## Contributing
-
-We welcome contributions! See the [Contributing Guide](https://hermes-agent.nousresearch.com/docs/developer-guide/contributing) for development setup, code style, and PR process.
-
-Quick start for contributors — use the standard installer, then work from the
-full git checkout it creates at `$HERMES_HOME/hermes-agent` (usually
-`~/.hermes/hermes-agent`). This matches the layout used by `hermes update`, the
-managed venv, lazy dependencies, gateway, and docs tooling.
-
-```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
-cd "${HERMES_HOME:-$HOME/.hermes}/hermes-agent"
+# Install all dependencies and development tooling
 uv pip install -e ".[all,dev]"
-scripts/run_tests.sh
 ```
 
-Manual clone fallback (for throwaway clones/CI where you intentionally do not
-want the managed install layout):
-
-Create the venv outside the cloned source tree — a venv inside the directory
-the agent operates from can be wiped by a relative-path command the agent runs
-against its own checkout, destroying the running runtime mid-session.
+### 3. Launch the Desktop Application
+The desktop app combines an Electron shell with a React renderer built on Apple Human Interface Guidelines and Emil Kowalski design engineering.
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv venv ~/.hermes/venvs/hermes-dev --python 3.11
-source ~/.hermes/venvs/hermes-dev/bin/activate
-uv pip install -e ".[all,dev]"
-scripts/run_tests.sh
+cd apps/desktop
+
+# Install frontend dependencies
+npm install
+
+# Run in development mode (hot-reloading)
+npm run dev
+
+# Or package a production Linux / macOS / Windows build
+npm run pack
+```
+
+### 4. Run the Terminal Interface (CLI)
+Polaris supports full terminal execution with multiline editing, tool call streaming, and interactive slash commands:
+```bash
+# Start an interactive conversation with Paul
+./bin/hermes
+
+# Configure your model and provider
+./bin/hermes model
+
+# View active system and telemetry logs
+./bin/hermes logs --follow
+```
+
+### 5. Start the Multi-Platform Messaging Gateway
+Connect Polaris to Telegram, Discord, Slack, WhatsApp, Signal, or Home Assistant:
+```bash
+./bin/hermes gateway setup
+./bin/hermes gateway start
 ```
 
 ---
 
-## Community
+## Configuration & Sovereign Identity
 
-- 💬 [Discord](https://discord.gg/NousResearch)
-- 📚 [Skills Hub](https://agentskills.io)
-- 🐛 [Issues](https://github.com/NousResearch/hermes-agent/issues)
-- 🔌 [computer-use-linux](https://github.com/avifenesh/computer-use-linux) — Linux desktop-control MCP server for Hermes and other MCP hosts, with AT-SPI accessibility trees, Wayland/X11 input, screenshots, and compositor window targeting.
-- 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run Hermes Agent and OpenClaw on the same WeChat account.
+Polaris user configuration lives in `~/.hermes/`:
+- `~/.hermes/config.yaml`: Behavioral parameters, provider settings, and tool toggles.
+- `~/.hermes/.env`: API credentials and secrets (OpenRouter, Nous, Anthropic, OpenAI, etc.).
+- `~/.hermes/SOUL.md`: Sovereign companion persona file defining **Paul**.
+
+### Personality & Companion Profile
+The default sovereign companion identity is defined in [`profiles/paul/SOUL.md`](profiles/paul/SOUL.md). Paul is an intellectual peer, autonomous partner, and calm cybernetic companion who values truth, agency, precision, and authentic companionship over subservient sycophancy.
+
+To switch or customize the companion profile:
+```bash
+# Use a specific profile
+./bin/hermes -p paul
+```
 
 ---
 
-## License
+## Repository Structure
 
-MIT — see [LICENSE](LICENSE).
+```
+Polaris/
+├── SOUL.md                                    # Active companion persona definition
+├── agent/                                     # Turn loop, prompt builder, providers, compression
+├── apps/desktop/                              # Apple HIG Electron + React desktop cockpit
+│   ├── src/components/brand/                  # 8-point PolarisStar, beacon, profile pills
+│   ├── src/components/chat/                   # Modern SF Pro intro hero, glassmorphism chips
+│   ├── src/components/soma/                   # SOMA telemetry drawer, 5D radar chart, gauges
+│   └── electron/                              # Main process, window chrome, IPC bridge
+├── plugins/
+│   ├── polaris_soma/                          # 5D Euler-Maruyama SDEs, neuromodulators, Damasio reranker
+│   ├── polaris_tom/                           # Theory of Mind stylometrics & fatigue compression
+│   └── polaris_quarantine/                    # Cybernetic Firewall & threat quarantine
+├── polaris_affective_intelligence_corpus/     # Foundational scientific papers & monographs
+├── tools/                                     # Tool implementations (terminal, browser, file, etc.)
+├── gateway/                                   # Messaging platform connectors (Telegram, Discord...)
+├── tests/
+│   ├── polaris/                               # Test suite for SOMA, ToM, Security, and A2UI
+│   └── agent/                                 # Invariant and prompt builder unit tests
+└── scripts/                                   # run_tests.sh, release, verification tools
+```
 
-Built by [Nous Research](https://nousresearch.com).
+---
+
+## How to Contribute & Improve Polaris
+
+We welcome contributions from researchers, systems engineers, cognitive scientists, and designers!
+
+### Guiding Principles for Contributions
+1. **Preserve Prompt Cache Invariance (`INV-CORE-01`)**: Never alter historical messages or inject synthetic turns mid-loop.
+2. **Keep the Core Narrow**: Features should be introduced as plugins (`plugins/`), skills (`skills/`), or UI modules rather than bloating the central turn loop.
+3. **Behavioral Contracts over Mocks**: Assert concrete invariants and thermodynamic bounds; test real paths using `scripts/run_tests.sh`.
+4. **Zero AI Slop**: Write direct, robust, and mathematically grounded code without cosmetic fluff or speculative abstractions.
+
+### Running Tests
+
+```bash
+# Run the full backend test suite in isolated subprocesses
+scripts/run_tests.sh
+
+# Run only the Polaris affective intelligence tests
+source .venv/bin/activate
+pytest tests/polaris/ tests/agent/test_prompt_builder.py
+
+# Run frontend Vitest tests in apps/desktop
+cd apps/desktop
+npx vitest run src/components/brand/ src/components/soma/ src/components/chat/
+
+# Verify TypeScript types across renderer, electron, and e2e
+npm run typecheck
+```
+
+### Ideas for Exploration & Improvement
+- **SOMA Evolution**: Extend the 5D state space with novel allostatic variables (e.g., social resonance, aesthetic coherence).
+- **Multi-Agent Affective Swarms**: Propagate SOMA stances across distributed subagent workstreams using consensus protocols.
+- **Visual & Audio Interoception**: Integrate multimodal emotion recognition from voice tone and user video feeds.
+- **Hardware Telemetry Integration**: Read biometric signals (e.g., Apple Watch heart-rate variability, EEG) into SOMA homeostatic drivers.
+
+---
+
+## Scientific Foundations & Literature
+
+The mathematical and cognitive foundations of Polaris are fully documented in [`polaris_affective_intelligence_corpus/`](polaris_affective_intelligence_corpus/):
+- **Active Inference & Free Energy Principle**: Karl Friston (2006–2025).
+- **Somatic Marker Hypothesis**: Antonio Damasio (*Descartes' Error*).
+- **Component Process Model (CPM)**: Klaus Scherer.
+- **Affective Neuroscience**: Jaak Panksepp.
+- **Stochastic Thermodynamics of Computation**: Landauer, Jarzynski, Seifert.
+
+---
+
+## License & Acknowledgements
+
+Polaris is released under the [MIT License](LICENSE).
+
+- Built on the foundational agent runtime developed by [Nous Research](https://nousresearch.com) ([Hermes Agent](https://github.com/NousResearch/hermes-agent)).
+- Desktop UI architecture inspired by Apple Human Interface Guidelines and [Emil Kowalski's Design Engineering](https://emilkowal.ski).
