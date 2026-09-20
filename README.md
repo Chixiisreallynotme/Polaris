@@ -1,10 +1,5 @@
 <p align="center">
-  <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 0 C53 32 68 47 100 50 C68 53 53 68 50 100 C47 68 32 53 0 50 C32 47 47 32 50 0 Z" fill="#00F0FF" />
-    <path d="M50 15 C52 38 62 48 85 50 C62 52 52 62 50 85 C48 62 38 52 15 50 C38 48 48 38 50 15 Z" fill="#FFFFFF" opacity="0.85" />
-    <circle cx="50" cy="50" r="7" fill="#0B0D13" />
-    <circle cx="50" cy="50" r="4" fill="#00F0FF" />
-  </svg>
+  <img src="assets/banner.png" alt="Polaris Logo" width="100%" style="border-radius: 12px; max-width: 720px;">
 </p>
 
 <h1 align="center">POLARIS</h1>
