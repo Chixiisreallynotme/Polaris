@@ -302,3 +302,11 @@ native/fts5_cjk/*.so
 # Disposable profile created by scripts/probe_active_session_exclusivity.py
 .probe-home/
 .skills/
+
+# Local research corpus, planning artifacts & superpowers specs
+/polaris_affective_intelligence_corpus/
+/docs/
+/artifacts/
+/prd.json
+/progress.txt
+/CONTEXT.md
