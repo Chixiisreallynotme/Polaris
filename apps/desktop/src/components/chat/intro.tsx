@@ -270,7 +270,7 @@ export function Intro({ personality, seed }: IntroProps) {
             pillColorClass
           )}
           onClick={() => openSomaDrawer()}
-          title="Open SOMA Interoceptive Cockpit"
+          aria-label="Open SOMA Interoceptive Cockpit"
           type="button"
         >
           <span className="relative flex h-2 w-2">
