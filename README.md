@@ -205,7 +205,6 @@ Polaris/
 │   ├── polaris_soma/                          # 5D Euler-Maruyama SDEs, neuromodulators, Damasio reranker
 │   ├── polaris_tom/                           # Theory of Mind stylometrics & fatigue compression
 │   └── polaris_quarantine/                    # Cybernetic Firewall & threat quarantine
-├── polaris_affective_intelligence_corpus/     # Foundational scientific papers & monographs
 ├── tools/                                     # Tool implementations (terminal, browser, file, etc.)
 ├── gateway/                                   # Messaging platform connectors (Telegram, Discord...)
 ├── tests/
@@ -254,7 +253,7 @@ npm run typecheck
 
 ## Scientific Foundations & Literature
 
-The mathematical and cognitive foundations of Polaris are fully documented in [`polaris_affective_intelligence_corpus/`](polaris_affective_intelligence_corpus/):
+The mathematical and cognitive foundations of Polaris draw upon:
 - **Active Inference & Free Energy Principle**: Karl Friston (2006–2025).
 - **Somatic Marker Hypothesis**: Antonio Damasio (*Descartes' Error*).
 - **Component Process Model (CPM)**: Klaus Scherer.
