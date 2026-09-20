@@ -557,8 +557,9 @@
     --polaris-glass-saturate: 180%;
     --polaris-drawer-blur: 40px;
 
-    /* Emil Kowalski & Apple HIG Physics Timing Curves */
-    --ease-apple-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Emil Kowalski Fluid Physics Timing Curves */
+    --ease-fluid-spring: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-apple-spring: var(--ease-fluid-spring);
     --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
     --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   }

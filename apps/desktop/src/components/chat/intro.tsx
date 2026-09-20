@@ -266,7 +266,7 @@ export function Intro({ personality, seed }: IntroProps) {
         {/* SOMA Interoception Stance Pill */}
         <button
           className={cn(
-            'pointer-events-auto cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border backdrop-blur-md transition-[transform,background-color,border-color] duration-200 [transition-timing-function:var(--ease-apple-spring)] hover:scale-105 active:scale-95 mb-4 shadow-sm',
+            'pointer-events-auto cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border backdrop-blur-md transition-[transform,background-color,border-color] duration-200 [transition-timing-function:var(--ease-fluid-spring)] hover:scale-105 active:scale-95 mb-4 shadow-sm',
             pillColorClass
           )}
           onClick={() => openSomaDrawer()}
@@ -294,11 +294,11 @@ export function Intro({ personality, seed }: IntroProps) {
           {copy.body}
         </p>
 
-        {/* Emil Kowalski / Apple Glassmorphism Capability Chips */}
+        {/* Emil Kowalski Obsidian Glassmorphism Capability Chips */}
         <div className="pointer-events-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl text-left">
           {CAPABILITY_CHIPS.map(chip => (
             <button
-              className="group relative flex flex-col items-start p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] hover:border-cyan-500/30 backdrop-blur-md cursor-pointer select-none transition-[transform,background-color,border-color,box-shadow] duration-200 [transition-timing-function:var(--ease-apple-spring)] hover:-translate-y-0.5 active:scale-[0.97] hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] text-left"
+              className="group relative flex flex-col items-start p-3.5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/[0.08] hover:border-cyan-500/30 backdrop-blur-md cursor-pointer select-none transition-[transform,background-color,border-color,box-shadow] duration-200 [transition-timing-function:var(--ease-fluid-spring)] hover:-translate-y-0.5 active:scale-[0.97] hover:shadow-[0_8px_24px_rgba(0,0,0,0.3)] text-left"
               key={chip.title}
               onClick={() => handleChipClick(chip.prompt)}
               type="button"

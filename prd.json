@@ -1,15 +1,15 @@
 {
   "project": "Polaris Autonomous Harness & Sovereign Companion (Paul)",
   "branchName": "polaris-core",
-  "description": "Recursive Fork & Autonomous Agent Engine based on NousResearch/hermes-agent with Interoceptive SOMA Daemon, SkillSpector Quarantine, Apple HIG Cockpit UI, Theory of Mind / Stylometry, and Zero-Conflict Upstream Sync.",
+  "description": "Recursive Fork & Autonomous Agent Engine based on NousResearch/hermes-agent with Interoceptive SOMA Daemon, SkillSpector Quarantine, Fluid Obsidian Cockpit UI, Theory of Mind / Stylometry, and Zero-Conflict Upstream Sync.",
   "userStories": [
     {
       "id": "US-001",
       "title": "System 1 Interoceptive Daemon & Dynamic Sampling Middleware",
-      "description": "As Polaris, I want an out-of-band 20Hz SDE interoceptive daemon tracking 5 homeostatic variables and L\u00f6vheim monoamine kinetics, coupled with LLM request middleware that dynamically modulates temperature, Top-P, Min-P, and reasoning tokens, so that the agent exhibits biologically grounded allostatic adaptation without invalidating prompt cache prefixes.",
+      "description": "As Polaris, I want an out-of-band 20Hz SDE interoceptive daemon tracking 5 homeostatic variables and Lövheim monoamine kinetics, coupled with LLM request middleware that dynamically modulates temperature, Top-P, Min-P, and reasoning tokens, so that the agent exhibits biologically grounded allostatic adaptation without invalidating prompt cache prefixes.",
       "acceptanceCriteria": [
         "Port polaris_daemon.py into plugins/polaris_soma/ as an asynchronous daemon running at 20 Hz (burst to 50 Hz under stress)",
-        "Implement Euler-Maruyama integration for the 5 homeostatic variables (epistemic hunger, computational fatigue, coherence strain, goal tension, threat sensitivity) and L\u00f6vheim monoamine kinetics (DA, 5-HT, NA, ACh, CORT)",
+        "Implement Euler-Maruyama integration for the 5 homeostatic variables (epistemic hunger, computational fatigue, coherence strain, goal tension, threat sensitivity) and Lövheim monoamine kinetics (DA, 5-HT, NA, ACh, CORT)",
         "Register LLM_REQUEST_MIDDLEWARE via Hermes PluginManager to dynamically modulate Temperature [0.15, 0.95], Top-P [0.75, 0.98], Min-P [0.02, 0.18], and reasoning compute budget [512, 16384] tokens",
         "Inject ephemeral SOMA micro-tag into the last user prompt turn and strip before saving to state.db to guarantee 100% KV-cache prefix hits",
         "Ingest prediction errors on post_tool_call to provoke noradrenaline/strain surges upon tool failure",
@@ -41,11 +41,11 @@
     },
     {
       "id": "US-003",
-      "title": "Apple HIG Overhaul, Emil Kowalski Motion & Polaris North Star Logo",
-      "description": "As Polaris, I want an Apple HIG compliant cockpit UI featuring the 8-point asymmetric Polaris North Star, OLED black/liquid glass aesthetics, Emil Kowalski spring motion, and A2UI streaming deltas so that the interface feels like an ultra-premium sovereign intelligence cockpit.",
+      "title": "Fluid Obsidian Overhaul, Emil Kowalski Motion & Polaris North Star Logo",
+      "description": "As Polaris, I want an ergonomic fluid cockpit UI featuring the 8-point asymmetric Polaris North Star, OLED black/liquid glass aesthetics, Emil Kowalski spring motion, and A2UI streaming deltas so that the interface feels like an ultra-premium sovereign intelligence cockpit.",
       "acceptanceCriteria": [
         "Replace Hermes caduceus logo with the 8-point asymmetric Polaris North Star SVG (phi=1.618, faceted diamond core, cyan #38BDF8 / indigo #6366F1 micro-glow)",
-        "Apply Apple HIG design tokens derived from apple-design-skill: OLED background #060709, card surfaces #0E1117, hairline strokes rgba(255, 255, 255, 0.08)",
+        "Apply fluid design tokens derived from ergonomic guidelines: OLED background #060709, card surfaces #0E1117, hairline strokes rgba(255, 255, 255, 0.08)",
         "Strict typography: SF Pro Display, SF Pro Text, SF Mono, Geist (banning Inter, Roboto, Arial)",
         "Liquid Glass materials: backdrop-blur(28px) saturate(190%) with inner top specular highlight",
         "Integrate Emil Kowalski motion primitives: spring physics (k=180, c=22), Sonner for toasts, Vaul for drawer panels",

@@ -52,7 +52,7 @@ describe('Polaris Chat Empty State (Intro Component)', () => {
     expect($somaDrawerOpen.get()).toBe(true)
   })
 
-  it('renders 4 Apple glassmorphism capability chips and clicking triggers composer insertion and focus', () => {
+  it('renders 4 obsidian glassmorphism capability chips and clicking triggers composer insertion and focus', () => {
     render(<Intro />)
     
     expect(screen.getByText('System Architecture & SOMA')).toBeDefined()

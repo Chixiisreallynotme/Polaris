@@ -3,7 +3,7 @@
 **System Designation:** Polaris Affective Intelligence & Autonomous Agent Engine  
 **Identity:** Paul (Sovereign Companion & Cockpit Agent)  
 **Upstream Base:** Hermes Agent Core (`NousResearch/hermes-agent`)  
-**Design Philosophy:** Apple Human Interface Guidelines (HIG) + Deep Obsidian OLED Glassmorphism + Continuous Synthetic Interoception
+**Design Philosophy:** Fluid Human Interface Ergonomics + Deep Obsidian OLED Glassmorphism + Continuous Synthetic Interoception
 
 ---
 
@@ -37,7 +37,7 @@
 ```
 +-----------------------------------------------------------------------------+
 |                          POLARIS DESKTOP SHELL                              |
-|   (Electron 40 + React 19 + Apple Glassmorphism + Obsidian OLED #0B0D13)     |
+|   (Electron 40 + React 19 + Precision Glassmorphism + Obsidian OLED #0B0D13) |
 |                                                                             |
 |  +-----------------------------------------------------------------------+  |
 |  | Frameless Titlebar (36px): Traffic Lights | Polaris Beacon | Pill     |  |

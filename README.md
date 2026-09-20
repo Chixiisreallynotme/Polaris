@@ -5,7 +5,7 @@
 <h1 align="center">POLARIS</h1>
 <p align="center">
   <b>Sovereign Autonomous Companion Engine & Affective Intelligence Substrate</b><br>
-  <i>Built on the Hermes Agent core · Identity: Paul · Apple HIG Cockpit</i>
+  <i>Built on the Hermes Agent core · Identity: Paul · Fluid Obsidian Cockpit</i>
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@ Through SOMA and its companion identity **Paul**, Polaris exhibits:
 3. **Theory of Mind (ToM)**: Real-time stylometric tracking of user fatigue and stress, dynamically compressing output tokens when user fatigue rises.
 4. **Affective Memory Reranking**: Damasio somatic marker hypothesis applied to vector memory retrieval, surfacing context congruent with current emotional stance.
 5. **Cybernetic Firewall & Quarantine**: Ingress sanitization against empathy exploits, emotional manipulation, and runaway affective loops.
-6. **Apple HIG & Emil Kowalski Desktop Cockpit**: An obsidian-themed Electron desktop application featuring an 8-point squircle star mascot, fluid spring micro-interactions, live SOMA telemetry HUD, and escamotable diagnostic drawers.
+6. **Obsidian Ergonomic Desktop Cockpit**: An obsidian-themed Electron desktop application featuring an 8-point squircle star mascot, Emil Kowalski spring micro-interactions, live SOMA telemetry HUD, and escamotable diagnostic drawers.
 
 ---
 
@@ -135,7 +135,7 @@ uv pip install -e ".[all,dev]"
 ```
 
 ### 3. Launch the Desktop Application
-The desktop app combines an Electron shell with a React renderer built on Apple Human Interface Guidelines and Emil Kowalski design engineering.
+The desktop app combines an Electron shell with a React renderer built on precision ergonomics and Emil Kowalski design engineering.
 
 ```bash
 cd apps/desktop
@@ -196,7 +196,7 @@ To switch or customize the companion profile:
 Polaris/
 ├── SOUL.md                                    # Active companion persona definition
 ├── agent/                                     # Turn loop, prompt builder, providers, compression
-├── apps/desktop/                              # Apple HIG Electron + React desktop cockpit
+├── apps/desktop/                              # Fluid Obsidian Electron + React desktop cockpit
 │   ├── src/components/brand/                  # 8-point PolarisStar, beacon, profile pills
 │   ├── src/components/chat/                   # Modern SF Pro intro hero, glassmorphism chips
 │   ├── src/components/soma/                   # SOMA telemetry drawer, 5D radar chart, gauges
@@ -248,7 +248,7 @@ npm run typecheck
 - **SOMA Evolution**: Extend the 5D state space with novel allostatic variables (e.g., social resonance, aesthetic coherence).
 - **Multi-Agent Affective Swarms**: Propagate SOMA stances across distributed subagent workstreams using consensus protocols.
 - **Visual & Audio Interoception**: Integrate multimodal emotion recognition from voice tone and user video feeds.
-- **Hardware Telemetry Integration**: Read biometric signals (e.g., Apple Watch heart-rate variability, EEG) into SOMA homeostatic drivers.
+- **Hardware Telemetry Integration**: Read biometric signals (e.g., wearable smartwatch heart-rate variability, EEG) into SOMA homeostatic drivers.
 
 ---
 
@@ -268,4 +268,4 @@ The mathematical and cognitive foundations of Polaris are fully documented in [`
 Polaris is released under the [MIT License](LICENSE).
 
 - Built on the foundational agent runtime developed by [Nous Research](https://nousresearch.com) ([Hermes Agent](https://github.com/NousResearch/hermes-agent)).
-- Desktop UI architecture inspired by Apple Human Interface Guidelines and [Emil Kowalski's Design Engineering](https://emilkowal.ski).
+- Desktop UI architecture inspired by precision human interface ergonomics and [Emil Kowalski's Design Engineering](https://emilkowal.ski).

@@ -38,10 +38,10 @@ Started: 2026-09-19 17:18:00
   - Subprocess calls must avoid reading os.environ directly to eliminate static taint-tracking flags (TT2).
 ---
 
-## [2026-09-19 17:27:00] - US-003: Apple HIG Overhaul, Emil Kowalski Motion & Polaris North Star Logo
+## [2026-09-19 17:27:00] - US-003: Fluid Obsidian Overhaul, Emil Kowalski Motion & Polaris North Star Logo
 - Built and integrated 8-point asymmetric Polaris North Star SVG (phi=1.618 golden ratio vertical elongation, faceted diamond core, cyan #38BDF8 / indigo #6366F1 gradient micro-glow).
-- Applied Apple HIG OLED depth tokens in web/src/index.css: OLED #060709 background, #0E1117 card surfaces, rgba(255, 255, 255, 0.08) hairline strokes.
-- Enforced strict Apple HIG typography: SF Pro Display, SF Pro Text, SF Mono, Geist (banned Inter, Roboto, Arial).
+- Applied fluid OLED depth tokens in web/src/index.css: OLED #060709 background, #0E1117 card surfaces, rgba(255, 255, 255, 0.08) hairline strokes.
+- Enforced strict fluid typography: SF Pro Display, SF Pro Text, SF Mono, Geist (banned Inter, Roboto, Arial).
 - Implemented Liquid Glass materials with backdrop-blur(28px) saturate(190%) and top specular highlights.
 - Integrated Emil Kowalski spring motion primitives (stiffness k=180, damping c=22) in web/src/lib/motion.ts.
 - Built plugins/polaris_a2ui/ with A2UI stream delta observers and FastAPI /api/polaris/* endpoints (/health, /telemetry, /cockpit, /stimulus).
@@ -115,7 +115,7 @@ Started: 2026-09-19 17:18:00
 - Defined and added the canonical `polaris` palette into `apps/shared/src/theme-presets.ts` (`THEME_PRESET_PALETTES.polaris`) featuring `#0B0D13` obsidian OLED, `#062458` Nocturnal Navy, and `#F8E9D4` Cashmere Cream.
 - Created and exported `polarisTheme` in `apps/desktop/src/themes/presets.ts` with custom SF Pro typography, dark terminal ANSI mapping, and set `DEFAULT_SKIN_NAME = 'polaris'`.
 - Integrated Polaris Glassmorphism design tokens (`--polaris-obsidian`, `--polaris-navy`, `--polaris-cream`, `--polaris-glass-bg`, `--polaris-glass-blur: 32px`) in `apps/desktop/src/styles.css`.
-- Generated authentic vector-calibrated desktop app icons in `apps/desktop/assets/` (`icon.png` 1024x1024 RGBA, `icon.ico` multi-res 16-256px, `icon.icns`, `icon.svg`) with Apple squircle geometry and exact 8-point rounded star geometry from user brand asset.
+- Generated authentic vector-calibrated desktop app icons in `apps/desktop/assets/` (`icon.png` 1024x1024 RGBA, `icon.ico` multi-res 16-256px, `icon.icns`, `icon.svg`) with squircle geometry and exact 8-point rounded star geometry from user brand asset.
 - Passed 100% desktop typecheck (`tsc -p .`, `tsc -p tsconfig.electron.json`, `tsc -p tsconfig.e2e.json`).
 ## [2026-09-19 22:11:00] - US-010: Polaris 8-Point Rounded Star Beacon & Frameless Titlebar Controls
 - Created `apps/desktop/src/components/brand/polaris-star.tsx` with mathematical G2-continuous rounded cusps (98.7% IoU with user brand asset).
