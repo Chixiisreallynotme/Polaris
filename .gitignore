@@ -310,3 +310,9 @@ native/fts5_cjk/*.so
 /prd.json
 /progress.txt
 /CONTEXT.md
+/README.zh-CN.md
+/README.es.md
+/README.ur-pk.md
+/SECURITY.es.md
+/CONTRIBUTING.es.md
+
