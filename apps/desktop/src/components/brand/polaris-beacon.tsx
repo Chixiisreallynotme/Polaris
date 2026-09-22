@@ -1,8 +1,10 @@
 import { useStore } from '@nanostores/react'
 import { type ComponentProps } from 'react'
+
 import { Tip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { $somaDrawerOpen, $somaTelemetry, toggleSomaDrawer } from '@/store/soma-telemetry'
+
 import { PolarisStar } from './polaris-star'
 
 export interface PolarisBeaconProps extends ComponentProps<'button'> {
@@ -42,15 +44,15 @@ export function PolarisBeacon({ size = 20, className, ...props }: PolarisBeaconP
   return (
     <Tip label={tooltipText}>
       <button
-        type="button"
-        onClick={() => toggleSomaDrawer()}
+        aria-label="Toggle Polaris Interoceptive Cockpit"
         className={cn(
           'group relative inline-flex items-center justify-center rounded-full p-1.5 transition-all duration-300 focus:outline-none app-region-no-drag',
           isDrawerOpen ? 'bg-cyan-950/40 ring-1 ring-cyan-400/50' : 'hover:bg-white/5',
           className
         )}
+        onClick={() => toggleSomaDrawer()}
         style={{ '--beacon-pulse-duration': pulseDuration } as React.CSSProperties}
-        aria-label="Toggle Polaris Interoceptive Cockpit"
+        type="button"
         {...props}
       >
         {/* Breathing aura ring */}
@@ -64,11 +66,11 @@ export function PolarisBeacon({ size = 20, className, ...props }: PolarisBeaconP
 
         {/* 8-Point Rounded Star */}
         <PolarisStar
-          size={size}
+          className="relative z-10 transition-transform duration-300 group-hover:scale-110 group-active:scale-95"
+          fill="#F8E9D4"
           glow
           glowColor={glowColor}
-          fill="#F8E9D4"
-          className="relative z-10 transition-transform duration-300 group-hover:scale-110 group-active:scale-95"
+          size={size}
         />
       </button>
     </Tip>

@@ -1,17 +1,13 @@
 import { useStore } from '@nanostores/react'
 import React, { useEffect } from 'react'
 
+import { $somaDrawerOpen, $somaTelemetry, closeSomaDrawer, resetColdIron } from '@/store/soma-telemetry'
+
 import { PolarisStar } from '../brand/polaris-star'
+
 import { NeuromodulatorGauges } from './neuromodulator-gauges'
 import { PadVectorReadout } from './pad-vector-readout'
 import { SomaRadarChart } from './soma-radar-chart'
-import {
-  $somaDrawerOpen,
-  $somaTelemetry,
-  closeSomaDrawer,
-  resetColdIron,
-  toggleSomaDrawer
-} from '@/store/soma-telemetry'
 
 export function SomaDrawer() {
   const isOpen = useStore($somaDrawerOpen)
@@ -24,7 +20,9 @@ export function SomaDrawer() {
         closeSomaDrawer()
       }
     }
+
     window.addEventListener('keydown', handleKeyDown)
+
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen])
 
@@ -42,7 +40,7 @@ export function SomaDrawer() {
       {/* Top Header Bar */}
       <div className="flex items-center justify-between border-b border-white/8 px-6 py-3">
         <div className="flex items-center gap-3">
-          <PolarisStar size={24} className="text-[#F8E9D4] animate-pulse" />
+          <PolarisStar className="text-[#F8E9D4] animate-pulse" size={24} />
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               <span className="font-mono text-xs font-bold tracking-wider text-[#F8E9D4] uppercase">
@@ -65,10 +63,10 @@ export function SomaDrawer() {
               <span className="inline-block h-2 w-2 rounded-full bg-rose-500 animate-ping" />
               <span className="font-mono font-bold text-[10px]">COLD IRON TRIPPED</span>
               <button
-                type="button"
-                onClick={() => resetColdIron()}
                 className="ml-1 rounded bg-rose-500/30 px-2 py-0.5 text-[9px] font-bold text-rose-100 hover:bg-rose-500/50 transition-colors"
                 data-testid="reset-cold-iron-btn"
+                onClick={() => resetColdIron()}
+                type="button"
               >
                 Recalibrate
               </button>
@@ -81,15 +79,15 @@ export function SomaDrawer() {
           )}
 
           <button
-            type="button"
-            onClick={() => closeSomaDrawer()}
             aria-label="Close SOMA Telemetry Drawer"
             className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-colors"
             data-testid="close-soma-drawer-btn"
+            onClick={() => closeSomaDrawer()}
+            type="button"
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
+            <svg fill="none" height="14" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" width="14">
+              <line x1="18" x2="6" y1="6" y2="18" />
+              <line x1="6" x2="18" y1="6" y2="18" />
             </svg>
           </button>
         </div>
@@ -117,11 +115,11 @@ export function SomaDrawer() {
         {/* Middle Column: 3D PAD Space & Allostatic Load */}
         <div className="flex flex-col rounded-xl border border-white/8 bg-white/[0.02] p-4">
           <PadVectorReadout
-            valence={telemetry.valence}
+            activeMode={telemetry.active_mode}
+            allostaticLoad={telemetry.allostatic_load}
             arousal={telemetry.arousal}
             dominance={telemetry.dominance}
-            allostaticLoad={telemetry.allostatic_load}
-            activeMode={telemetry.active_mode}
+            valence={telemetry.valence}
           />
         </div>
 

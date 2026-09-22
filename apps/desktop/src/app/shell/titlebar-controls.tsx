@@ -305,7 +305,11 @@ export function TitlebarControls({ leftTools = [], tools = [], onOpenSettings }:
 
   return (
     <>
-      <div aria-label={t.shell.windowControls} className={cn(leftClusterClass, 'flex items-center gap-1.5')} data-titlebar-cluster="left">
+      <div
+        aria-label={t.shell.windowControls}
+        className={cn(leftClusterClass, 'flex items-center gap-1.5')}
+        data-titlebar-cluster="left"
+      >
         <PolarisBeacon size={18} />
         <ProfilePill name="PAUL" />
         {visibleLeftTools.map(tool => (

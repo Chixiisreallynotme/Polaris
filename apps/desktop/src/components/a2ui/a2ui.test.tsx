@@ -8,10 +8,10 @@ describe('Declarative A2UI Primitives', () => {
   it('renders BentoGrid with custom columns, gaps, and responsive BentoCells', () => {
     render(
       <BentoGrid columns={12} gap="lg">
-        <BentoCell colSpan={8} title="Radar HUD" subtitle="Epistemic interoception">
+        <BentoCell colSpan={8} subtitle="Epistemic interoception" title="Radar HUD">
           <div data-testid="child-1">Radar Content</div>
         </BentoCell>
-        <BentoCell colSpan={4} title="Actions" badge={<span>Active</span>}>
+        <BentoCell badge={<span>Active</span>} colSpan={4} title="Actions">
           <div data-testid="child-2">Actions Content</div>
         </BentoCell>
       </BentoGrid>
@@ -33,12 +33,12 @@ describe('Declarative A2UI Primitives', () => {
 
     render(
       <EmergencyTriageHUD
-        threatLevel={0.92}
-        stateVelocity={0.21}
-        errorSummary="Adversarial prompt injection attempt detected on sensory ingress."
         coldIronTripped={true}
+        errorSummary="Adversarial prompt injection attempt detected on sensory ingress."
         onDisengage={handleDisengage}
         onDismiss={handleDismiss}
+        stateVelocity={0.21}
+        threatLevel={0.92}
       />
     )
 

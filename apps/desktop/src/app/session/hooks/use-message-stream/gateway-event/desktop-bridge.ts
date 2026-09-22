@@ -16,6 +16,7 @@ export function handleDesktopBridgeEvent(ctx: GatewayEventContext): boolean {
 
   if (event.type === 'soma.telemetry') {
     handleSomaTelemetryGatewayEvent(event)
+
     return true
   }
 

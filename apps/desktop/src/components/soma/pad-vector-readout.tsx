@@ -13,21 +13,27 @@ export function classifyPadState(v: number, a: number, d: number, load: number, 
   if (mode === 'CRISIS' || load > 0.85) {
     return 'Allostatic Shock / Cold Iron Defense'
   }
+
   if (v >= 0.2 && a >= 0.35 && d >= 0.3) {
     return 'Curious Exploration / High Agency'
   }
+
   if (v >= 0.1 && a < 0.35 && d >= 0.2) {
     return 'Stoic Focus / Equilibrium'
   }
+
   if (v < -0.15 && a >= 0.5) {
     return 'Vigilant Threat Assessment'
   }
+
   if (a < 0.2 || mode === 'FATIGUE') {
     return 'Computational Satiety / Relaxation'
   }
+
   if (d < 0.1) {
     return 'Epistemic Uncertainty'
   }
+
   return 'Homeostatic Steady State'
 }
 
@@ -40,10 +46,11 @@ export function PadVectorReadout({
   className = ''
 }: PadVectorProps) {
   const qualitativeState = classifyPadState(valence, arousal, dominance, allostaticLoad, activeMode)
-  const isHighLoad = allostaticLoad >= 0.80
+  const isHighLoad = allostaticLoad >= 0.8
 
   const formatSigned = (num: number) => {
     const val = Number.isFinite(num) ? num : 0
+
     return `${val >= 0 ? '+' : ''}${val.toFixed(2)}`
   }
 
@@ -60,10 +67,10 @@ export function PadVectorReadout({
             activeMode === 'CRISIS'
               ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
               : activeMode === 'SEEK'
-              ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
-              : activeMode === 'FATIGUE'
-              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-              : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40'
+                : activeMode === 'FATIGUE'
+                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
           }`}
         >
           {activeMode}
@@ -157,11 +164,7 @@ export function PadVectorReadout({
           />
           <div
             className={`h-full transition-all duration-300 ${
-              isHighLoad
-                ? 'bg-rose-500'
-                : allostaticLoad > 0.5
-                ? 'bg-amber-400'
-                : 'bg-emerald-400'
+              isHighLoad ? 'bg-rose-500' : allostaticLoad > 0.5 ? 'bg-amber-400' : 'bg-emerald-400'
             }`}
             style={{ width: `${Math.min(100, Math.max(0, allostaticLoad * 100))}%` }}
           />

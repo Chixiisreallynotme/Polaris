@@ -1,5 +1,5 @@
-import { useState } from 'react'
 import { useStore } from '@nanostores/react'
+import { useState } from 'react'
 
 import { requestComposerFocus, requestComposerInsert } from '@/app/chat/composer/focus'
 import { PolarisStar } from '@/components/brand/polaris-star'
@@ -61,7 +61,8 @@ const CAPABILITY_CHIPS: CapabilityChip[] = [
   {
     title: 'System Architecture & SOMA',
     description: 'Inspect 5D Euler-Maruyama SDEs, biophysical monoamines, and Damasio reranking.',
-    prompt: 'Analyze the active SOMA homeostatic state, 5D Euler-Maruyama SDEs, and Damasio somatic marker memory reranking.',
+    prompt:
+      'Analyze the active SOMA homeostatic state, 5D Euler-Maruyama SDEs, and Damasio somatic marker memory reranking.',
     icon: 'pulse',
     accent: 'text-cyan-400 group-hover:text-cyan-300'
   },
@@ -244,13 +245,7 @@ export function Intro({ personality, seed }: IntroProps) {
         {/* Mascot: 8-Point Rounded Star with breathing luminescence */}
         <div className="relative mb-5 flex items-center justify-center">
           <div className="absolute -inset-3 rounded-full bg-cyan-500/15 blur-xl transition-opacity duration-1000" />
-          <PolarisStar
-            className="animate-polaris-breathe relative"
-            fill="#F8E9D4"
-            glow
-            glowColor="#00F0FF"
-            size={56}
-          />
+          <PolarisStar className="animate-polaris-breathe relative" fill="#F8E9D4" glow glowColor="#00F0FF" size={56} />
         </div>
 
         {/* Display Typography & Sovereign Identity */}
@@ -265,20 +260,17 @@ export function Intro({ personality, seed }: IntroProps) {
 
         {/* SOMA Interoception Stance Pill */}
         <button
+          aria-label="Open SOMA Interoceptive Cockpit"
           className={cn(
             'pointer-events-auto cursor-pointer inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-medium border backdrop-blur-md transition-[transform,background-color,border-color] duration-200 [transition-timing-function:var(--ease-fluid-spring)] hover:scale-105 active:scale-95 mb-4 shadow-sm',
             pillColorClass
           )}
           onClick={() => openSomaDrawer()}
-          aria-label="Open SOMA Interoceptive Cockpit"
           type="button"
         >
           <span className="relative flex h-2 w-2">
             <span
-              className={cn(
-                'animate-ping absolute inline-flex h-full w-full rounded-full opacity-75',
-                dotColorClass
-              )}
+              className={cn('animate-ping absolute inline-flex h-full w-full rounded-full opacity-75', dotColorClass)}
             />
             <span className={cn('relative inline-flex rounded-full h-2 w-2', dotColorClass)} />
           </span>
@@ -290,9 +282,7 @@ export function Intro({ personality, seed }: IntroProps) {
         </button>
 
         {/* Rotating intro body copy */}
-        <p className="m-0 text-center text-xs leading-relaxed text-muted-foreground/80 max-w-md mb-6">
-          {copy.body}
-        </p>
+        <p className="m-0 text-center text-xs leading-relaxed text-muted-foreground/80 max-w-md mb-6">{copy.body}</p>
 
         {/* Emil Kowalski Obsidian Glassmorphism Capability Chips */}
         <div className="pointer-events-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full max-w-xl text-left">
@@ -315,9 +305,7 @@ export function Intro({ personality, seed }: IntroProps) {
                   name="chevron-right"
                 />
               </div>
-              <p className="text-[11px] leading-tight text-muted-foreground line-clamp-2">
-                {chip.description}
-              </p>
+              <p className="text-[11px] leading-tight text-muted-foreground line-clamp-2">{chip.description}</p>
             </button>
           ))}
         </div>

@@ -32,7 +32,7 @@ export function EmergencyTriageHUD({
       <div className="flex items-center justify-between border-b border-rose-500/20 pb-4">
         <div className="flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-rose-500/50 bg-rose-500/20 text-rose-300 shadow-inner">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <svg fill="none" height="20" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" width="20">
               <path d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
             </svg>
           </div>
@@ -55,10 +55,10 @@ export function EmergencyTriageHUD({
         <div className="flex items-center gap-3">
           {onDisengage && (
             <button
-              type="button"
-              onClick={onDisengage}
               className="flex items-center gap-2 rounded-xl border border-rose-400/60 bg-rose-500 px-4 py-2 font-mono text-xs font-bold text-white shadow-[0_0_20px_rgba(244,63,94,0.5)] transition-all hover:bg-rose-600 active:scale-95"
               data-testid="kill-switch-btn"
+              onClick={onDisengage}
+              type="button"
             >
               <span className="inline-block h-2 w-2 rounded-full bg-white animate-ping" />
               <span>EMERGENCY KILL SWITCH</span>
@@ -66,14 +66,14 @@ export function EmergencyTriageHUD({
           )}
           {onDismiss && (
             <button
-              type="button"
-              onClick={onDismiss}
               aria-label="Dismiss Triage HUD"
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-colors"
+              onClick={onDismiss}
+              type="button"
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <line x1="18" y1="6" x2="6" y2="18" />
-                <line x1="6" y1="6" x2="18" y2="18" />
+              <svg fill="none" height="14" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" width="14">
+                <line x1="18" x2="6" y1="6" y2="18" />
+                <line x1="6" x2="18" y1="6" y2="18" />
               </svg>
             </button>
           )}
@@ -84,17 +84,13 @@ export function EmergencyTriageHUD({
       <div className="my-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="flex flex-col rounded-xl border border-rose-500/20 bg-black/40 p-3">
           <span className="font-mono text-[10px] uppercase text-zinc-400">Threat Sensitivity</span>
-          <span className="my-0.5 font-mono text-lg font-bold text-rose-400">
-            {(threatLevel * 100).toFixed(1)}%
-          </span>
+          <span className="my-0.5 font-mono text-lg font-bold text-rose-400">{(threatLevel * 100).toFixed(1)}%</span>
           <span className="text-[9px] font-mono text-rose-300/60">Threshold: 80.0%</span>
         </div>
 
         <div className="flex flex-col rounded-xl border border-rose-500/20 bg-black/40 p-3">
           <span className="font-mono text-[10px] uppercase text-zinc-400">State Velocity Disruption</span>
-          <span className="my-0.5 font-mono text-lg font-bold text-amber-400">
-            {stateVelocity.toFixed(3)}
-          </span>
+          <span className="my-0.5 font-mono text-lg font-bold text-amber-400">{stateVelocity.toFixed(3)}</span>
           <span className="text-[9px] font-mono text-amber-300/60">Max Permitted Slew: 0.150</span>
         </div>
 

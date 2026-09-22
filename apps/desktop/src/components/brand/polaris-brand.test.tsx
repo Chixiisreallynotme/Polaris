@@ -1,14 +1,15 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
+import { $somaDrawerOpen, updateSomaTelemetry } from '@/store/soma-telemetry'
+
 import { PolarisBeacon } from './polaris-beacon'
 import { PolarisStar } from './polaris-star'
 import { ProfilePill } from './profile-pill'
-import { $somaDrawerOpen, $somaTelemetry, updateSomaTelemetry } from '@/store/soma-telemetry'
 
 describe('Polaris Brand Components', () => {
   it('renders PolarisStar with exact C8 rounded star path and custom size', () => {
-    const { container } = render(<PolarisStar size={32} glow glowColor="#00F0FF" />)
+    const { container } = render(<PolarisStar glow glowColor="#00F0FF" size={32} />)
     const svg = container.querySelector('svg')
     expect(svg).toBeDefined()
     expect(svg?.getAttribute('width')).toBe('32')

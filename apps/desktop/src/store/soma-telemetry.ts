@@ -28,21 +28,21 @@ export interface SomaTelemetryData {
 }
 
 export const INITIAL_SOMA_TELEMETRY: SomaTelemetryData = {
-  valence: 0.20,
+  valence: 0.2,
   arousal: 0.35,
-  dominance: 0.50,
+  dominance: 0.5,
   allostatic_load: 0.05,
   active_mode: 'DEFAULT',
   tick_hz: 20.0,
-  epistemic_hunger: 0.20,
+  epistemic_hunger: 0.2,
   computational_fatigue: 0.05,
-  coherence_strain: 0.10,
+  coherence_strain: 0.1,
   goal_tension: 0.15,
   threat_sensitivity: 0.05,
   dopamine: 0.55,
   serotonin: 0.55,
-  noradrenaline: 0.30,
-  acetylcholine: 0.60,
+  noradrenaline: 0.3,
+  acetylcholine: 0.6,
   cortisol: 0.12,
   temperature: 0.65,
   top_p: 0.95,
@@ -77,14 +77,16 @@ export function resetColdIron() {
   $somaTelemetry.set({
     ...current,
     cold_iron_tripped: false,
-    allostatic_load: Math.min(0.20, current.allostatic_load)
+    allostatic_load: Math.min(0.2, current.allostatic_load)
   })
 }
 
 export function handleSomaTelemetryGatewayEvent(event: { type?: string; payload?: unknown }): boolean {
   if (event.type === 'soma.telemetry' && event.payload && typeof event.payload === 'object') {
     updateSomaTelemetry(event.payload as Partial<SomaTelemetryData>)
+
     return true
   }
+
   return false
 }

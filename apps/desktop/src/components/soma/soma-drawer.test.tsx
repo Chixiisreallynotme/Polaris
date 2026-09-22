@@ -1,29 +1,28 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 
-import { NeuromodulatorGauges } from './neuromodulator-gauges'
-import { classifyPadState, PadVectorReadout } from './pad-vector-readout'
-import { SomaDrawer } from './soma-drawer'
-import { SomaRadarChart } from './soma-radar-chart'
 import {
   $somaDrawerOpen,
   $somaTelemetry,
   closeSomaDrawer,
   handleSomaTelemetryGatewayEvent,
-  INITIAL_SOMA_TELEMETRY,
   openSomaDrawer,
-  resetColdIron,
   updateSomaTelemetry
 } from '@/store/soma-telemetry'
+
+import { NeuromodulatorGauges } from './neuromodulator-gauges'
+import { classifyPadState, PadVectorReadout } from './pad-vector-readout'
+import { SomaDrawer } from './soma-drawer'
+import { SomaRadarChart } from './soma-radar-chart'
 
 describe('SOMA Interoception Cockpit & Telemetry Components', () => {
   it('renders 5D SomaRadarChart with 0.80 Cold Iron tripwire ring', () => {
     const data = {
-      epistemic_hunger: 0.40,
-      computational_fatigue: 0.20,
+      epistemic_hunger: 0.4,
+      computational_fatigue: 0.2,
       coherence_strain: 0.15,
-      goal_tension: 0.30,
-      threat_sensitivity: 0.10
+      goal_tension: 0.3,
+      threat_sensitivity: 0.1
     }
 
     const { container } = render(<SomaRadarChart data={data} size={280} />)
@@ -42,15 +41,7 @@ describe('SOMA Interoception Cockpit & Telemetry Components', () => {
   })
 
   it('renders PadVectorReadout with Valence, Arousal, Dominance and Allostatic Load', () => {
-    render(
-      <PadVectorReadout
-        valence={0.35}
-        arousal={0.45}
-        dominance={0.60}
-        allostaticLoad={0.12}
-        activeMode="SEEK"
-      />
-    )
+    render(<PadVectorReadout activeMode="SEEK" allostaticLoad={0.12} arousal={0.45} dominance={0.6} valence={0.35} />)
 
     expect(screen.getByTestId('pad-valence').textContent).toBe('+0.35')
     expect(screen.getByTestId('pad-arousal').textContent).toBe('0.45')
@@ -65,7 +56,7 @@ describe('SOMA Interoception Cockpit & Telemetry Components', () => {
     expect(classifyPadState(0.2, 0.2, 0.3, 0.05, 'DEFAULT')).toBe('Stoic Focus / Equilibrium')
     expect(classifyPadState(-0.2, 0.6, 0.1, 0.2, 'DEFAULT')).toBe('Vigilant Threat Assessment')
     expect(classifyPadState(0.0, 0.1, 0.2, 0.1, 'FATIGUE')).toBe('Computational Satiety / Relaxation')
-    expect(classifyPadState(0.0, 0.8, 0.2, 0.90, 'CRISIS')).toBe('Allostatic Shock / Cold Iron Defense')
+    expect(classifyPadState(0.0, 0.8, 0.2, 0.9, 'CRISIS')).toBe('Allostatic Shock / Cold Iron Defense')
   })
 
   it('renders NeuromodulatorGauges with monoaminergic levels and hyperparameter steering', () => {
@@ -73,9 +64,9 @@ describe('SOMA Interoception Cockpit & Telemetry Components', () => {
       <NeuromodulatorGauges
         data={{
           dopamine: 0.65,
-          serotonin: 0.50,
+          serotonin: 0.5,
           noradrenaline: 0.35,
-          acetylcholine: 0.70,
+          acetylcholine: 0.7,
           cortisol: 0.15,
           temperature: 0.72,
           top_p: 0.92,

@@ -12,13 +12,7 @@ export function BrandClose({ ref }: BrandCloseProps) {
       style={{ willChange: 'transform, opacity' }}
     >
       <div className="relative flex items-center justify-center">
-        <PolarisStar
-          className="animate-polaris-breathe"
-          fill="#F8E9D4"
-          glow
-          glowColor="#00F0FF"
-          size="28vmin"
-        />
+        <PolarisStar className="animate-polaris-breathe" fill="#F8E9D4" glow glowColor="#00F0FF" size="28vmin" />
       </div>
       <div className="flex flex-col items-center gap-[1.6vmin]">
         <h1

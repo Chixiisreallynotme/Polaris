@@ -47,27 +47,12 @@ const GAP_CLASSES: Record<string, string> = {
   lg: 'gap-6'
 }
 
-export function BentoGrid({
-  children,
-  columns = 12,
-  gap = 'md',
-  className = '',
-  ...rest
-}: BentoGridProps) {
-  const gridColsClass = columns === 12
-    ? 'grid-cols-12'
-    : columns === 6
-    ? 'grid-cols-6'
-    : columns === 4
-    ? 'grid-cols-4'
-    : 'grid-cols-3'
+export function BentoGrid({ children, columns = 12, gap = 'md', className = '', ...rest }: BentoGridProps) {
+  const gridColsClass =
+    columns === 12 ? 'grid-cols-12' : columns === 6 ? 'grid-cols-6' : columns === 4 ? 'grid-cols-4' : 'grid-cols-3'
 
   return (
-    <div
-      className={`grid w-full ${gridColsClass} ${GAP_CLASSES[gap]} ${className}`}
-      data-testid="bento-grid"
-      {...rest}
-    >
+    <div className={`grid w-full ${gridColsClass} ${GAP_CLASSES[gap]} ${className}`} data-testid="bento-grid" {...rest}>
       {children}
     </div>
   )
@@ -102,28 +87,20 @@ export function BentoCell({
           <div className="flex flex-col">
             <div className="flex items-center gap-2">
               {typeof title === 'string' ? (
-                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#F8E9D4]">
-                  {title}
-                </h3>
+                <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#F8E9D4]">{title}</h3>
               ) : (
                 title
               )}
               {badge}
             </div>
-            {subtitle && (
-              <p className="mt-0.5 text-[11px] text-zinc-400 font-sans">
-                {subtitle}
-              </p>
-            )}
+            {subtitle && <p className="mt-0.5 text-[11px] text-zinc-400 font-sans">{subtitle}</p>}
           </div>
           {action && <div className="shrink-0">{action}</div>}
         </div>
       )}
 
       {/* Main Cell Content */}
-      <div className="flex-1 min-h-0 w-full flex flex-col">
-        {children}
-      </div>
+      <div className="flex-1 min-h-0 w-full flex flex-col">{children}</div>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import type { SVGProps } from 'react'
+
 import { cn } from '@/lib/utils'
 
 export interface PolarisStarProps extends SVGProps<SVGSVGElement> {
@@ -23,19 +24,19 @@ export function PolarisStar({
 
   return (
     <svg
-      width={size}
+      className={cn('inline-block shrink-0 transition-transform duration-300', className)}
+      fill="none"
       height={size}
       viewBox="0 0 100 100"
-      fill="none"
+      width={size}
       xmlns="http://www.w3.org/2000/svg"
-      className={cn('inline-block shrink-0 transition-transform duration-300', className)}
       {...props}
     >
       {glow && (
         <defs>
-          <filter id={filterId} x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="0" stdDeviation="4" floodColor={glowColor} floodOpacity="0.8" />
-            <feDropShadow dx="0" dy="0" stdDeviation="10" floodColor={glowColor} floodOpacity="0.4" />
+          <filter height="160%" id={filterId} width="160%" x="-30%" y="-30%">
+            <feDropShadow dx="0" dy="0" floodColor={glowColor} floodOpacity="0.8" stdDeviation="4" />
+            <feDropShadow dx="0" dy="0" floodColor={glowColor} floodOpacity="0.4" stdDeviation="10" />
           </filter>
         </defs>
       )}

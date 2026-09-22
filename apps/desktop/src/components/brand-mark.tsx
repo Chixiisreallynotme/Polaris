@@ -11,8 +11,7 @@ export function BrandMark({ className, ...props }: React.ComponentProps<'span'>)
       )}
       {...props}
     >
-      <PolarisStar size="65%" fill="#F8E9D4" glow glowColor="#00F0FF" />
+      <PolarisStar fill="#F8E9D4" glow glowColor="#00F0FF" size="65%" />
     </span>
   )
 }
-

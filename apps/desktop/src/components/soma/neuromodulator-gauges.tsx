@@ -19,11 +19,46 @@ interface NeuromodulatorGaugesProps {
 }
 
 const NEURO_CONFIG = [
-  { key: 'dopamine', symbol: 'DA', name: 'Dopamine', desc: 'Exploration / Reward Drive', color: '#38bdf8', baseline: 0.55 },
-  { key: 'serotonin', symbol: '5-HT', name: 'Serotonin', desc: 'Behavioral Inhibition', color: '#34d399', baseline: 0.55 },
-  { key: 'noradrenaline', symbol: 'NA', name: 'Noradrenaline', desc: 'Vigilance / Arousal Gain', color: '#fbbf24', baseline: 0.30 },
-  { key: 'acetylcholine', symbol: 'ACh', name: 'Acetylcholine', desc: 'Epistemic Precision Weight', color: '#818cf8', baseline: 0.60 },
-  { key: 'cortisol', symbol: 'CORT', name: 'Cortisol', desc: 'Allostatic Strain / Threat', color: '#f43f5e', baseline: 0.12 }
+  {
+    key: 'dopamine',
+    symbol: 'DA',
+    name: 'Dopamine',
+    desc: 'Exploration / Reward Drive',
+    color: '#38bdf8',
+    baseline: 0.55
+  },
+  {
+    key: 'serotonin',
+    symbol: '5-HT',
+    name: 'Serotonin',
+    desc: 'Behavioral Inhibition',
+    color: '#34d399',
+    baseline: 0.55
+  },
+  {
+    key: 'noradrenaline',
+    symbol: 'NA',
+    name: 'Noradrenaline',
+    desc: 'Vigilance / Arousal Gain',
+    color: '#fbbf24',
+    baseline: 0.3
+  },
+  {
+    key: 'acetylcholine',
+    symbol: 'ACh',
+    name: 'Acetylcholine',
+    desc: 'Epistemic Precision Weight',
+    color: '#818cf8',
+    baseline: 0.6
+  },
+  {
+    key: 'cortisol',
+    symbol: 'CORT',
+    name: 'Cortisol',
+    desc: 'Allostatic Strain / Threat',
+    color: '#f43f5e',
+    baseline: 0.12
+  }
 ] as const
 
 export function NeuromodulatorGauges({ data, className = '' }: NeuromodulatorGaugesProps) {
@@ -43,7 +78,7 @@ export function NeuromodulatorGauges({ data, className = '' }: NeuromodulatorGau
             const baselinePct = item.baseline * 100
 
             return (
-              <div key={item.key} className="flex flex-col gap-1">
+              <div className="flex flex-col gap-1" key={item.key}>
                 <div className="flex items-center justify-between text-[10px] font-mono">
                   <div className="flex items-center gap-1.5">
                     <span className="font-bold text-zinc-200" style={{ color: item.color }}>
