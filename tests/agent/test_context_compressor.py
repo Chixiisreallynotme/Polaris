@@ -1,6 +1,7 @@
 """Tests for agent/context_compressor.py — compression logic, thresholds, truncation fallback."""
 
 import json
+import re
 import sqlite3
 import pytest
 import time
@@ -12,9 +13,12 @@ from agent.context_compressor import (
     HISTORICAL_TASK_HEADING,
     SUMMARY_PREFIX,
     COMPRESSED_SUMMARY_METADATA_KEY,
+    _COMPRESSION_MARKER_PREFIX,
+    _COMPRESSION_MARKER_TEMPLATE,
     _PRUNE_MIN_CHARS,
     _summarize_tool_result,
     _is_summary_access_or_quota_error,
+    _truncate_tool_call_args_json,
 )
 from hermes_state import SessionDB
 
@@ -970,6 +974,32 @@ class TestAuthFailureAborts:
         assert c._last_summary_auth_failure is False
         assert c._last_compress_aborted is False
         assert c._last_summary_fallback_used is True
+
+    def test_provider_overload_aborts_instead_of_dropping_context(self):
+        """A failed overload summary preserves completed work for a later retry."""
+        err = StubProviderError(
+            "Our servers are currently overloaded. Please try again later.",
+            status_code=503,
+        )
+        with patch("agent.context_compressor.get_model_context_length", return_value=100000):
+            c = ContextCompressor(
+                model="test",
+                quiet_mode=True,
+                protect_first_n=2,
+                protect_last_n=2,
+                abort_on_summary_failure=False,
+            )
+        c.summary_model = "test/auxiliary"
+        msgs = self._msgs(12)
+        with patch("agent.context_compressor.call_llm", side_effect=err) as mock_call:
+            result = c.compress(msgs, current_tokens=999999, force=True)
+
+        assert mock_call.call_count == 2
+        assert result == msgs
+        assert c._last_compress_aborted is True
+        assert c._last_summary_fallback_used is False
+        assert c._last_summary_dropped_count == 0
+        assert c._last_compression_telemetry["failure_class"] == "summary_overload_failure"
 
 
     def test_403_also_flags_auth_failure(self):
@@ -2362,15 +2392,18 @@ class TestTruncateToolCallArgsJson:
     def test_shrunken_args_remain_valid_json(self):
         import json as _json
         shrink = self._helper()
+        content = "# Shopping Browser Setup Notes\n\n" + "abc " * 400
         original = _json.dumps({
             "path": "~/.hermes/skills/shopping/browser-setup-notes.md",
-            "content": "# Shopping Browser Setup Notes\n\n" + "abc " * 400,
+            "content": content,
         })
         assert len(original) > 500
         shrunk = shrink(original)
         parsed = _json.loads(shrunk)  # must not raise
         assert parsed["path"] == "~/.hermes/skills/shopping/browser-setup-notes.md"
-        assert parsed["content"].endswith("...[truncated]")
+        # Head preserved, marker appended at the cut (not substituted for the leaf's own text).
+        assert parsed["content"].startswith(content[:200])
+        assert parsed["content"][200:].startswith(_COMPRESSION_MARKER_PREFIX)
         assert len(shrunk) < len(original)
 
 
@@ -2391,7 +2424,8 @@ class TestTruncateToolCallArgsJson:
         assert parsed["enabled"] is True
         assert parsed["timeout"] is None
         assert parsed["items"] == [1, 2, 3]
-        assert parsed["note"].endswith("...[truncated]")
+        assert parsed["note"].startswith("z" * 200)
+        assert parsed["note"][200:].startswith(_COMPRESSION_MARKER_PREFIX)
 
 
 
@@ -2429,7 +2463,65 @@ class TestTruncateToolCallArgsJson:
         # Must parse — otherwise downstream provider returns 400
         parsed = _json.loads(shrunk)
         assert parsed["path"] == "~/.hermes/skills/shopping/browser-setup-notes.md"
-        assert parsed["content"].endswith("...[truncated]")
+        assert parsed["content"].startswith(huge_content[:200])
+        assert parsed["content"][200:].startswith(_COMPRESSION_MARKER_PREFIX)
+
+
+class TestTruncationMarkerNotImitable:
+    """Regression tests for #83714.
+
+    A model replayed its own history containing the bare
+    ``"...[truncated]"`` marker and, in a later turn, imitated it — writing
+    the literal marker into a *new* tool call's ``new_string`` instead of
+    real content. The compressor-side fix is to stop injecting a marker that
+    looks like something the model itself would plausibly write.
+    """
+
+    def test_old_bare_marker_no_longer_produced(self):
+        """The literal that caused #83714 must never come out of the shrink helper again."""
+        payload = json.dumps({"path": "/f.py", "new_string": "y" * 600})
+        shrunk = json.loads(_truncate_tool_call_args_json(payload))["new_string"]
+        assert "...[truncated]" not in shrunk
+        # ...and the leaf really was shrunk, so a no-op helper cannot pass this.
+        assert len(shrunk) < 600 and shrunk.startswith("y" * 200)
+
+    def test_args_without_a_net_gain_leaf_are_left_byte_identical(self):
+        """Leaves the marker would not shrink, and leaves that merely quote the marker.
+
+        Below the break-even (``head_chars`` + marker) replacing a leaf would grow the payload, and
+        re-serialising alone would rewrite compact wire JSON — both read as "this changed" upstream
+        and are counted as reclaimed pressure.
+        """
+        tiny = json.dumps({"new_string": "y" * 201, "pad": "z" * 320})
+        assert _truncate_tool_call_args_json(tiny) == tiny
+        compact = json.dumps({"new_string": "y" * 201, "pad": "z" * 320}, separators=(",", ":"))
+        assert _truncate_tool_call_args_json(compact) == compact
+        # Separator whitespace added by the re-serialise can exceed a single leaf's saving.
+        many_keys = json.dumps(
+            {**{f"k{i}": i for i in range(300)}, "big": "y" * 426}, separators=(",", ":")
+        )
+        assert _truncate_tool_call_args_json(many_keys) == many_keys
+
+        # The guard keys on the marker being the whole tail, so the imitation shape #83714
+        # describes — replayed head+marker followed by new content — is still shrinkable.
+        for leaf in (
+            "x" * 1000 + _COMPRESSION_MARKER_PREFIX + " 5 of 9⟫" + "y" * 500,
+            "x" * 200 + _COMPRESSION_MARKER_PREFIX + " 5 of 9 chars omitted⟫" + "y" * 5000,
+        ):
+            out = _truncate_tool_call_args_json(json.dumps({"new_string": leaf}))
+            assert json.loads(out)["new_string"] == "x" * 200 + _COMPRESSION_MARKER_TEMPLATE.format(
+                omitted=len(leaf) - 200, total=len(leaf)
+            )
+
+    def test_shrunken_leaf_is_head_plus_marker_and_a_fixed_point(self):
+        """Re-shrinking must be a no-op: the marker's counts are its anti-imitation value."""
+        payload = json.dumps({"content": "x" * 2000})
+        once = _truncate_tool_call_args_json(payload)
+        assert len(once) < len(payload)
+        assert json.loads(once)["content"] == "x" * 200 + _COMPRESSION_MARKER_TEMPLATE.format(
+            omitted=1800, total=2000
+        )
+        assert _truncate_tool_call_args_json(once) == once
 
 
 class TestLazyContextResolution:
@@ -3224,8 +3316,90 @@ class TestDoubleCompactionSummaryRole:
 
 class TestSummaryPromptBounding:
 
+    _ELISION_MARKER = re.compile(r"\n*\.\.\.\[[^\]]*elided[^\n]*\.\.\.\n*")
 
+    def test_lean_sampling_keeps_record_boundaries(self):
+        """Lean sampling must elide whole serialized records: no section between elision markers
+        may start mid-record, and every retained record must be complete — including records
+        whose body contains blank lines, which are not record delimiters."""
+        compressor = ContextCompressor(
+            model="test/model", threshold_percent=0.85, protect_first_n=2, protect_last_n=2,
+            quiet_mode=True, tail_mode="lean",
+        )
+        body = "para1\n\npara2 " + ("x" * 1200)
+        messages = [{"role": "user", "content": f"record-{i:04d} {body}"} for i in range(1200)]
+        resp = MagicMock()
+        resp.choices = [MagicMock()]
+        resp.choices[0].message = MagicMock()
+        resp.choices[0].message.content = "## Historical Task Snapshot\nDone."
+        telemetry = compressor._begin_compression_telemetry(current_tokens=1_000_000)
+        with patch("agent.context_compressor.call_llm", return_value=resp) as mock_call:
+            assert compressor._generate_summary(messages) is not None
+        assert mock_call.call_count == 1
+        prompt = mock_call.call_args.kwargs["messages"][0]["content"]
+        assert "chars elided" in prompt
 
+        transcript = prompt[prompt.index("[USER]: record-"):]
+        sections = [sec for sec in self._ELISION_MARKER.split(transcript) if "record-" in sec]
+        assert sections
+        for section in sections:
+            assert section.startswith("[USER]: record-"), section[:60]
+        whole = re.findall(r"\[USER\]: record-\d{4} " + re.escape(body) + r"(?=\n\n|\n*$)", transcript)
+        assert len(whole) == transcript.count("[USER]: record-") > 8
+        # Newest record anchors the tail and both ends of the history are represented.
+        assert whole[-1].startswith("[USER]: record-1199 ")
+        assert whole[0].startswith("[USER]: record-0000 ")
+        # Coverage telemetry describes exactly what the prompt shows, in records and record chars.
+        assert telemetry["summary_input_record_count"] == 1200
+        assert telemetry["summary_input_sampled_record_count"] == len(whole)
+        assert telemetry["summary_input_elided_record_count"] == 1200 - len(whole)
+        assert telemetry["summary_input_sampled_chars"] == sum(map(len, whole))
+        assert telemetry["summary_input_chars"] == (
+            telemetry["summary_input_sampled_chars"] + telemetry["summary_input_omitted_chars"]
+        )
+
+    def test_lean_sampling_oversized_middle_record_does_not_evict_tail(self):
+        """A record larger than one region's share is bounded inside itself, not allowed to consume
+        the other regions or push the newest record out of the prompt."""
+        cap = ContextCompressor._SUMMARY_INPUT_MAX_CHARS
+        records = [f"[USER]: record-{i:04d} " + ("x" * 1200) for i in range(400)]
+        records.append("[TOOL RESULT oversized-mid]: " + ("y" * (cap // 2)))
+        records.extend(f"[USER]: record-{i:04d} " + ("x" * 1200) for i in range(401, 800))
+        records.append("[USER]: newest-tail-record")
+        sampled, _coverage = ContextCompressor._sample_summary_records(records)
+        assert len(sampled) <= cap
+        assert sampled.rstrip().endswith("[USER]: newest-tail-record")
+        assert "[TOOL RESULT oversized-mid]: yyyy" in sampled
+        assert sampled.count("y" * 1000) < (cap // 2) // 1000
+        assert sampled.count("[USER]: record-") > 8
+        # The budget-extension pass hands out headroom round-robin, so no region ends up with
+        # more than its even share plus one record (the granularity of whole-record growth).
+        per_slice = [
+            sec.count("[USER]: record-") for sec in self._ELISION_MARKER.split(sampled)
+            if "[USER]: record-" in sec
+        ]
+        assert max(per_slice) <= sum(per_slice) / len(per_slice) + 1, per_slice
+
+    def test_lean_sampling_extension_closes_gaps_without_stray_markers(self):
+        """When the extension pass fully closes the gap between two slices, the neighbours become
+        one run joined by the record separator — no zero-width elision marker, no missing
+        separator — and the coverage telemetry still counts each shown record once."""
+        cap = ContextCompressor._SUMMARY_INPUT_MAX_CHARS
+        records = [f"[USER]: record-{i:02d} " + ("x" * 8500) for i in range(20)]
+        assert sum(map(len, records)) > cap  # sampling engages, with headroom > one gap
+        sampled, coverage = ContextCompressor._sample_summary_records(records)
+        assert len(sampled) <= cap
+        shown = [int(i) for i in re.findall(r"record-(\d\d) x", sampled)]
+        assert shown == sorted(set(shown))
+        assert shown[-1] == 19 and shown[0] == 0
+        assert coverage["sampled_record_count"] == len(shown)
+        # At least one initial gap was closed: fewer markers than the n-1 the n slices started with.
+        assert sampled.count("chars elided") < ContextCompressor._SAMPLED_INPUT_SLICES - 1
+        for a, b in zip(shown, shown[1:]):
+            if b == a + 1:
+                assert f"{records[a]}\n\n{records[b]}" in sampled, (a, b)
+            else:
+                assert f"{records[a]}\n\n...[records {a + 2:,}-{b:,}:" in sampled, (a, b)
 
     def test_iterative_update_path_is_bounded(self):
         """The iterative prompt (previous summary + new turns) must be bounded
