@@ -126,7 +126,7 @@ class QuarantineEngine:
         bin_path = shutil.which("skillspector") or f"{Path.home()}/.local/bin/skillspector"
         cmd = [bin_path, "scan", str(stage_dir), "--format", "json", "--no-llm"]
         try:
-            res = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
+            res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
             stdout = res.stdout.strip()
 
             # Locate the start of JSON in stdout
