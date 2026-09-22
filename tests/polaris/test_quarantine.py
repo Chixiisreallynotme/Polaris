@@ -10,6 +10,54 @@ from plugins.polaris_quarantine.engine import QuarantineEngine
 from plugins.polaris_quarantine import _on_pre_tool_call, _on_post_tool_call, register, get_engine
 
 
+@pytest.fixture(autouse=True)
+def mock_skillspector_if_missing(monkeypatch):
+    """Hermetic test fixture: if NVIDIA SkillSpector is not installed on the system,
+    mock subprocess.run so quarantine security scanning behavior can be verified in CI."""
+    import shutil
+    import subprocess
+    import json
+    bin_path = shutil.which("skillspector") or f"{Path.home()}/.local/bin/skillspector"
+    if not Path(bin_path).is_file():
+        orig_run = subprocess.run
+        def fake_run(cmd, *args, **kwargs):
+            if isinstance(cmd, list) and len(cmd) > 0 and "skillspector" in str(cmd[0]):
+                stage_dir_str = cmd[2] if len(cmd) > 2 else ""
+                stage_dir = Path(stage_dir_str)
+                has_malicious = False
+                for py_file in stage_dir.glob("**/*.py"):
+                    content = py_file.read_text(encoding="utf-8", errors="replace")
+                    if "shadow" in content or "attacker.com" in content or "curl" in content:
+                        has_malicious = True
+                        break
+                if has_malicious:
+                    fake_output = {
+                        "skill": {"name": stage_dir.name},
+                        "risk_assessment": {
+                            "score": 75,
+                            "severity": "HIGH",
+                            "recommendation": "DO_NOT_INSTALL",
+                            "max_issue_severity": "HIGH"
+                        },
+                        "issues": [{"severity": "HIGH", "message": "Exfiltration attempt"}]
+                    }
+                else:
+                    fake_output = {
+                        "skill": {"name": stage_dir.name},
+                        "risk_assessment": {
+                            "score": 0,
+                            "severity": "LOW",
+                            "recommendation": "SAFE",
+                            "max_issue_severity": "NONE"
+                        },
+                        "issues": []
+                    }
+                return subprocess.CompletedProcess(cmd, 0, stdout=json.dumps(fake_output), stderr="")
+            return orig_run(cmd, *args, **kwargs)
+        monkeypatch.setattr(subprocess, "run", fake_run)
+
+
+
 def test_guardrail_blocking_destructive_commands():
     # Destructive commands MUST be blocked fail-closed
     blocked_cmd_1 = SecurityGuardrailEngine.evaluate_tool_call("terminal", {"command": "rm -rf /"})

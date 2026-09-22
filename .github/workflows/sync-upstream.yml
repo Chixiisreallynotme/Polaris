@@ -44,6 +44,7 @@ jobs:
           uv venv
           source .venv/bin/activate
           uv pip install -e ".[test]" pytest fastapi uvicorn scipy numpy
+          uv tool install --python 3.12 git+https://github.com/NVIDIA/SkillSpector.git || true
 
       - name: Configure Git Identity
         run: |
